@@ -42,28 +42,49 @@
 
 <div align="center">
 
-<img src="assets/faraby.svg" width="128" alt="Muhammad Faraby Thahrurrasyid" />
-<img src="assets/nabila.svg" width="128" alt="Nabila Aulia" />
-<img src="assets/hilman.svg" width="128" alt="Hilman Maulana" />
-<img src="assets/naisila.svg" width="128" alt="Naisila Zia Ulhaq" />
+<table>
+  <tr>
+    <td align="center" width="175">
+      <img src="assets/faraby.png" width="128" alt="Muhammad Faraby Thahrurrasyid" />
+      <br />
+      <sub><b>Muhammad Faraby T.</b></sub>
+      <br />
+      <img src="https://img.shields.io/badge/NIM-1237050142-0f5a46" alt="1237050142" />
+    </td>
+    <td align="center" width="175">
+      <img src="assets/nabila.png" width="128" alt="Nabila Aulia" />
+      <br />
+      <sub><b>Nabila Aulia</b></sub>
+      <br />
+      <img src="https://img.shields.io/badge/NIM-1237050002-0f5a46" alt="1237050002" />
+    </td>
+    <td align="center" width="175">
+      <img src="assets/hilman.png" width="128" alt="Hilman Maulana" />
+      <br />
+      <sub><b>Hilman Maulana</b></sub>
+      <br />
+      <img src="https://img.shields.io/badge/NIM-1237050020-0f5a46" alt="1237050020" />
+    </td>
+    <td align="center" width="175">
+      <img src="assets/naisila.png" width="128" alt="Naisila Zia Ulhaq" />
+      <br />
+      <sub><b>Naisila Zia Ulhaq</b></sub>
+      <br />
+      <img src="https://img.shields.io/badge/NIM-1237050035-0f5a46" alt="1237050035" />
+    </td>
+  </tr>
+</table>
 
 <br />
 
-[![Faraby](https://img.shields.io/badge/Muhammad%20Faraby%20T.-1237050142-0f5a46)](#our-team)
-[![Nabila](https://img.shields.io/badge/Nabila%20Aulia-1237050002-0f5a46)](#our-team)
-[![Hilman](https://img.shields.io/badge/Hilman%20Maulana-1237050020-0f5a46)](#our-team)
-[![Naisila](https://img.shields.io/badge/Naisila%20Zia%20Ulhaq-1237050035-0f5a46)](#our-team)
-
-<br />
-
-[Teknik Informatika](http://if.uinsgd.ac.id/) [UIN Sunan Gunung Djati Bandung](https://uinsgd.ac.id/)
+[Teknik Informatika](http://if.uinsgd.ac.id/) · [UIN Sunan Gunung Djati Bandung](https://uinsgd.ac.id/)
 
 <br />
 
 ### Dosen Pengampu
 
 <a href="https://scholar.google.com/citations?user=6hTCGRUAAAAJ&hl=id">
-  <img src="assets/eva-nurlatifah.jpg" width="128" alt="Eva Nurlatifah, S.T., M.Sc." />
+  <img src="assets/eva-nurlatifah.png" width="128" alt="Eva Nurlatifah, S.T., M.Sc." />
 </a>
 
 <br />
