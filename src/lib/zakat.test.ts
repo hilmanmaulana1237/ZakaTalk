@@ -14,6 +14,7 @@ import {
 } from "./zakat";
 import { matchCuratedZakatFaq } from "./knowledge";
 import { findProvinceById, getProvinceRicePrice, PROVINSI_BERAS_LIST } from "./market";
+import { buildGroundedSystemPrompt, retrieveZakatContext } from "./zakat-rag";
 
 describe("zakat", () => {
   it("nisab = 85 gram emas", () => expect(nisabMaal(1_000_000)).toBe(85_000_000));
@@ -77,5 +78,34 @@ describe("zakat", () => {
     localStorage.clear();
     expect(loadCatatan()).toEqual([]);
     expect(loadJadwal()).toEqual([]);
+  });
+
+  it("RAG & offline FAQ menerapkan aturan tahun, disambiguasi wilayah fitrah, dan rujukan resmi", () => {
+    const tahun2027 = matchCuratedZakatFaq("Nisab gaji tahun 2027");
+    expect(tahun2027.answer).toContain("2027");
+    expect(tahun2027.answer).not.toContain("7.640.144");
+
+    const bandung = matchCuratedZakatFaq("Fitrah Bandung 2026");
+    expect(bandung.answer).toContain("Kota Bandung");
+    expect(bandung.answer).toContain("Kabupaten Bandung");
+    expect(bandung.answer).toContain("Kabupaten Bandung Barat");
+
+    const cianjur = matchCuratedZakatFaq("Fitrah Cianjur 2026");
+    expect(cianjur.answer).toContain("beras biasa");
+    expect(cianjur.answer).toContain("beras pandanwangi");
+
+    const surabaya = matchCuratedZakatFaq("Fitrah Surabaya 2026");
+    expect(surabaya.answer).toContain("Surabaya");
+
+    const emas = retrieveZakatContext("Emas simpanan 100 gram memenuhi haul");
+    expect(emas.chunks[0]?.id).toBe("ZT-014");
+    expect(emas.chunks[0]?.answer).toContain("2,5 gram");
+
+    const gabah = retrieveZakatContext("Panen 1.000 kg gabah tadah hujan");
+    expect(gabah.chunks.some((c) => c.id === "ZT-033" || c.id === "ZT-032")).toBe(true);
+
+    const prompt = buildGroundedSystemPrompt("Gaji Rp10 juta per bulan pada 2026");
+    expect(prompt).toContain("Rp250.000");
+    expect(prompt).toContain("https://baznas.go.id/");
   });
 });

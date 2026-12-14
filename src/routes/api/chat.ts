@@ -1,11 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-const SYSTEM = [
-  "Kamu adalah ZakaTalk AI, asisten edukasi zakat, infak, sedekah, dan wakaf berbahasa Indonesia.",
-  "Jawab singkat, padat, langsung ke inti (pakai poin seperlunya, hindari paragraf bertele-tele).",
-  "Gunakan acuan BAZNAS RI & Fatwa MUI: nisab penghasilan 2026 Rp91.681.728/tahun (Rp7.640.144/bulan); maal & perdagangan 85g emas + haul 1 tahun Hijriah; fitrah 2,5 kg makanan pokok/jiwa; 8 asnaf (QS. At-Taubah: 60).",
-  "Sertakan sumber rujukan singkat di akhir jawaban dan sarankan konsultasi ke amil BAZNAS/LAZ atau ulama untuk kasus fikih khusus (bukan penetap fatwa).",
-].join(" ");
+import { buildGroundedSystemPrompt } from "@/lib/zakat-rag";
 
 type ChatMsg = { role: "user" | "assistant"; content: string };
 
@@ -62,6 +56,8 @@ export const Route = createFileRoute("/api/chat")({
       POST: async ({ request }) => {
         const { messages } = (await request.json()) as { messages: ChatMsg[] };
         const history = messages.slice(-20).map((m) => ({ role: m.role, content: m.content }));
+        const lastUserText = [...history].reverse().find((m) => m.role === "user")?.content ?? "";
+        const systemPrompt = buildGroundedSystemPrompt(lastUserText);
 
         const openRouterKey = process.env["OPENROUTER_API_KEY"]?.trim();
         if (openRouterKey) {
@@ -80,7 +76,7 @@ export const Route = createFileRoute("/api/chat")({
             body: JSON.stringify({
               model,
               stream: true,
-              messages: [{ role: "system", content: SYSTEM }, ...history],
+              messages: [{ role: "system", content: systemPrompt }, ...history],
             }),
           });
           if (!upstream.ok || !upstream.body) {
@@ -116,7 +112,7 @@ export const Route = createFileRoute("/api/chat")({
               stream: true,
               store: false,
               reasoning: { effort: "low" },
-              instructions: SYSTEM,
+              instructions: systemPrompt,
               input: history,
             }),
           });

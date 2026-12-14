@@ -1,0 +1,1734 @@
+{
+  "name": "ZakaTalk • Pengetahuan zakat Indonesia",
+  "version": "1.0.0",
+  "reviewed_on": "2026-12-15",
+  "language": "id-ID",
+  "scope": "Ringkasan tematik dan contoh edukatif dari 10 PDF dan dua halaman resmi. Tidak memuat salinan lengkap dokumen. Nomor halaman PDF dihitung mulai dari 1, termasuk sampul.",
+  "sources": {
+    "K13": {
+      "publisher": "Kemenag RI",
+      "title": "Panduan Zakat Praktis (2013)",
+      "url": "https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/a1d23eb62025a8182bd96ba99139ac9e.pdf",
+      "format": "pdf",
+      "sha256": "2089e83b3575f4953402e4a9dcb0a299196e9d7400e4a7274cc2d9ae923c82f2",
+      "pages": 138
+    },
+    "F03": {
+      "publisher": "MUI",
+      "title": "Fatwa 3/2003 tentang Zakat Penghasilan",
+      "url": "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf",
+      "format": "pdf",
+      "sha256": "6b656f70124bcf940d76ce49d5a5e123815ad66f456f2b1ad6ccbc0e2aead97f",
+      "pages": 5
+    },
+    "F22": {
+      "publisher": "MUI",
+      "title": "Fatwa 65/2022 tentang Hukum Masalah-Masalah Terkait Zakat Fitrah",
+      "url": "https://mui.or.id/storage/fatwa/4fb58fd16d597e79b091b1cc39d38061-lampiran.pdf",
+      "format": "pdf",
+      "sha256": "c88b7a5bf8294ec61555710608c897104b54f05c5ce33f68952b68cb00b500f4",
+      "pages": 7
+    },
+    "P14": {
+      "publisher": "Kemenag RI",
+      "title": "PMA 52/2014 tentang penghitungan zakat mal dan fitrah serta pendayagunaan zakat untuk usaha produktif",
+      "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "format": "pdf",
+      "sha256": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+      "pages": 11
+    },
+    "B26": {
+      "publisher": "BAZNAS RI",
+      "title": "Kajian Nisab Zakat Pendapatan dan Jasa 2026",
+      "url": "https://baznas.go.id/assets/images/pustaka/pdf/Kajian_Nisab_Zakat_Pendapatan_dan_Jasa_2026.pdf",
+      "format": "pdf",
+      "sha256": "4e7c10943c31d051e70c02868101849710bd8a262bf6cbcd9d924aaa5eefe696",
+      "pages": 58
+    },
+    "B21": {
+      "publisher": "BAZNAS RI",
+      "title": "Kajian Zakat Perusahaan Publik Indonesia 2021",
+      "url": "https://baznas.go.id/assets/images/pustaka/pdf/kajian_zakat_perusahaan_publik_indonesia_2021.pdf",
+      "format": "pdf",
+      "sha256": "e20990e92769b2650554f250a549a3a491e280e23a23ef006e3edf6b78fbcb56",
+      "pages": 169
+    },
+    "U11": {
+      "publisher": "Republik Indonesia",
+      "title": "UU 23/2011 tentang Pengelolaan Zakat",
+      "url": "https://baznas.go.id/assets/pdf/ppid/tentang%20zakat/001_UU%20No%2023%20Th%202011%20Tentang%20Pengelolaan%20Zakat.pdf",
+      "format": "pdf",
+      "sha256": "a2b853a607c263ad35718f391b809a90d5c3c7cc0223d1891f5f7fc791802261",
+      "pages": 31
+    },
+    "P15": {
+      "publisher": "Kemenag RI",
+      "title": "PMA 69/2015 perubahan pertama PMA 52/2014",
+      "url": "https://www.peraturan.go.id/files/bn1737-2015.pdf",
+      "format": "pdf",
+      "sha256": "b61821116eb757db66f5fa2fbb1478a0f424e525c9deb797d81880e841e1b8f7",
+      "pages": 6
+    },
+    "P19": {
+      "publisher": "Kemenag RI",
+      "title": "PMA 31/2019 perubahan kedua PMA 52/2014",
+      "url": "https://jdih.kemenag.go.id/yzxkthpo/regulation/8_2019-12-12_2608_pma_no._31_tahun_2019_perubahan_kedua_pma_hitung_zakat__2019.pdf",
+      "format": "pdf",
+      "sha256": "1d1c84061a4637400fc61651aebf8596888b93ea4206625d86e2341a55762cd2",
+      "pages": 4
+    },
+    "P25": {
+      "publisher": "Kemenag RI",
+      "title": "PMA 16/2025 tentang pendayagunaan zakat untuk usaha produktif",
+      "url": "https://jdih.kemenag.go.id/yzxkthpo/regulation/peraturan-menteri-agama-16-2025_251117.pdf",
+      "format": "pdf",
+      "sha256": "c9a269b26fa53e8da3122dc7274c4370c6525e2dcc0a5a3f727f051fbaa3d2b3",
+      "pages": 7
+    },
+    "N26": {
+      "publisher": "BAZNAS RI",
+      "title": "Penetapan nisab zakat penghasilan dan jasa 2026",
+      "url": "https://baznas.go.id/news-show/BAZNAS_RI_Tetapkan_Nisab_Zakat_Penghasilan_dan_Jasa_2026_Rp7.640.144_per_bulan/3777",
+      "format": "html"
+    },
+    "J26": {
+      "publisher": "Bappeda Jawa Barat",
+      "title": "Rincian SE BAZNAS Jabar 085/BAZNAS-JABAR/III/2026 tentang zakat fitrah 1447 H",
+      "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/",
+      "format": "html"
+    }
+  },
+  "retrieval": {
+    "index": "Satu vektor per chunks[].text. Simpan id, topic, references, year, region dan variant jika tersedia. Ambil judul dan URL dari sources melalui source_id. Jangan indeks tests sebagai pengetahuan.",
+    "rules": [
+      "Sebutkan lembaga, judul, pasal atau halaman yang mendukung jawaban dan tautan asli. Bedakan regulasi, fatwa, kajian dan ilustrasi. Jangan mengarang dalil atau halaman.",
+      "Saring data tahunan berdasarkan tahun pertanyaan sebelum pencarian. Untuk angka fitrah cocokkan juga kabupaten atau kota dan jenis beras. Jika ambigu, tanyakan. Jangan gunakan angka dari tahun atau daerah lain.",
+      "Gunakan PMA 31/2019 untuk Pasal 26 ayat 1 PMA 52/2014, PMA 69/2015 untuk lampiran ternak dan PMA 16/2025 untuk pendayagunaan produktif.",
+      "Bila acuan berbeda, tampilkan perbedaan dan tanyakan acuan yang diikuti. Untuk kasus khusus tanpa dasar memadai, jelaskan keterbatasan dan arahkan ke amil resmi.",
+      "Gunakan kalkulator desimal untuk angka. Tampilkan dasar, periode, satuan, asumsi, dan hasil sebelum pembulatan. Jangan meminta NIK, nomor rekening atau identitas pribadi.",
+      "Jika parameter belum ada, tanyakan data yang kurang. Bedakan belum mencapai nisab satu periode dari tidak wajib sepanjang tahun. Hindari penghitungan ganda atas pembayaran yang sama."
+    ]
+  },
+  "annual_parameters": {
+    "2026": {
+      "income": {
+        "source_ids": ["N26", "B26"],
+        "monthly_idr": 7640144,
+        "annual_idr": 91681728,
+        "scope": "Indonesia, penghasilan dan jasa menurut BAZNAS"
+      },
+      "fitrah": {
+        "source_ids": ["J26"],
+        "province": "Jawa Barat",
+        "ramadan_hijri": 1447,
+        "idr_per_person": {
+          "Kabupaten Bandung": { "standar": 37500 },
+          "Kabupaten Bandung Barat": { "standar": 40500 },
+          "Kabupaten Bekasi": { "standar": 45500 },
+          "Kabupaten Bogor": { "standar": 50000 },
+          "Kabupaten Ciamis": { "standar": 37500 },
+          "Kabupaten Cianjur": { "beras biasa": 37000, "beras pandanwangi": 50000 },
+          "Kabupaten Cirebon": { "standar": 39000 },
+          "Kabupaten Garut": { "standar": 40500 },
+          "Kabupaten Indramayu": { "standar": 37500 },
+          "Kabupaten Karawang": { "standar": 42000 },
+          "Kabupaten Kuningan": { "standar": 35000 },
+          "Kabupaten Majalengka": { "standar": 40000 },
+          "Kabupaten Pangandaran": { "standar": 32500 },
+          "Kabupaten Purwakarta": { "standar": 45000 },
+          "Kabupaten Subang": { "standar": 37000 },
+          "Kabupaten Sukabumi": { "standar": 35000 },
+          "Kabupaten Sumedang": { "standar": 40000 },
+          "Kabupaten Tasikmalaya": { "standar": 37000 },
+          "Kota Bandung": { "standar": 42500 },
+          "Kota Banjar": { "standar": 32500 },
+          "Kota Bekasi": { "standar": 50000 },
+          "Kota Bogor": { "standar": 45000 },
+          "Kota Cimahi": { "standar": 40000 },
+          "Kota Cirebon": { "standar": 45000 },
+          "Kota Depok": { "standar": 45000 },
+          "Kota Sukabumi": { "standar": 45000 },
+          "Kota Tasikmalaya": { "standar": 37500 }
+        }
+      }
+    }
+  },
+  "calculators": {
+    "income": {
+      "formula": "dasar_penghasilan_idr * 0.025",
+      "condition": "dasar >= nisab untuk periode dan tahun yang cocok. Jika kurang dalam satu bulan, evaluasi kembali secara tahunan.",
+      "source_ids": ["F03", "P19", "N26"]
+    },
+    "gold": {
+      "formula": "gram_emas * 0.025",
+      "condition": "haul terpenuhi dan gram_emas >= 85",
+      "source_ids": ["P14"]
+    },
+    "silver": {
+      "formula": "gram_perak * 0.025",
+      "condition": "haul terpenuhi dan gram_perak >= 595",
+      "source_ids": ["P14"]
+    },
+    "savings": {
+      "formula": "nilai_uang_dan_surat_berharga_idr * 0.025",
+      "condition": "haul terpenuhi dan nilai >= 85 * harga_emas_idr_per_gram pada tanggal penilaian",
+      "source_ids": ["P14"]
+    },
+    "trade": {
+      "formula": "(aset_lancar_idr - utang_jangka_pendek_idr) * 0.025",
+      "condition": "haul terpenuhi dan selisih >= 85 * harga_emas_idr_per_gram pada tanggal penilaian",
+      "source_ids": ["P14", "B21"]
+    },
+    "fitrah": {
+      "formula": "jumlah_jiwa * takaran_atau_tarif_per_jiwa",
+      "condition": "jumlah jiwa bilangan bulat positif. Pilih tepat satu satuan. Untuk IDR wajib cocok tahun, daerah dan varian.",
+      "options": [
+        { "unit": "kg", "value": 2.5, "source_id": "P14" },
+        { "unit": "kg", "value": 2.7, "source_id": "F22" },
+        { "unit": "liter", "value": 3.5, "source_id": "F22" },
+        {
+          "unit": "IDR",
+          "lookup": "annual_parameters[year].fitrah.idr_per_person[region][variant]",
+          "source_id": "J26"
+        }
+      ],
+      "source_ids": ["P14", "F22", "J26"]
+    }
+  },
+  "chunks": [
+    {
+      "id": "ZT-001",
+      "topic": "Dasar zakat",
+      "question": "Apa itu zakat?",
+      "answer": "Zakat merupakan kewajiban seorang muslim atau badan usaha untuk menyerahkan bagian harta yang memenuhi syarat kepada penerima yang berhak menurut syariat. Dua kelompok utamanya ialah zakat mal dan fitrah.",
+      "text": "Dasar zakat — Apa itu zakat? Zakat merupakan kewajiban seorang muslim atau badan usaha untuk menyerahkan bagian harta yang memenuhi syarat kepada penerima yang berhak menurut syariat. Dua kelompok utamanya ialah zakat mal dan fitrah.",
+      "references": [
+        {
+          "source_id": "U11",
+          "locator": "Pasal 1 dan 4",
+          "url": "https://baznas.go.id/assets/pdf/ppid/tentang%20zakat/001_UU%20No%2023%20Th%202011%20Tentang%20Pengelolaan%20Zakat.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ZT-002",
+      "topic": "Dasar zakat",
+      "question": "Apa beda zakat, infak, dan sedekah?",
+      "answer": "Zakat memiliki ketentuan wajib serta sasaran penerima. Infak berupa pengeluaran harta di luar zakat untuk kemaslahatan umum. Sedekah dapat berupa harta maupun tindakan nonmateri.",
+      "text": "Dasar zakat — Apa beda zakat, infak, dan sedekah? Zakat memiliki ketentuan wajib serta sasaran penerima. Infak berupa pengeluaran harta di luar zakat untuk kemaslahatan umum. Sedekah dapat berupa harta maupun tindakan nonmateri.",
+      "references": [
+        {
+          "source_id": "U11",
+          "locator": "Pasal 1 angka 2–4",
+          "url": "https://baznas.go.id/assets/pdf/ppid/tentang%20zakat/001_UU%20No%2023%20Th%202011%20Tentang%20Pengelolaan%20Zakat.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ZT-003",
+      "topic": "Dasar zakat",
+      "question": "Siapa muzaki dan mustahik?",
+      "answer": "Muzaki atau muzakki adalah pihak yang mempunyai kewajiban zakat. Mustahik atau mustahiq adalah pihak yang berhak menerimanya.",
+      "text": "Dasar zakat — Siapa muzaki dan mustahik? Muzaki atau muzakki adalah pihak yang mempunyai kewajiban zakat. Mustahik atau mustahiq adalah pihak yang berhak menerimanya.",
+      "references": [
+        {
+          "source_id": "U11",
+          "locator": "Pasal 1 angka 5–6",
+          "url": "https://baznas.go.id/assets/pdf/ppid/tentang%20zakat/001_UU%20No%2023%20Th%202011%20Tentang%20Pengelolaan%20Zakat.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ZT-004",
+      "topic": "Dasar zakat",
+      "question": "Nisab atau nishab itu apa?",
+      "answer": "Nisab adalah ambang harta untuk menilai kewajiban zakat. Pastikan jenis harta sebelum memilih ambang, karena hasil pertanian dan simpanan uang memiliki acuan berbeda.",
+      "text": "Dasar zakat — Nisab atau nishab itu apa? Nisab adalah ambang harta untuk menilai kewajiban zakat. Pastikan jenis harta sebelum memilih ambang, karena hasil pertanian dan simpanan uang memiliki acuan berbeda.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p2 Pasal 1",
+          "pdf_page": 2,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=2"
+        }
+      ]
+    },
+    {
+      "id": "ZT-005",
+      "topic": "Dasar zakat",
+      "question": "Apa maksud haul?",
+      "answer": "Haul adalah masa satu tahun Hijriah. Untuk tabungan, tanyakan kapan harta mencapai nisab serta berapa nilainya saat evaluasi. Jangan menganggap semua jenis zakat harus menunggu setahun.",
+      "text": "Dasar zakat — Apa maksud haul? Haul adalah masa satu tahun Hijriah. Untuk tabungan, tanyakan kapan harta mencapai nisab serta berapa nilainya saat evaluasi. Jangan menganggap semua jenis zakat harus menunggu setahun.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p2 Pasal 1",
+          "pdf_page": 2,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=2"
+        },
+        {
+          "source_id": "P14",
+          "locator": "p3 Pasal 2",
+          "pdf_page": 3,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ZT-006",
+      "topic": "Dasar zakat",
+      "question": "Apa syarat umum zakat mal atau maal?",
+      "answer": "Periksa kepemilikan penuh, kehalalan harta, nisab dan haul. Ada pengecualian menurut jenis harta, sehingga satu rumus tidak dapat dipakai untuk semua kategori.",
+      "text": "Dasar zakat — Apa syarat umum zakat mal atau maal? Periksa kepemilikan penuh, kehalalan harta, nisab dan haul. Ada pengecualian menurut jenis harta, sehingga satu rumus tidak dapat dipakai untuk semua kategori.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p3 Pasal 2",
+          "pdf_page": 3,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ZT-007",
+      "topic": "Dasar zakat",
+      "question": "Apa saja yang tidak perlu menunggu haul?",
+      "answer": "Pengecualian meliputi hasil pertanian, perkebunan, kehutanan, perikanan, penghasilan dan jasa, serta rikaz. Waktu pembayaran mengikuti jenis hasilnya.",
+      "text": "Dasar zakat — Apa saja yang tidak perlu menunggu haul? Pengecualian meliputi hasil pertanian, perkebunan, kehutanan, perikanan, penghasilan dan jasa, serta rikaz. Waktu pembayaran mengikuti jenis hasilnya.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p3 Pasal 2 ayat 3",
+          "pdf_page": 3,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ZT-008",
+      "topic": "Penghasilan",
+      "question": "Apakah freelancer dan pekerja lepas termasuk zakat profesi?",
+      "answer": "Penghasilan halal dari pekerjaan rutin maupun lepas masuk penilaian zakat. Catat gaji, honor dan imbalan jasa dari semua sumber pada periode yang sama.",
+      "text": "Penghasilan — Apakah freelancer dan pekerja lepas termasuk zakat profesi? Penghasilan halal dari pekerjaan rutin maupun lepas masuk penilaian zakat. Catat gaji, honor dan imbalan jasa dari semua sumber pada periode yang sama.",
+      "references": [
+        {
+          "source_id": "F03",
+          "locator": "p5 Ketentuan pertama dan kedua",
+          "pdf_page": 5,
+          "url": "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "id": "ZT-009",
+      "topic": "Penghasilan",
+      "question": "Berapa nisab dan kadar zakat gaji?",
+      "answer": "Ambang tahunan penghasilan setara 85 gram emas. Jika syarat terpenuhi, kadarnya 2,5% dari dasar penghasilan. Untuk angka rupiah gunakan penetapan sesuai tahun.",
+      "text": "Penghasilan — Berapa nisab dan kadar zakat gaji? Ambang tahunan penghasilan setara 85 gram emas. Jika syarat terpenuhi, kadarnya 2,5% dari dasar penghasilan. Untuk angka rupiah gunakan penetapan sesuai tahun.",
+      "references": [
+        {
+          "source_id": "F03",
+          "locator": "p5 Ketentuan kedua dan keempat",
+          "pdf_page": 5,
+          "url": "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf#page=5"
+        },
+        {
+          "source_id": "P19",
+          "locator": "p3 Pasal I",
+          "pdf_page": 3,
+          "url": "https://jdih.kemenag.go.id/yzxkthpo/regulation/8_2019-12-12_2608_pma_no._31_tahun_2019_perubahan_kedua_pma_hitung_zakat__2019.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ZT-010",
+      "topic": "Penghasilan",
+      "question": "Apakah nisab gaji masih menggunakan gabah?",
+      "answer": "PMA 31/2019 mengubah Pasal 26 ayat (1) PMA 52/2014. Untuk pendapatan gunakan nilai emas 85 gram. Ketentuan gabah untuk pertanian memiliki konteks berbeda.",
+      "text": "Penghasilan — Apakah nisab gaji masih menggunakan gabah? PMA 31/2019 mengubah Pasal 26 ayat (1) PMA 52/2014. Untuk pendapatan gunakan nilai emas 85 gram. Ketentuan gabah untuk pertanian memiliki konteks berbeda.",
+      "references": [
+        {
+          "source_id": "P19",
+          "locator": "p3 Pasal I",
+          "pdf_page": 3,
+          "url": "https://jdih.kemenag.go.id/yzxkthpo/regulation/8_2019-12-12_2608_pma_no._31_tahun_2019_perubahan_kedua_pma_hitung_zakat__2019.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ZT-011",
+      "topic": "Penghasilan",
+      "question": "Kapan zakat penghasilan dibayar?",
+      "answer": "Jika penghasilan telah mencapai nisab, pembayaran dapat dilakukan saat penerimaan. Jika belum, kumpulkan penghasilan selama setahun dan periksa apakah penghasilan bersih tahunan memenuhi nisab.",
+      "text": "Penghasilan — Kapan zakat penghasilan dibayar? Jika penghasilan telah mencapai nisab, pembayaran dapat dilakukan saat penerimaan. Jika belum, kumpulkan penghasilan selama setahun dan periksa apakah penghasilan bersih tahunan memenuhi nisab.",
+      "references": [
+        {
+          "source_id": "F03",
+          "locator": "p5 Ketentuan ketiga",
+          "pdf_page": 5,
+          "url": "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf#page=5"
+        },
+        {
+          "source_id": "P14",
+          "locator": "p7 Pasal 27",
+          "pdf_page": 7,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=7"
+        }
+      ]
+    },
+    {
+      "id": "ZT-012",
+      "topic": "Penghasilan",
+      "question": "Gaji kecil tetapi ada bonus besar, apakah tetap diperiksa?",
+      "answer": "Ya. Saat penerimaan bulanan belum memenuhi ambang, jumlahkan penghasilan halal termasuk bonus selama setahun dan periksa penghasilan bersihnya. Catat pembayaran yang sudah dilakukan.",
+      "text": "Penghasilan — Gaji kecil tetapi ada bonus besar, apakah tetap diperiksa? Ya. Saat penerimaan bulanan belum memenuhi ambang, jumlahkan penghasilan halal termasuk bonus selama setahun dan periksa penghasilan bersihnya. Catat pembayaran yang sudah dilakukan.",
+      "references": [
+        {
+          "source_id": "F03",
+          "locator": "p5 Ketentuan ketiga",
+          "pdf_page": 5,
+          "url": "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "id": "ZT-013",
+      "topic": "Penghasilan",
+      "question": "Bolehkah langsung mengurangi semua cicilan dari gaji?",
+      "answer": "Fatwa menyebut penghasilan bersih dalam evaluasi tahunan tetapi tidak merinci setiap jenis cicilan. Jangan menyetujui seluruh pengurang secara otomatis. Minta konfirmasi dasar hitung kepada amil.",
+      "text": "Penghasilan — Bolehkah langsung mengurangi semua cicilan dari gaji? Fatwa menyebut penghasilan bersih dalam evaluasi tahunan tetapi tidak merinci setiap jenis cicilan. Jangan menyetujui seluruh pengurang secara otomatis. Minta konfirmasi dasar hitung kepada amil.",
+      "references": [
+        {
+          "source_id": "F03",
+          "locator": "p5 Ketentuan ketiga",
+          "pdf_page": 5,
+          "url": "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "id": "ZT-014",
+      "topic": "Emas, perak dan simpanan",
+      "question": "Berapa zakat emas simpanan 100 gram setelah haul?",
+      "answer": "Ambang emas adalah 85 gram. Jika seluruh 100 gram memenuhi syarat, zakatnya 100 × 2,5% = 2,5 gram emas. Dasarnya seluruh emas yang memenuhi syarat, bukan hanya selisih 15 gram.",
+      "text": "Emas, perak dan simpanan — Berapa zakat emas simpanan 100 gram setelah haul? Ambang emas adalah 85 gram. Jika seluruh 100 gram memenuhi syarat, zakatnya 100 × 2,5% = 2,5 gram emas. Dasarnya seluruh emas yang memenuhi syarat, bukan hanya selisih 15 gram.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p4 Pasal 4 dan 7",
+          "pdf_page": 4,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=4"
+        }
+      ]
+    },
+    {
+      "id": "ZT-015",
+      "topic": "Emas, perak dan simpanan",
+      "question": "Berapa nisab perak?",
+      "answer": "Nisab perak 595 gram dengan kadar 2,5% setelah haul. Contohnya, 800 gram perak yang memenuhi syarat menghasilkan zakat 20 gram perak.",
+      "text": "Emas, perak dan simpanan — Berapa nisab perak? Nisab perak 595 gram dengan kadar 2,5% setelah haul. Contohnya, 800 gram perak yang memenuhi syarat menghasilkan zakat 20 gram perak.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p4 Pasal 5 dan 7",
+          "pdf_page": 4,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=4"
+        }
+      ]
+    },
+    {
+      "id": "ZT-016",
+      "topic": "Emas, perak dan simpanan",
+      "question": "Bagaimana logam mulia selain emas dan perak?",
+      "answer": "Bandingkan nilainya dengan nilai 85 gram emas. Jika syarat termasuk haul terpenuhi, hitung 2,5% dari nilai yang menjadi objek zakat.",
+      "text": "Emas, perak dan simpanan — Bagaimana logam mulia selain emas dan perak? Bandingkan nilainya dengan nilai 85 gram emas. Jika syarat termasuk haul terpenuhi, hitung 2,5% dari nilai yang menjadi objek zakat.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p4 Pasal 6–7",
+          "pdf_page": 4,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=4"
+        }
+      ]
+    },
+    {
+      "id": "ZT-017",
+      "topic": "Emas, perak dan simpanan",
+      "question": "Bagaimana menghitung zakat tabungan atau deposito?",
+      "answer": "Bandingkan dana yang memenuhi syarat dengan nilai 85 gram emas pada acuan penilaian yang digunakan. Setelah memenuhi nisab dan haul, hitung 2,5%. Minta harga emas beserta tanggalnya jika diperlukan.",
+      "text": "Emas, perak dan simpanan — Bagaimana menghitung zakat tabungan atau deposito? Bandingkan dana yang memenuhi syarat dengan nilai 85 gram emas pada acuan penilaian yang digunakan. Setelah memenuhi nisab dan haul, hitung 2,5%. Minta harga emas beserta tanggalnya jika diperlukan.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p4 Pasal 8–9",
+          "pdf_page": 4,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=4"
+        },
+        {
+          "source_id": "P14",
+          "locator": "p5 Pasal 10",
+          "pdf_page": 5,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=5"
+        }
+      ]
+    },
+    {
+      "id": "ZT-018",
+      "topic": "Emas, perak dan simpanan",
+      "question": "Apakah rekening dan surat berharga diperiksa terpisah?",
+      "answer": "Untuk uang dan surat berharga yang dimiliki oleh satu muzaki, gabungkan nilai yang memenuhi ketentuan untuk pengujian nisab. Hindari menghitung saldo yang sama dua kali ketika terjadi transfer antarrekening.",
+      "text": "Emas, perak dan simpanan — Apakah rekening dan surat berharga diperiksa terpisah? Untuk uang dan surat berharga yang dimiliki oleh satu muzaki, gabungkan nilai yang memenuhi ketentuan untuk pengujian nisab. Hindari menghitung saldo yang sama dua kali ketika terjadi transfer antarrekening.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p5 Pasal 10",
+          "pdf_page": 5,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=5"
+        }
+      ]
+    },
+    {
+      "id": "ZT-019",
+      "topic": "Perniagaan dan perusahaan",
+      "question": "Apakah zakat toko online dihitung dari omzet?",
+      "answer": "Gunakan posisi aset lancar dikurangi kewajiban jangka pendek pada akhir haul. Bandingkan hasilnya dengan nilai 85 gram emas. Jika mencapai ambang, zakatnya 2,5% dari selisih itu. Data omzet saja belum cukup.",
+      "text": "Perniagaan dan perusahaan — Apakah zakat toko online dihitung dari omzet? Gunakan posisi aset lancar dikurangi kewajiban jangka pendek pada akhir haul. Bandingkan hasilnya dengan nilai 85 gram emas. Jika mencapai ambang, zakatnya 2,5% dari selisih itu. Data omzet saja belum cukup.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p5 Pasal 11–13",
+          "pdf_page": 5,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=5"
+        }
+      ]
+    },
+    {
+      "id": "ZT-020",
+      "topic": "Perniagaan dan perusahaan",
+      "question": "Data apa yang diperlukan untuk zakat perusahaan?",
+      "answer": "Siapkan tanggal akhir haul, neraca, rincian aset lancar yang memenuhi syarat dan kewajiban yang dapat dikurangkan. Pisahkan aset operasional jangka panjang dari persediaan untuk dijual.",
+      "text": "Perniagaan dan perusahaan — Data apa yang diperlukan untuk zakat perusahaan? Siapkan tanggal akhir haul, neraca, rincian aset lancar yang memenuhi syarat dan kewajiban yang dapat dikurangkan. Pisahkan aset operasional jangka panjang dari persediaan untuk dijual.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p5 Pasal 12",
+          "pdf_page": 5,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=5"
+        },
+        {
+          "source_id": "B21",
+          "locator": "p82 Bab III bagian 3.1",
+          "pdf_page": 82,
+          "url": "https://baznas.go.id/assets/images/pustaka/pdf/kajian_zakat_perusahaan_publik_indonesia_2021.pdf#page=82"
+        }
+      ]
+    },
+    {
+      "id": "ZT-021",
+      "topic": "Perniagaan dan perusahaan",
+      "question": "Contoh zakat dagang dengan utang lancar?",
+      "answer": "Misalkan aset lancar Rp200 juta, kewajiban lancar Rp40 juta dan ambang contoh Rp150 juta. Setelah haul, dasar Rp160 juta memenuhi ambang, sehingga zakat Rp4 juta. Ambang ilustrasi ini bukan tarif resmi.",
+      "text": "Perniagaan dan perusahaan — Contoh zakat dagang dengan utang lancar? Misalkan aset lancar Rp200 juta, kewajiban lancar Rp40 juta dan ambang contoh Rp150 juta. Setelah haul, dasar Rp160 juta memenuhi ambang, sehingga zakat Rp4 juta. Ambang ilustrasi ini bukan tarif resmi.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p5 Pasal 11–13",
+          "pdf_page": 5,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=5"
+        }
+      ]
+    },
+    {
+      "id": "ZT-022",
+      "topic": "Perniagaan dan perusahaan",
+      "question": "Bagaimana aturan industri produksi barang?",
+      "answer": "Untuk usaha industri produksi barang, ambangnya setara 85 gram emas, kadarnya 2,5% dan dibayar setelah haul. Perhitungannya mengacu pada mekanisme perniagaan. Klarifikasi bentuk usaha bila pendapatan berasal dari jasa pribadi.",
+      "text": "Perniagaan dan perusahaan — Bagaimana aturan industri produksi barang? Untuk usaha industri produksi barang, ambangnya setara 85 gram emas, kadarnya 2,5% dan dibayar setelah haul. Perhitungannya mengacu pada mekanisme perniagaan. Klarifikasi bentuk usaha bila pendapatan berasal dari jasa pribadi.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p7 Pasal 23–25",
+          "pdf_page": 7,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=7"
+        },
+        {
+          "source_id": "P14",
+          "locator": "p5 Pasal 12",
+          "pdf_page": 5,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=5"
+        }
+      ]
+    },
+    {
+      "id": "ZT-023",
+      "topic": "Fitrah",
+      "question": "Siapa yang wajib membayar zakat fitrah untuk keluarga?",
+      "answer": "Menurut MUI, seorang muslim yang hidup pada malam Idulfitri dan mempunyai kelebihan setelah kebutuhan pokok sehari menunaikan fitrah bagi diri dan tanggungannya. Periksa siapa saja yang ditanggung serta apakah sudah dibayarkan pihak lain.",
+      "text": "Fitrah — Siapa yang wajib membayar zakat fitrah untuk keluarga? Menurut MUI, seorang muslim yang hidup pada malam Idulfitri dan mempunyai kelebihan setelah kebutuhan pokok sehari menunaikan fitrah bagi diri dan tanggungannya. Periksa siapa saja yang ditanggung serta apakah sudah dibayarkan pihak lain.",
+      "references": [
+        {
+          "source_id": "F22",
+          "locator": "p6 Ketentuan hukum angka 1",
+          "pdf_page": 6,
+          "url": "https://mui.or.id/storage/fatwa/4fb58fd16d597e79b091b1cc39d38061-lampiran.pdf#page=6"
+        },
+        {
+          "source_id": "P14",
+          "locator": "p3 Pasal 2 ayat 4",
+          "pdf_page": 3,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ZT-024",
+      "topic": "Fitrah",
+      "question": "Apakah bayi yang lahir sebelum malam Idulfitri ikut dihitung?",
+      "answer": "Jika bayi hidup pada malam Idulfitri dan termasuk tanggungan keluarga yang memenuhi syarat, masukkan bayi dalam jumlah jiwa. Bila waktu kelahiran berada di batas pergantian hari, konfirmasikan waktunya kepada amil.",
+      "text": "Fitrah — Apakah bayi yang lahir sebelum malam Idulfitri ikut dihitung? Jika bayi hidup pada malam Idulfitri dan termasuk tanggungan keluarga yang memenuhi syarat, masukkan bayi dalam jumlah jiwa. Bila waktu kelahiran berada di batas pergantian hari, konfirmasikan waktunya kepada amil.",
+      "references": [
+        {
+          "source_id": "F22",
+          "locator": "p6 Ketentuan hukum angka 1",
+          "pdf_page": 6,
+          "url": "https://mui.or.id/storage/fatwa/4fb58fd16d597e79b091b1cc39d38061-lampiran.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "id": "ZT-025",
+      "topic": "Fitrah",
+      "question": "Berapa kilogram beras per orang, 2,5 atau 2,7 kg?",
+      "answer": "PMA 52/2014 menggunakan 2,5 kg beras per jiwa. Fatwa MUI 65/2022 menggunakan 2,7 kg. Keduanya mencantumkan alternatif 3,5 liter. Sebutkan acuan yang dipilih dan ikuti petunjuk amil setempat. Jangan merata-ratakan angka.",
+      "text": "Fitrah — Berapa kilogram beras per orang, 2,5 atau 2,7 kg? PMA 52/2014 menggunakan 2,5 kg beras per jiwa. Fatwa MUI 65/2022 menggunakan 2,7 kg. Keduanya mencantumkan alternatif 3,5 liter. Sebutkan acuan yang dipilih dan ikuti petunjuk amil setempat. Jangan merata-ratakan angka.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p8 Pasal 30",
+          "pdf_page": 8,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=8"
+        },
+        {
+          "source_id": "F22",
+          "locator": "p6 Ketentuan hukum angka 3",
+          "pdf_page": 6,
+          "url": "https://mui.or.id/storage/fatwa/4fb58fd16d597e79b091b1cc39d38061-lampiran.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "id": "ZT-026",
+      "topic": "Fitrah",
+      "question": "Berapa beras untuk empat anggota keluarga?",
+      "answer": "Untuk empat jiwa, acuan berat PMA menghasilkan 10 kg, sedangkan acuan berat MUI menghasilkan 10,8 kg. Jika memilih takaran volume, totalnya 14 liter. Pilih satu cara penakaran.",
+      "text": "Fitrah — Berapa beras untuk empat anggota keluarga? Untuk empat jiwa, acuan berat PMA menghasilkan 10 kg, sedangkan acuan berat MUI menghasilkan 10,8 kg. Jika memilih takaran volume, totalnya 14 liter. Pilih satu cara penakaran.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p8 Pasal 30",
+          "pdf_page": 8,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=8"
+        },
+        {
+          "source_id": "F22",
+          "locator": "p6 Ketentuan hukum angka 3",
+          "pdf_page": 6,
+          "url": "https://mui.or.id/storage/fatwa/4fb58fd16d597e79b091b1cc39d38061-lampiran.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "id": "ZT-027",
+      "topic": "Fitrah",
+      "question": "Bolehkah membayar zakat fitrah dengan uang?",
+      "answer": "PMA memungkinkan pembayaran uang senilai makanan pokok. Dalam fatwa MUI, uang dapat dititipkan kepada panitia agar dibelikan makanan pokok. Perhatikan harga lokal dan mutu beras yang biasa dikonsumsi.",
+      "text": "Fitrah — Bolehkah membayar zakat fitrah dengan uang? PMA memungkinkan pembayaran uang senilai makanan pokok. Dalam fatwa MUI, uang dapat dititipkan kepada panitia agar dibelikan makanan pokok. Perhatikan harga lokal dan mutu beras yang biasa dikonsumsi.",
+      "references": [
+        {
+          "source_id": "F22",
+          "locator": "p6 Ketentuan hukum angka 4–5",
+          "pdf_page": 6,
+          "url": "https://mui.or.id/storage/fatwa/4fb58fd16d597e79b091b1cc39d38061-lampiran.pdf#page=6"
+        },
+        {
+          "source_id": "P14",
+          "locator": "p8 Pasal 30",
+          "pdf_page": 8,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=8"
+        }
+      ]
+    },
+    {
+      "id": "ZT-028",
+      "topic": "Fitrah",
+      "question": "Bagaimana jika makanan pokok saya bukan beras?",
+      "answer": "Gunakan makanan pokok setempat sesuai yang lazim dikonsumsi. Untuk satuan dan konversi uang makanan selain beras, mintalah pedoman amil daerah.",
+      "text": "Fitrah — Bagaimana jika makanan pokok saya bukan beras? Gunakan makanan pokok setempat sesuai yang lazim dikonsumsi. Untuk satuan dan konversi uang makanan selain beras, mintalah pedoman amil daerah.",
+      "references": [
+        {
+          "source_id": "F22",
+          "locator": "p6 Ketentuan hukum angka 6",
+          "pdf_page": 6,
+          "url": "https://mui.or.id/storage/fatwa/4fb58fd16d597e79b091b1cc39d38061-lampiran.pdf#page=6"
+        },
+        {
+          "source_id": "P14",
+          "locator": "p8 Pasal 30",
+          "pdf_page": 8,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=8"
+        }
+      ]
+    },
+    {
+      "id": "ZT-029",
+      "topic": "Fitrah",
+      "question": "Kapan waktu membayar dan menyalurkan fitrah?",
+      "answer": "Pembayaran dapat dimulai sejak awal Ramadan. Tunaikan dan salurkan sebelum salat Idulfitri sesuai PMA. Fatwa MUI juga membahas penyaluran oleh wakil yang melewati 1 Syawal dan pengecualian uzur syar’i. Jangan menjadikan pengecualian itu jadwal pembayaran biasa.",
+      "text": "Fitrah — Kapan waktu membayar dan menyalurkan fitrah? Pembayaran dapat dimulai sejak awal Ramadan. Tunaikan dan salurkan sebelum salat Idulfitri sesuai PMA. Fatwa MUI juga membahas penyaluran oleh wakil yang melewati 1 Syawal dan pengecualian uzur syar’i. Jangan menjadikan pengecualian itu jadwal pembayaran biasa.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p8 Pasal 31",
+          "pdf_page": 8,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=8"
+        },
+        {
+          "source_id": "F22",
+          "locator": "p6 Ketentuan hukum angka 7–9",
+          "pdf_page": 6,
+          "url": "https://mui.or.id/storage/fatwa/4fb58fd16d597e79b091b1cc39d38061-lampiran.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "id": "ZT-030",
+      "topic": "Fitrah",
+      "question": "Siapa penerima fitrah menurut MUI?",
+      "answer": "Fatwa MUI 65/2022 mengarahkan penyaluran fitrah kepada fakir dan miskin. Bedakan pertanyaan ini dari daftar umum delapan asnaf.",
+      "text": "Fitrah — Siapa penerima fitrah menurut MUI? Fatwa MUI 65/2022 mengarahkan penyaluran fitrah kepada fakir dan miskin. Bedakan pertanyaan ini dari daftar umum delapan asnaf.",
+      "references": [
+        {
+          "source_id": "F22",
+          "locator": "p6 Ketentuan hukum angka 10",
+          "pdf_page": 6,
+          "url": "https://mui.or.id/storage/fatwa/4fb58fd16d597e79b091b1cc39d38061-lampiran.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "id": "ZT-031",
+      "topic": "Fitrah",
+      "question": "Bagaimana mencari nominal fitrah dalam rupiah?",
+      "answer": "Tanyakan tahun Ramadan, kabupaten atau kota tempat membayar, jumlah jiwa, dan jenis beras bila ada beberapa tarif. Gunakan pengumuman daerah untuk periode tersebut. Jika tidak tersedia, minta acuan resmi setempat sebelum memberi angka.",
+      "text": "Fitrah — Bagaimana mencari nominal fitrah dalam rupiah? Tanyakan tahun Ramadan, kabupaten atau kota tempat membayar, jumlah jiwa, dan jenis beras bila ada beberapa tarif. Gunakan pengumuman daerah untuk periode tersebut. Jika tidak tersedia, minta acuan resmi setempat sebelum memberi angka.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "SE 085/BAZNAS-JABAR/III/2026",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ]
+    },
+    {
+      "id": "ZT-032",
+      "topic": "Pertanian dan sumber daya",
+      "question": "Bagaimana zakat hasil pertanian, kebun dan kehutanan?",
+      "answer": "Ambangnya senilai 653 kg gabah. Saat panen yang memenuhi syarat, gunakan 10% untuk tadah hujan atau 5% untuk irigasi dan perawatan lainnya. Untuk hasil selain gabah, tentukan nilai ekuivalen lebih dahulu.",
+      "text": "Pertanian dan sumber daya — Bagaimana zakat hasil pertanian, kebun dan kehutanan? Ambangnya senilai 653 kg gabah. Saat panen yang memenuhi syarat, gunakan 10% untuk tadah hujan atau 5% untuk irigasi dan perawatan lainnya. Untuk hasil selain gabah, tentukan nilai ekuivalen lebih dahulu.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p5 Pasal 14",
+          "pdf_page": 5,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=5"
+        },
+        {
+          "source_id": "P14",
+          "locator": "p6 Pasal 15",
+          "pdf_page": 6,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=6"
+        }
+      ]
+    },
+    {
+      "id": "ZT-033",
+      "topic": "Pertanian dan sumber daya",
+      "question": "Panen 1 ton gabah, berapa zakatnya?",
+      "answer": "Jika panen yang menjadi dasar 1.000 kg gabah, tadah hujan menghasilkan zakat 100 kg dan sistem irigasi dengan perawatan menghasilkan 50 kg. Tanyakan cara pengairan. Bila campuran, jangan menebak persentasenya.",
+      "text": "Pertanian dan sumber daya — Panen 1 ton gabah, berapa zakatnya? Jika panen yang menjadi dasar 1.000 kg gabah, tadah hujan menghasilkan zakat 100 kg dan sistem irigasi dengan perawatan menghasilkan 50 kg. Tanyakan cara pengairan. Bila campuran, jangan menebak persentasenya.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p5 Pasal 14",
+          "pdf_page": 5,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=5"
+        },
+        {
+          "source_id": "P14",
+          "locator": "p6 Pasal 15",
+          "pdf_page": 6,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=6"
+        }
+      ]
+    },
+    {
+      "id": "ZT-034",
+      "topic": "Pertanian dan sumber daya",
+      "question": "Apakah tambak dan ikan tangkapan dikenai zakat?",
+      "answer": "Hasil budidaya maupun tangkapan diperiksa saat panen. Bila nilainya mencapai ekuivalen 85 gram emas, gunakan kadar 2,5% dari hasil yang memenuhi syarat.",
+      "text": "Pertanian dan sumber daya — Apakah tambak dan ikan tangkapan dikenai zakat? Hasil budidaya maupun tangkapan diperiksa saat panen. Bila nilainya mencapai ekuivalen 85 gram emas, gunakan kadar 2,5% dari hasil yang memenuhi syarat.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p6 Pasal 19–20",
+          "pdf_page": 6,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=6"
+        }
+      ]
+    },
+    {
+      "id": "ZT-035",
+      "topic": "Pertanian dan sumber daya",
+      "question": "Bagaimana zakat pertambangan?",
+      "answer": "Hasil pertambangan mempunyai nisab setara 85 gram emas dan kadar 2,5%. PMA mensyaratkan haul untuk pembayaran kategori ini.",
+      "text": "Pertanian dan sumber daya — Bagaimana zakat pertambangan? Hasil pertambangan mempunyai nisab setara 85 gram emas dan kadar 2,5%. PMA mensyaratkan haul untuk pembayaran kategori ini.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p6 Pasal 21",
+          "pdf_page": 6,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=6"
+        },
+        {
+          "source_id": "P14",
+          "locator": "p7 Pasal 22",
+          "pdf_page": 7,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=7"
+        }
+      ]
+    },
+    {
+      "id": "ZT-036",
+      "topic": "Pertanian dan sumber daya",
+      "question": "Apa aturan zakat rikaz?",
+      "answer": "Untuk harta yang benar-benar tergolong rikaz, kadarnya seperlima atau 20% ketika diperoleh tanpa syarat nisab. Jangan mengklasifikasikan barang hilang milik orang lain sebagai rikaz hanya karena ditemukan.",
+      "text": "Pertanian dan sumber daya — Apa aturan zakat rikaz? Untuk harta yang benar-benar tergolong rikaz, kadarnya seperlima atau 20% ketika diperoleh tanpa syarat nisab. Jangan mengklasifikasikan barang hilang milik orang lain sebagai rikaz hanya karena ditemukan.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p7 Pasal 28–29",
+          "pdf_page": 7,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=7"
+        }
+      ]
+    },
+    {
+      "id": "ZT-037",
+      "topic": "Peternakan",
+      "question": "Apakah semua hewan ternak memakai tabel jumlah ekor?",
+      "answer": "PMA membedakan ternak yang digembalakan di tempat umum dengan ternak dalam kandang. Tabel ternak berlaku bagi kategori pertama dengan evaluasi tahunan. Ternak kandang mengikuti perniagaan.",
+      "text": "Peternakan — Apakah semua hewan ternak memakai tabel jumlah ekor? PMA membedakan ternak yang digembalakan di tempat umum dengan ternak dalam kandang. Tabel ternak berlaku bagi kategori pertama dengan evaluasi tahunan. Ternak kandang mengikuti perniagaan.",
+      "references": [
+        {
+          "source_id": "P14",
+          "locator": "p6 Pasal 16–18",
+          "pdf_page": 6,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=6"
+        },
+        {
+          "source_id": "P15",
+          "locator": "p4 Lampiran",
+          "pdf_page": 4,
+          "url": "https://www.peraturan.go.id/files/bn1737-2015.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "id": "ZT-038",
+      "topic": "Peternakan",
+      "question": "Berapa zakat kambing gembalaan setelah satu tahun?",
+      "answer": "Untuk 40 sampai 120 kambing keluarkan satu ekor, 121 sampai 200 dua ekor, dan 201 sampai 300 tiga ekor. Sesudah 300, setiap tambahan 100 ekor menambah satu ekor zakat.",
+      "text": "Peternakan — Berapa zakat kambing gembalaan setelah satu tahun? Untuk 40 sampai 120 kambing keluarkan satu ekor, 121 sampai 200 dua ekor, dan 201 sampai 300 tiga ekor. Sesudah 300, setiap tambahan 100 ekor menambah satu ekor zakat.",
+      "references": [
+        {
+          "source_id": "P15",
+          "locator": "p6 Lampiran angka 4",
+          "pdf_page": 6,
+          "url": "https://www.peraturan.go.id/files/bn1737-2015.pdf#page=6"
+        },
+        {
+          "source_id": "P14",
+          "locator": "p6 Pasal 16–18",
+          "pdf_page": 6,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=6"
+        }
+      ]
+    },
+    {
+      "id": "ZT-039",
+      "topic": "Peternakan",
+      "question": "Berapa nisab awal sapi atau kuda gembalaan?",
+      "answer": "Tabel sapi dan kuda dimulai dari 30 ekor untuk masing-masing jenis. Kelompok 30 sampai 59 dikenai satu anak betina dari jenis yang bersangkutan. Pakai tabel lengkap untuk kelompok lebih besar.",
+      "text": "Peternakan — Berapa nisab awal sapi atau kuda gembalaan? Tabel sapi dan kuda dimulai dari 30 ekor untuk masing-masing jenis. Kelompok 30 sampai 59 dikenai satu anak betina dari jenis yang bersangkutan. Pakai tabel lengkap untuk kelompok lebih besar.",
+      "references": [
+        {
+          "source_id": "P15",
+          "locator": "p5 Lampiran angka 2–3",
+          "pdf_page": 5,
+          "url": "https://www.peraturan.go.id/files/bn1737-2015.pdf#page=5"
+        },
+        {
+          "source_id": "P14",
+          "locator": "p6 Pasal 16–18",
+          "pdf_page": 6,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=6"
+        }
+      ]
+    },
+    {
+      "id": "ZT-040",
+      "topic": "Peternakan",
+      "question": "Berapa nisab awal unta gembalaan?",
+      "answer": "Untuk kelompok awal 5 sampai 9 unta yang memenuhi syarat, lampiran menetapkan satu kambing berumur lebih dari satu tahun. Jumlah lain mengikuti kelas dalam lampiran.",
+      "text": "Peternakan — Berapa nisab awal unta gembalaan? Untuk kelompok awal 5 sampai 9 unta yang memenuhi syarat, lampiran menetapkan satu kambing berumur lebih dari satu tahun. Jumlah lain mengikuti kelas dalam lampiran.",
+      "references": [
+        {
+          "source_id": "P15",
+          "locator": "p4 Lampiran angka 1",
+          "pdf_page": 4,
+          "url": "https://www.peraturan.go.id/files/bn1737-2015.pdf#page=4"
+        },
+        {
+          "source_id": "P14",
+          "locator": "p6 Pasal 16–18",
+          "pdf_page": 6,
+          "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif#page=6"
+        }
+      ]
+    },
+    {
+      "id": "ZT-041",
+      "topic": "Mustahik",
+      "question": "Siapa delapan asnaf zakat menurut Surah At-Taubah ayat 60?",
+      "answer": "Delapan kelompok penerima ialah fakir, miskin, amil, mualaf, riqab, gharim, fisabilillah dan ibnu sabil. Periksa kondisi nyata calon penerima bersama amil.",
+      "text": "Mustahik — Siapa delapan asnaf zakat menurut Surah At-Taubah ayat 60? Delapan kelompok penerima ialah fakir, miskin, amil, mualaf, riqab, gharim, fisabilillah dan ibnu sabil. Periksa kondisi nyata calon penerima bersama amil.",
+      "references": [
+        {
+          "source_id": "K13",
+          "locator": "p70 Delapan golongan",
+          "pdf_page": 70,
+          "url": "https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/a1d23eb62025a8182bd96ba99139ac9e.pdf#page=70"
+        }
+      ]
+    },
+    {
+      "id": "ZT-042",
+      "topic": "Mustahik",
+      "question": "Apa beda fakir dengan miskin?",
+      "answer": "Keduanya menghadapi kekurangan kebutuhan pokok. Fakir menghadapi kekurangan yang lebih berat, sedangkan orang miskin dapat memiliki pekerjaan tetapi hasilnya masih kurang. Status bekerja saja tidak menentukan kelayakan.",
+      "text": "Mustahik — Apa beda fakir dengan miskin? Keduanya menghadapi kekurangan kebutuhan pokok. Fakir menghadapi kekurangan yang lebih berat, sedangkan orang miskin dapat memiliki pekerjaan tetapi hasilnya masih kurang. Status bekerja saja tidak menentukan kelayakan.",
+      "references": [
+        {
+          "source_id": "K13",
+          "locator": "p70 Fakir dan miskin",
+          "pdf_page": 70,
+          "url": "https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/a1d23eb62025a8182bd96ba99139ac9e.pdf#page=70"
+        },
+        {
+          "source_id": "K13",
+          "locator": "p71 Miskin",
+          "pdf_page": 71,
+          "url": "https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/a1d23eb62025a8182bd96ba99139ac9e.pdf#page=71"
+        }
+      ]
+    },
+    {
+      "id": "ZT-043",
+      "topic": "Mustahik",
+      "question": "Apa tugas amil zakat?",
+      "answer": "Amil mengurus pengumpulan, penyaluran dan pengelolaan zakat. Seseorang yang hanya membantu mengantar zakat sebaiknya tidak langsung menganggap dirinya berhak atas bagian amil.",
+      "text": "Mustahik — Apa tugas amil zakat? Amil mengurus pengumpulan, penyaluran dan pengelolaan zakat. Seseorang yang hanya membantu mengantar zakat sebaiknya tidak langsung menganggap dirinya berhak atas bagian amil.",
+      "references": [
+        {
+          "source_id": "K13",
+          "locator": "p73 Amil",
+          "pdf_page": 73,
+          "url": "https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/a1d23eb62025a8182bd96ba99139ac9e.pdf#page=73"
+        },
+        {
+          "source_id": "U11",
+          "locator": "Pasal 1 dan 17",
+          "url": "https://baznas.go.id/assets/pdf/ppid/tentang%20zakat/001_UU%20No%2023%20Th%202011%20Tentang%20Pengelolaan%20Zakat.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ZT-044",
+      "topic": "Mustahik",
+      "question": "Apa arti mualaf sebagai asnaf?",
+      "answer": "Golongan ini berkaitan dengan penguatan hati dan keimanan, termasuk orang yang baru memeluk Islam. Tanyakan kebutuhan dan kelayakan kepada pengelola zakat.",
+      "text": "Mustahik — Apa arti mualaf sebagai asnaf? Golongan ini berkaitan dengan penguatan hati dan keimanan, termasuk orang yang baru memeluk Islam. Tanyakan kebutuhan dan kelayakan kepada pengelola zakat.",
+      "references": [
+        {
+          "source_id": "K13",
+          "locator": "p74 Mualaf",
+          "pdf_page": 74,
+          "url": "https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/a1d23eb62025a8182bd96ba99139ac9e.pdf#page=74"
+        }
+      ]
+    },
+    {
+      "id": "ZT-045",
+      "topic": "Mustahik",
+      "question": "Apa yang dimaksud riqab?",
+      "answer": "Dalam penjelasan klasik, bagian riqab mendukung pembebasan manusia dari perbudakan. Penerapan pada situasi modern memerlukan pertimbangan lembaga zakat yang berwenang.",
+      "text": "Mustahik — Apa yang dimaksud riqab? Dalam penjelasan klasik, bagian riqab mendukung pembebasan manusia dari perbudakan. Penerapan pada situasi modern memerlukan pertimbangan lembaga zakat yang berwenang.",
+      "references": [
+        {
+          "source_id": "K13",
+          "locator": "p75 Riqab",
+          "pdf_page": 75,
+          "url": "https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/a1d23eb62025a8182bd96ba99139ac9e.pdf#page=75"
+        }
+      ]
+    },
+    {
+      "id": "ZT-046",
+      "topic": "Mustahik",
+      "question": "Apakah semua orang yang punya utang berhak menerima zakat?",
+      "answer": "Tidak otomatis. Untuk menilai gharim, amil perlu melihat tujuan utang serta kemampuan melunasinya. Adanya cicilan saja belum cukup untuk memastikan kelayakan.",
+      "text": "Mustahik — Apakah semua orang yang punya utang berhak menerima zakat? Tidak otomatis. Untuk menilai gharim, amil perlu melihat tujuan utang serta kemampuan melunasinya. Adanya cicilan saja belum cukup untuk memastikan kelayakan.",
+      "references": [
+        {
+          "source_id": "K13",
+          "locator": "p76 Gharim",
+          "pdf_page": 76,
+          "url": "https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/a1d23eb62025a8182bd96ba99139ac9e.pdf#page=76"
+        }
+      ]
+    },
+    {
+      "id": "ZT-047",
+      "topic": "Mustahik",
+      "question": "Apakah semua proyek sosial termasuk fisabilillah?",
+      "answer": "Fisabilillah berkaitan dengan perjuangan di jalan Allah. Cakupan penerapannya perlu ditelaah. Jangan otomatis menyetujui setiap proposal kegiatan sosial sebagai penerima zakat.",
+      "text": "Mustahik — Apakah semua proyek sosial termasuk fisabilillah? Fisabilillah berkaitan dengan perjuangan di jalan Allah. Cakupan penerapannya perlu ditelaah. Jangan otomatis menyetujui setiap proposal kegiatan sosial sebagai penerima zakat.",
+      "references": [
+        {
+          "source_id": "K13",
+          "locator": "p77 Fisabilillah",
+          "pdf_page": 77,
+          "url": "https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/a1d23eb62025a8182bd96ba99139ac9e.pdf#page=77"
+        }
+      ]
+    },
+    {
+      "id": "ZT-048",
+      "topic": "Mustahik",
+      "question": "Siapa ibnu sabil?",
+      "answer": "Musafir yang mengalami kekurangan bekal dalam perjalanan dapat dinilai sebagai ibnu sabil. Klarifikasi kebutuhan perjalanan dan aksesnya terhadap dana.",
+      "text": "Mustahik — Siapa ibnu sabil? Musafir yang mengalami kekurangan bekal dalam perjalanan dapat dinilai sebagai ibnu sabil. Klarifikasi kebutuhan perjalanan dan aksesnya terhadap dana.",
+      "references": [
+        {
+          "source_id": "K13",
+          "locator": "p77 Ibnu sabil",
+          "pdf_page": 77,
+          "url": "https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/a1d23eb62025a8182bd96ba99139ac9e.pdf#page=77"
+        }
+      ]
+    },
+    {
+      "id": "ZT-049",
+      "topic": "Lembaga dan penyaluran",
+      "question": "Apa perbedaan BAZNAS dan LAZ?",
+      "answer": "BAZNAS mengelola zakat secara nasional. LAZ dibentuk masyarakat untuk membantu pengelolaan zakat dan memerlukan izin. Periksa status izin terbaru sebelum merekomendasikan lembaga tertentu.",
+      "text": "Lembaga dan penyaluran — Apa perbedaan BAZNAS dan LAZ? BAZNAS mengelola zakat secara nasional. LAZ dibentuk masyarakat untuk membantu pengelolaan zakat dan memerlukan izin. Periksa status izin terbaru sebelum merekomendasikan lembaga tertentu.",
+      "references": [
+        {
+          "source_id": "U11",
+          "locator": "Pasal 5–7 dan 17–18",
+          "url": "https://baznas.go.id/assets/pdf/ppid/tentang%20zakat/001_UU%20No%2023%20Th%202011%20Tentang%20Pengelolaan%20Zakat.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ZT-050",
+      "topic": "Lembaga dan penyaluran",
+      "question": "Apa fungsi Unit Pengumpul Zakat atau UPZ?",
+      "answer": "BAZNAS dapat membentuk UPZ untuk membantu pengumpulan di instansi atau lingkungan tertentu. Periksa afiliasi unit sebelum menyerahkan dana.",
+      "text": "Lembaga dan penyaluran — Apa fungsi Unit Pengumpul Zakat atau UPZ? BAZNAS dapat membentuk UPZ untuk membantu pengumpulan di instansi atau lingkungan tertentu. Periksa afiliasi unit sebelum menyerahkan dana.",
+      "references": [
+        {
+          "source_id": "U11",
+          "locator": "Pasal 16",
+          "url": "https://baznas.go.id/assets/pdf/ppid/tentang%20zakat/001_UU%20No%2023%20Th%202011%20Tentang%20Pengelolaan%20Zakat.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ZT-051",
+      "topic": "Lembaga dan penyaluran",
+      "question": "Jika tidak bisa menghitung zakat sendiri, harus bagaimana?",
+      "answer": "Muzaki dapat meminta bantuan BAZNAS. Siapkan jenis harta, periode, nilai dan informasi kewajiban terkait. Untuk estimasi awal, cukup gunakan angka agregat.",
+      "text": "Lembaga dan penyaluran — Jika tidak bisa menghitung zakat sendiri, harus bagaimana? Muzaki dapat meminta bantuan BAZNAS. Siapkan jenis harta, periode, nilai dan informasi kewajiban terkait. Untuk estimasi awal, cukup gunakan angka agregat.",
+      "references": [
+        {
+          "source_id": "U11",
+          "locator": "Pasal 21",
+          "url": "https://baznas.go.id/assets/pdf/ppid/tentang%20zakat/001_UU%20No%2023%20Th%202011%20Tentang%20Pengelolaan%20Zakat.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ZT-052",
+      "topic": "Lembaga dan penyaluran",
+      "question": "Apakah zakat mengurangi pajak secara langsung?",
+      "answer": "UU mengatur pengurangan penghasilan kena pajak terkait zakat yang dibayarkan ke BAZNAS atau LAZ. Simpan bukti setor. Jangan langsung mengurangi nominal pajak terutang sebesar zakat. Periksa ketentuan perpajakan terbaru saat pelaporan.",
+      "text": "Lembaga dan penyaluran — Apakah zakat mengurangi pajak secara langsung? UU mengatur pengurangan penghasilan kena pajak terkait zakat yang dibayarkan ke BAZNAS atau LAZ. Simpan bukti setor. Jangan langsung mengurangi nominal pajak terutang sebesar zakat. Periksa ketentuan perpajakan terbaru saat pelaporan.",
+      "references": [
+        {
+          "source_id": "U11",
+          "locator": "Pasal 22–23",
+          "url": "https://baznas.go.id/assets/pdf/ppid/tentang%20zakat/001_UU%20No%2023%20Th%202011%20Tentang%20Pengelolaan%20Zakat.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ZT-053",
+      "topic": "Lembaga dan penyaluran",
+      "question": "Bagaimana prioritas distribusi zakat?",
+      "answer": "Dana ditujukan kepada mustahik sesuai syariat. Dalam menentukan prioritas distribusi, perhatikan pemerataan, keadilan serta kondisi wilayah.",
+      "text": "Lembaga dan penyaluran — Bagaimana prioritas distribusi zakat? Dana ditujukan kepada mustahik sesuai syariat. Dalam menentukan prioritas distribusi, perhatikan pemerataan, keadilan serta kondisi wilayah.",
+      "references": [
+        {
+          "source_id": "U11",
+          "locator": "Pasal 25–26",
+          "url": "https://baznas.go.id/assets/pdf/ppid/tentang%20zakat/001_UU%20No%2023%20Th%202011%20Tentang%20Pengelolaan%20Zakat.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ZT-054",
+      "topic": "Lembaga dan penyaluran",
+      "question": "Bolehkah lembaga menerima infak dan sedekah juga?",
+      "answer": "BAZNAS dan LAZ dapat menerima dana sosial keagamaan lain. Penggunaannya mengikuti syariat dan amanat pemberi, dengan pencatatan tersendiri.",
+      "text": "Lembaga dan penyaluran — Bolehkah lembaga menerima infak dan sedekah juga? BAZNAS dan LAZ dapat menerima dana sosial keagamaan lain. Penggunaannya mengikuti syariat dan amanat pemberi, dengan pencatatan tersendiri.",
+      "references": [
+        {
+          "source_id": "U11",
+          "locator": "Pasal 28",
+          "url": "https://baznas.go.id/assets/pdf/ppid/tentang%20zakat/001_UU%20No%2023%20Th%202011%20Tentang%20Pengelolaan%20Zakat.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ZT-055",
+      "topic": "Lembaga dan penyaluran",
+      "question": "Bisakah zakat digunakan untuk modal usaha?",
+      "answer": "Bisa dalam program produktif ketika kebutuhan dasar mustahik telah terpenuhi, termasuk makanan, pakaian, hunian, pendidikan dan kesehatan. Dukungan dapat berbentuk modal atau sarana produksi.",
+      "text": "Lembaga dan penyaluran — Bisakah zakat digunakan untuk modal usaha? Bisa dalam program produktif ketika kebutuhan dasar mustahik telah terpenuhi, termasuk makanan, pakaian, hunian, pendidikan dan kesehatan. Dukungan dapat berbentuk modal atau sarana produksi.",
+      "references": [
+        {
+          "source_id": "P25",
+          "locator": "p2 Pasal 2",
+          "pdf_page": 2,
+          "url": "https://jdih.kemenag.go.id/yzxkthpo/regulation/peraturan-menteri-agama-16-2025_251117.pdf#page=2"
+        },
+        {
+          "source_id": "P25",
+          "locator": "p3 Pasal 3",
+          "pdf_page": 3,
+          "url": "https://jdih.kemenag.go.id/yzxkthpo/regulation/peraturan-menteri-agama-16-2025_251117.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ZT-056",
+      "topic": "Lembaga dan penyaluran",
+      "question": "Bisakah zakat digunakan untuk beasiswa dan pelatihan?",
+      "answer": "PMA 16/2025 memasukkan beasiswa, pelatihan dan akses pendidikan sebagai bentuk peningkatan kualitas umat dengan prioritas bagi fakir miskin. Kelayakan peserta tetap harus dinilai.",
+      "text": "Lembaga dan penyaluran — Bisakah zakat digunakan untuk beasiswa dan pelatihan? PMA 16/2025 memasukkan beasiswa, pelatihan dan akses pendidikan sebagai bentuk peningkatan kualitas umat dengan prioritas bagi fakir miskin. Kelayakan peserta tetap harus dinilai.",
+      "references": [
+        {
+          "source_id": "P25",
+          "locator": "p3 Pasal 3",
+          "pdf_page": 3,
+          "url": "https://jdih.kemenag.go.id/yzxkthpo/regulation/peraturan-menteri-agama-16-2025_251117.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ZT-057",
+      "topic": "Lembaga dan penyaluran",
+      "question": "Apakah seluruh PMA 52/2014 dicabut oleh PMA 16/2025?",
+      "answer": "Pasal 12 mencabut ketentuan dalam PMA 52/2014 mengenai pendayagunaan untuk usaha produktif. Jangan memperluas pencabutan itu ke seluruh ketentuan perhitungan zakat.",
+      "text": "Lembaga dan penyaluran — Apakah seluruh PMA 52/2014 dicabut oleh PMA 16/2025? Pasal 12 mencabut ketentuan dalam PMA 52/2014 mengenai pendayagunaan untuk usaha produktif. Jangan memperluas pencabutan itu ke seluruh ketentuan perhitungan zakat.",
+      "references": [
+        {
+          "source_id": "P25",
+          "locator": "p6 Pasal 12",
+          "pdf_page": 6,
+          "url": "https://jdih.kemenag.go.id/yzxkthpo/regulation/peraturan-menteri-agama-16-2025_251117.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "id": "ZT-058",
+      "topic": "Penghasilan",
+      "question": "Berapa nisab zakat penghasilan BAZNAS RI tahun 2026?",
+      "answer": "Untuk 2026 BAZNAS RI menetapkan Rp7.640.144 per bulan atau Rp91.681.728 per tahun berdasarkan acuan 85 gram emas 14 karat. Kadar 2,5%. Angka ini khusus penghasilan dan jasa tahun 2026. Jangan memakainya untuk menilai emas simpanan.",
+      "text": "Penghasilan — Berapa nisab zakat penghasilan BAZNAS RI tahun 2026? Untuk 2026 BAZNAS RI menetapkan Rp7.640.144 per bulan atau Rp91.681.728 per tahun berdasarkan acuan 85 gram emas 14 karat. Kadar 2,5%. Angka ini khusus penghasilan dan jasa tahun 2026. Jangan memakainya untuk menilai emas simpanan.",
+      "references": [
+        {
+          "source_id": "N26",
+          "locator": "Penetapan 2026",
+          "url": "https://baznas.go.id/news-show/BAZNAS_RI_Tetapkan_Nisab_Zakat_Penghasilan_dan_Jasa_2026_Rp7.640.144_per_bulan/3777"
+        },
+        {
+          "source_id": "B26",
+          "locator": "p46 Perbandingan standar",
+          "pdf_page": 46,
+          "url": "https://baznas.go.id/assets/images/pustaka/pdf/Kajian_Nisab_Zakat_Pendapatan_dan_Jasa_2026.pdf#page=46"
+        },
+        {
+          "source_id": "F03",
+          "locator": "p5 Ketentuan kedua sampai keempat",
+          "pdf_page": 5,
+          "url": "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf#page=5"
+        }
+      ],
+      "year": 2026
+    },
+    {
+      "id": "ZT-059",
+      "topic": "Penghasilan",
+      "question": "Gaji Rp10 juta per bulan pada 2026, berapa zakatnya?",
+      "answer": "Jika Rp10 juta merupakan dasar yang disepakati, nilainya melewati ambang bulanan BAZNAS 2026. Per bulan 2,5% × Rp10.000.000 = Rp250.000. Jika tetap selama 12 bulan, total Rp3 juta sudah mencakup seluruh setoran bulanan.",
+      "text": "Penghasilan — Gaji Rp10 juta per bulan pada 2026, berapa zakatnya? Jika Rp10 juta merupakan dasar yang disepakati, nilainya melewati ambang bulanan BAZNAS 2026. Per bulan 2,5% × Rp10.000.000 = Rp250.000. Jika tetap selama 12 bulan, total Rp3 juta sudah mencakup seluruh setoran bulanan.",
+      "references": [
+        {
+          "source_id": "N26",
+          "locator": "Penetapan 2026",
+          "url": "https://baznas.go.id/news-show/BAZNAS_RI_Tetapkan_Nisab_Zakat_Penghasilan_dan_Jasa_2026_Rp7.640.144_per_bulan/3777"
+        },
+        {
+          "source_id": "B26",
+          "locator": "p46 Perbandingan standar",
+          "pdf_page": 46,
+          "url": "https://baznas.go.id/assets/images/pustaka/pdf/Kajian_Nisab_Zakat_Pendapatan_dan_Jasa_2026.pdf#page=46"
+        },
+        {
+          "source_id": "F03",
+          "locator": "p5 Ketentuan kedua sampai keempat",
+          "pdf_page": 5,
+          "url": "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf#page=5"
+        }
+      ],
+      "year": 2026
+    },
+    {
+      "id": "ZT-060",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Bandung tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Bandung, acuan BAZNAS Jawa Barat adalah Rp37.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Bandung tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Bandung, acuan BAZNAS Jawa Barat adalah Rp37.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Bandung",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Bandung",
+      "variant": "standar",
+      "idr_per_person": 37500
+    },
+    {
+      "id": "ZT-061",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Bandung Barat tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Bandung Barat, acuan BAZNAS Jawa Barat adalah Rp40.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Bandung Barat tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Bandung Barat, acuan BAZNAS Jawa Barat adalah Rp40.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Bandung Barat",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Bandung Barat",
+      "variant": "standar",
+      "idr_per_person": 40500
+    },
+    {
+      "id": "ZT-062",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Bekasi tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Bekasi, acuan BAZNAS Jawa Barat adalah Rp45.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Bekasi tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Bekasi, acuan BAZNAS Jawa Barat adalah Rp45.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Bekasi",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Bekasi",
+      "variant": "standar",
+      "idr_per_person": 45500
+    },
+    {
+      "id": "ZT-063",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Bogor tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Bogor, acuan BAZNAS Jawa Barat adalah Rp50.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Bogor tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Bogor, acuan BAZNAS Jawa Barat adalah Rp50.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Bogor",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Bogor",
+      "variant": "standar",
+      "idr_per_person": 50000
+    },
+    {
+      "id": "ZT-064",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Ciamis tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Ciamis, acuan BAZNAS Jawa Barat adalah Rp37.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Ciamis tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Ciamis, acuan BAZNAS Jawa Barat adalah Rp37.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Ciamis",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Ciamis",
+      "variant": "standar",
+      "idr_per_person": 37500
+    },
+    {
+      "id": "ZT-065",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Cianjur untuk beras biasa tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Cianjur, acuan BAZNAS Jawa Barat untuk beras biasa adalah Rp37.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Cianjur untuk beras biasa tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Cianjur, acuan BAZNAS Jawa Barat untuk beras biasa adalah Rp37.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Cianjur",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Cianjur",
+      "variant": "beras biasa",
+      "idr_per_person": 37000
+    },
+    {
+      "id": "ZT-066",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Cianjur untuk beras pandanwangi tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Cianjur, acuan BAZNAS Jawa Barat untuk beras pandanwangi adalah Rp50.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Cianjur untuk beras pandanwangi tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Cianjur, acuan BAZNAS Jawa Barat untuk beras pandanwangi adalah Rp50.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Cianjur",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Cianjur",
+      "variant": "beras pandanwangi",
+      "idr_per_person": 50000
+    },
+    {
+      "id": "ZT-067",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Cirebon tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Cirebon, acuan BAZNAS Jawa Barat adalah Rp39.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Cirebon tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Cirebon, acuan BAZNAS Jawa Barat adalah Rp39.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Cirebon",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Cirebon",
+      "variant": "standar",
+      "idr_per_person": 39000
+    },
+    {
+      "id": "ZT-068",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Garut tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Garut, acuan BAZNAS Jawa Barat adalah Rp40.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Garut tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Garut, acuan BAZNAS Jawa Barat adalah Rp40.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Garut",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Garut",
+      "variant": "standar",
+      "idr_per_person": 40500
+    },
+    {
+      "id": "ZT-069",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Indramayu tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Indramayu, acuan BAZNAS Jawa Barat adalah Rp37.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Indramayu tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Indramayu, acuan BAZNAS Jawa Barat adalah Rp37.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Indramayu",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Indramayu",
+      "variant": "standar",
+      "idr_per_person": 37500
+    },
+    {
+      "id": "ZT-070",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Karawang tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Karawang, acuan BAZNAS Jawa Barat adalah Rp42.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Karawang tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Karawang, acuan BAZNAS Jawa Barat adalah Rp42.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Karawang",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Karawang",
+      "variant": "standar",
+      "idr_per_person": 42000
+    },
+    {
+      "id": "ZT-071",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Kuningan tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Kuningan, acuan BAZNAS Jawa Barat adalah Rp35.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Kuningan tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Kuningan, acuan BAZNAS Jawa Barat adalah Rp35.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Kuningan",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Kuningan",
+      "variant": "standar",
+      "idr_per_person": 35000
+    },
+    {
+      "id": "ZT-072",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Majalengka tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Majalengka, acuan BAZNAS Jawa Barat adalah Rp40.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Majalengka tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Majalengka, acuan BAZNAS Jawa Barat adalah Rp40.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Majalengka",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Majalengka",
+      "variant": "standar",
+      "idr_per_person": 40000
+    },
+    {
+      "id": "ZT-073",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Pangandaran tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Pangandaran, acuan BAZNAS Jawa Barat adalah Rp32.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Pangandaran tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Pangandaran, acuan BAZNAS Jawa Barat adalah Rp32.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Pangandaran",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Pangandaran",
+      "variant": "standar",
+      "idr_per_person": 32500
+    },
+    {
+      "id": "ZT-074",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Purwakarta tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Purwakarta, acuan BAZNAS Jawa Barat adalah Rp45.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Purwakarta tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Purwakarta, acuan BAZNAS Jawa Barat adalah Rp45.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Purwakarta",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Purwakarta",
+      "variant": "standar",
+      "idr_per_person": 45000
+    },
+    {
+      "id": "ZT-075",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Subang tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Subang, acuan BAZNAS Jawa Barat adalah Rp37.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Subang tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Subang, acuan BAZNAS Jawa Barat adalah Rp37.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Subang",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Subang",
+      "variant": "standar",
+      "idr_per_person": 37000
+    },
+    {
+      "id": "ZT-076",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Sukabumi tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Sukabumi, acuan BAZNAS Jawa Barat adalah Rp35.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Sukabumi tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Sukabumi, acuan BAZNAS Jawa Barat adalah Rp35.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Sukabumi",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Sukabumi",
+      "variant": "standar",
+      "idr_per_person": 35000
+    },
+    {
+      "id": "ZT-077",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Sumedang tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Sumedang, acuan BAZNAS Jawa Barat adalah Rp40.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Sumedang tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Sumedang, acuan BAZNAS Jawa Barat adalah Rp40.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Sumedang",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Sumedang",
+      "variant": "standar",
+      "idr_per_person": 40000
+    },
+    {
+      "id": "ZT-078",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kabupaten Tasikmalaya tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kabupaten Tasikmalaya, acuan BAZNAS Jawa Barat adalah Rp37.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kabupaten Tasikmalaya tahun 2026? Untuk Ramadan 1447 H/2026 di Kabupaten Tasikmalaya, acuan BAZNAS Jawa Barat adalah Rp37.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kabupaten Tasikmalaya",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kabupaten Tasikmalaya",
+      "variant": "standar",
+      "idr_per_person": 37000
+    },
+    {
+      "id": "ZT-079",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kota Bandung tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kota Bandung, acuan BAZNAS Jawa Barat adalah Rp42.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kota Bandung tahun 2026? Untuk Ramadan 1447 H/2026 di Kota Bandung, acuan BAZNAS Jawa Barat adalah Rp42.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kota Bandung",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kota Bandung",
+      "variant": "standar",
+      "idr_per_person": 42500
+    },
+    {
+      "id": "ZT-080",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kota Banjar tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kota Banjar, acuan BAZNAS Jawa Barat adalah Rp32.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kota Banjar tahun 2026? Untuk Ramadan 1447 H/2026 di Kota Banjar, acuan BAZNAS Jawa Barat adalah Rp32.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kota Banjar",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kota Banjar",
+      "variant": "standar",
+      "idr_per_person": 32500
+    },
+    {
+      "id": "ZT-081",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kota Bekasi tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kota Bekasi, acuan BAZNAS Jawa Barat adalah Rp50.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kota Bekasi tahun 2026? Untuk Ramadan 1447 H/2026 di Kota Bekasi, acuan BAZNAS Jawa Barat adalah Rp50.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kota Bekasi",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kota Bekasi",
+      "variant": "standar",
+      "idr_per_person": 50000
+    },
+    {
+      "id": "ZT-082",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kota Bogor tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kota Bogor, acuan BAZNAS Jawa Barat adalah Rp45.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kota Bogor tahun 2026? Untuk Ramadan 1447 H/2026 di Kota Bogor, acuan BAZNAS Jawa Barat adalah Rp45.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kota Bogor",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kota Bogor",
+      "variant": "standar",
+      "idr_per_person": 45000
+    },
+    {
+      "id": "ZT-083",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kota Cimahi tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kota Cimahi, acuan BAZNAS Jawa Barat adalah Rp40.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kota Cimahi tahun 2026? Untuk Ramadan 1447 H/2026 di Kota Cimahi, acuan BAZNAS Jawa Barat adalah Rp40.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kota Cimahi",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kota Cimahi",
+      "variant": "standar",
+      "idr_per_person": 40000
+    },
+    {
+      "id": "ZT-084",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kota Cirebon tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kota Cirebon, acuan BAZNAS Jawa Barat adalah Rp45.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kota Cirebon tahun 2026? Untuk Ramadan 1447 H/2026 di Kota Cirebon, acuan BAZNAS Jawa Barat adalah Rp45.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kota Cirebon",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kota Cirebon",
+      "variant": "standar",
+      "idr_per_person": 45000
+    },
+    {
+      "id": "ZT-085",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kota Depok tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kota Depok, acuan BAZNAS Jawa Barat adalah Rp45.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kota Depok tahun 2026? Untuk Ramadan 1447 H/2026 di Kota Depok, acuan BAZNAS Jawa Barat adalah Rp45.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kota Depok",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kota Depok",
+      "variant": "standar",
+      "idr_per_person": 45000
+    },
+    {
+      "id": "ZT-086",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kota Sukabumi tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kota Sukabumi, acuan BAZNAS Jawa Barat adalah Rp45.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kota Sukabumi tahun 2026? Untuk Ramadan 1447 H/2026 di Kota Sukabumi, acuan BAZNAS Jawa Barat adalah Rp45.000 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kota Sukabumi",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kota Sukabumi",
+      "variant": "standar",
+      "idr_per_person": 45000
+    },
+    {
+      "id": "ZT-087",
+      "topic": "Fitrah",
+      "question": "Berapa zakat fitrah di Kota Tasikmalaya tahun 2026?",
+      "answer": "Untuk Ramadan 1447 H/2026 di Kota Tasikmalaya, acuan BAZNAS Jawa Barat adalah Rp37.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "text": "Fitrah — Berapa zakat fitrah di Kota Tasikmalaya tahun 2026? Untuk Ramadan 1447 H/2026 di Kota Tasikmalaya, acuan BAZNAS Jawa Barat adalah Rp37.500 per jiwa. Kalikan dengan jumlah jiwa yang ditanggung.",
+      "references": [
+        {
+          "source_id": "J26",
+          "locator": "Daftar tarif Kota Tasikmalaya",
+          "url": "https://bappeda.jabarprov.go.id/baznas-jawa-barat-tetapkan-besaran-zakat-fitrah-1447-h-2026-m-se-jawa-barat/"
+        }
+      ],
+      "year": 2026,
+      "region": "Kota Tasikmalaya",
+      "variant": "standar",
+      "idr_per_person": 37500
+    }
+  ]
+}

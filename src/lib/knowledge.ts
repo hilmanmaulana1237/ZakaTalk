@@ -1,3 +1,5 @@
+import { buildCuratedOfflineAnswer } from "./zakat-rag";
+
 export type KategoriLembaga = "BAZNAS" | "LAZ Nasional" | "Lembaga Wakaf";
 
 export interface LembagaItem {
@@ -160,52 +162,5 @@ export interface CuratedFaqAnswer {
 }
 
 export function matchCuratedZakatFaq(question: string): CuratedFaqAnswer {
-  const q = question.toLowerCase();
-
-  if (
-    q.includes("nisab") &&
-    (q.includes("penghasilan") || q.includes("gaji") || q.includes("2026"))
-  ) {
-    return {
-      answer: [
-        "Ketentuan **BAZNAS RI 2026** untuk zakat penghasilan:",
-        "- **Nisab tahunan:** Rp91.681.728/thn",
-        "- **Nisab bulanan:** Rp7.640.144/bln",
-        "- **Kadar:** 2,5% (tanpa menunggu haul).",
-      ].join("\n"),
-      citations: [{ label: "BAZNAS RI", url: "https://www.baznas.go.id/zakatpenghasilan" }],
-    };
-  }
-
-  if (q.includes("nisab") || q.includes("haul")) {
-    return {
-      answer: [
-        "- **Nisab:** batas minimal harta wajib zakat (85g emas untuk maal/perdagangan; Rp7.640.144/bln untuk penghasilan 2026).",
-        "- **Haul:** masa kepemilikan 1 tahun Hijriah untuk maal & perdagangan.",
-      ].join("\n"),
-      citations: [{ label: "BAZNAS RI", url: "https://baznas.go.id" }],
-    };
-  }
-
-  if (q.includes("asnaf") || q.includes("penerima")) {
-    return {
-      answer:
-        "8 asnaf penerima zakat (**QS. At-Taubah: 60**): Fakir, Miskin, Amil, Mualaf, Riqab, Gharimin, Fisabilillah, dan Ibnu Sabil.",
-      citations: [{ label: "QS. At-Taubah: 60" }],
-    };
-  }
-
-  if (q.includes("perdagangan") || q.includes("maal")) {
-    return {
-      answer:
-        "- **Maal:** tabungan + emas + investasi − utang jatuh tempo.\n- **Perdagangan:** aset lancar (stok + laba + piutang) − utang jangka pendek.\nKeduanya wajib **2,5%** jika ≥ 85g emas dan mencapai haul 1 tahun.",
-      citations: [{ label: "BAZNAS RI", url: "https://www.baznas.go.id/zakatperdagangan" }],
-    };
-  }
-
-  return {
-    answer:
-      "Silakan tanyakan seputar **nisab 2026, haul, 8 asnaf, maal, perdagangan, atau fitrah**. Untuk kasus khusus, konsultasikan dengan amil BAZNAS/LAZ resmi.",
-    citations: [{ label: "BAZNAS RI", url: "https://baznas.go.id" }],
-  };
+  return buildCuratedOfflineAnswer(question);
 }
