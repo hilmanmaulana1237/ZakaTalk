@@ -4,12 +4,13 @@
 
 <br />
 
-<a href="#our-team">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=0F5A46&center=true&vCenter=true&width=760&height=50&lines=ZakaTalk%3A+Aplikasi+Zakat%2C+Wealth+%26+Wellbeing;Kalkulator+BAZNAS+2026+%7C+Emas+Live+%26+38+Provinsi;Tracker+Amal%2C+Jadwal+Rutin+%26+Laporan+PDF;Asisten+Edukasi+Zakat+DeepSeek+V4.1+Flash" alt="Typing SVG" />
+<a href="https://zakatalk.web.id">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=FACC15&center=true&vCenter=true&width=760&height=50&lines=ZakaTalk%3A+Aplikasi+Zakat%2C+Wealth+%26+Wellbeing;Kalkulator+BAZNAS+2026+%7C+Emas+Live+%26+38+Provinsi;Tracker+Amal%2C+Jadwal+Rutin+%26+Laporan+PDF;Asisten+Edukasi+Zakat+DeepSeek+V4.1+Flash" alt="Typing SVG" />
 </a>
 
 <br /><br />
 
+![Release](https://img.shields.io/badge/Release-v1.9-FACC15?style=for-the-badge&logo=github&logoColor=black)
 ![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TanStack](https://img.shields.io/badge/TanStack_Start-0F5A46?style=for-the-badge&logo=reactrouter&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
@@ -28,8 +29,8 @@
 
 <br />
 
-<a href="https://zakat-wealth-and-wellbeing.lovable.app">
-  <img src="https://img.shields.io/badge/Live_Prototype-ZakaTalk-0f5a46?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Prototype ZakaTalk" />
+<a href="https://zakatalk.web.id">
+  <img src="https://img.shields.io/badge/Live_Website-zakatalk.web.id_(v1.9)-0f5a46?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Website ZakaTalk" />
 </a>
 
 </div>
@@ -223,9 +224,12 @@ Data utama aplikasi mencakup data transaksi amal pengguna (`Catatan`), jadwal pe
 
 # Visualization & Dashboard
 
-![Dashboard](https://img.shields.io/badge/View-Live%20Prototype-success)
+![Dashboard](https://img.shields.io/badge/Release-v1.9-FACC15)
+![Live](https://img.shields.io/badge/Live-zakatalk.web.id-success)
 
-- **Preview Publik Awal**: https://zakat-wealth-and-wellbeing.lovable.app
+- **Website Resmi (v1.9)**: https://zakatalk.web.id
+- **Mode Presentasi / Demo**: https://zakatalk.web.id/demo
+- **Prototipe Awal**: https://zakat-wealth-and-wellbeing.lovable.app
 - **Landasan Islam**: QS. At-Taubah: 60, QS. At-Taubah: 103, QS. Al-Baqarah: 43.
 
 ## Preview Aplikasi (Full PWA)

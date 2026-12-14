@@ -486,7 +486,11 @@ function Kalkulator() {
             <p className="mt-2 text-xs text-muted-foreground">{rule.note}</p>
           </div>
 
-          <div key={tab} className="animate-page-enter surface-card space-y-4 rounded-3xl p-4">
+          <div
+            key={tab}
+            data-tour="calc-form"
+            className="animate-page-enter surface-card space-y-4 rounded-3xl p-4"
+          >
             {tab === "Penghasilan" && (
               <div className="grid grid-cols-2 gap-2.5">
                 <div>

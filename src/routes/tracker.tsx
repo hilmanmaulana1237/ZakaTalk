@@ -284,7 +284,10 @@ function Tracker() {
 
       <div className="space-y-4 p-4">
         {/* Sub-tab Switcher */}
-        <div className="no-print grid grid-cols-2 gap-1.5 rounded-2xl bg-secondary p-1.5">
+        <div
+          data-tour="tracker-tabs"
+          className="no-print grid grid-cols-2 gap-1.5 rounded-2xl bg-secondary p-1.5"
+        >
           <button
             type="button"
             onClick={() => setActiveTab("riwayat")}

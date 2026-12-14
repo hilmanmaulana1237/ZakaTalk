@@ -1,39 +1,73 @@
 import { useNavigate, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Compass, Sparkles, X } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Compass,
+  Lock,
+  MousePointerClick,
+  Sparkles,
+  X,
+} from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export const TOUR_DONE_KEY = "zakatalk-tour-done";
 
-const TOUR_STEPS = [
+interface TourStep {
+  path: "/" | "/kalkulator" | "/tracker" | "/chat";
+  target: string;
+  targetLabel: string;
+  title: string;
+  desc: string;
+  tryHint: string;
+  cta: string;
+}
+
+const TOUR_STEPS: readonly TourStep[] = [
   {
     path: "/",
-    title: "1. Beranda & Ringkasan",
-    desc: "Pantau total amal dan progres bulanan. Semua catatan tersimpan aman di cache perangkat Anda.",
-    cta: "Coba Kalkulator",
-    nextPath: "/kalkulator",
+    target: "home-filter",
+    targetLabel: "Filter Periode",
+    title: "1. Filter Ringkasan Beranda",
+    desc: "Ketuk salah satu tombol periode yang disorot di bawah (misal Bulan ini atau Semua) untuk memfilter grafik & total amal.",
+    tryHint: "Ketuk salah satu tombol periode di area sorotan",
+    cta: "Lanjut: Kalkulator",
   },
   {
     path: "/kalkulator",
+    target: "calc-form",
+    targetLabel: "Form Kalkulator",
     title: "2. Coba Hitung Zakat",
-    desc: "Pilih jenis zakat, masukkan nominal (emas realtime & beras 38 provinsi otomatis tersedia), lalu simpan atau unduh PDF.",
-    cta: "Coba Tracker",
-    nextPath: "/tracker",
+    desc: "Isi nominal gaji/harta atau klik opsi acuan di dalam form yang disorot untuk melihat perhitungan otomatis & status nisab.",
+    tryHint: "Isi nominal atau klik opsi di form kalkulator",
+    cta: "Lanjut: Tracker",
   },
   {
     path: "/tracker",
+    target: "tracker-tabs",
+    targetLabel: "Tab Tracker & Jadwal",
     title: "3. Tracker & Pengingat",
-    desc: "Catat amal, ekspor CSV/PDF, atau buat jadwal rutin bulanan/tahunan agar tidak lupa menunaikan zakat.",
-    cta: "Coba Tanya AI",
-    nextPath: "/chat",
+    desc: "Ketuk tab Jadwal & Notifikasi (atau Riwayat Amal) yang disorot untuk mencoba fitur catatan amal dan pengingat jatuh tempo.",
+    tryHint: "Ketuk salah satu tab Tracker di area sorotan",
+    cta: "Lanjut: Tanya AI",
   },
   {
     path: "/chat",
-    title: "4. Tanya AI & Lembaga",
-    desc: "Tanyakan fikih zakat ke AI berbasis rujukan BAZNAS, lalu salurkan lewat kanal resmi di menu Lembaga.",
+    target: "chat-input",
+    targetLabel: "Kolom Tanya AI",
+    title: "4. Tanya AI & Rujukan",
+    desc: "Ketik pertanyaan seputar zakat di kolom input yang disorot (atau pilih Pertanyaan Cepat) untuk berkonsultasi dengan AI.",
+    tryHint: "Ketik pertanyaan atau ketuk Pertanyaan Cepat",
     cta: "Selesai & Mulai",
-    nextPath: "/",
   },
-] as const;
+];
+
+interface SpotRect {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+  bottom: number;
+}
 
 export function startGuidedTour() {
   try {
@@ -49,16 +83,27 @@ export function GuidedTour({ enabled }: { enabled: boolean }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
+  const [triedSteps, setTriedSteps] = useState<Record<number, boolean>>({});
+  const [rect, setRect] = useState<SpotRect | null>(null);
+  const [tipHeight, setTipHeight] = useState(210);
+  const [viewport, setViewport] = useState({ w: 440, h: 844 });
+  const autoOpenedRef = useRef(false);
+  const tooltipRef = useRef<HTMLDivElement>(null);
+  const stepStateRef = useRef({ step: 0, target: TOUR_STEPS[0]!.target });
 
+  const current = TOUR_STEPS[step]!;
+  const isTried = Boolean(triedSteps[step]);
+  stepStateRef.current = { step, target: current.target };
+
+  // Buka otomatis hanya sekali untuk user baru
   useEffect(() => {
-    if (!enabled || pathname === "/demo") {
-      setOpen(false);
-      return;
-    }
+    if (!enabled || pathname === "/demo" || autoOpenedRef.current) return;
+    autoOpenedRef.current = true;
     try {
       const done = localStorage.getItem(TOUR_DONE_KEY);
       if (!done) {
         setStep(0);
+        setTriedSteps({});
         setOpen(true);
       }
     } catch {
@@ -66,15 +111,125 @@ export function GuidedTour({ enabled }: { enabled: boolean }) {
     }
   }, [enabled, pathname]);
 
+  // Putar ulang via tombol Panduan
   useEffect(() => {
     const onReplay = () => {
+      autoOpenedRef.current = true;
       setStep(0);
+      setTriedSteps({});
       setOpen(true);
-      navigate({ to: "/" });
+      void navigate({ to: "/" });
     };
     window.addEventListener("zakatalk-tour-start", onReplay);
     return () => window.removeEventListener("zakatalk-tour-start", onReplay);
   }, [navigate]);
+
+  // Ukur posisi komponen target & scroll halus ke area komponen
+  const measureTarget = useCallback(() => {
+    if (typeof window === "undefined") return;
+    setViewport({ w: window.innerWidth, h: window.innerHeight });
+    const el = document.querySelector(`[data-tour="${current.target}"]`);
+    if (!el) {
+      setRect(null);
+      return;
+    }
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) {
+      setRect(null);
+      return;
+    }
+    setRect({
+      top: r.top,
+      left: r.left,
+      width: r.width,
+      height: r.height,
+      bottom: r.bottom,
+    });
+  }, [current.target]);
+
+  useEffect(() => {
+    if (!open || !enabled || pathname === "/demo") return;
+
+    let rafId = 0;
+    const scheduleMeasure = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(measureTarget);
+    };
+
+    const scrollTimer = window.setTimeout(() => {
+      const el = document.querySelector(`[data-tour="${current.target}"]`);
+      if (el && typeof el.scrollIntoView === "function") {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      scheduleMeasure();
+    }, 120);
+
+    scheduleMeasure();
+    window.addEventListener("resize", scheduleMeasure);
+    window.addEventListener("scroll", scheduleMeasure, { passive: true, capture: true });
+
+    const observer = new MutationObserver(scheduleMeasure);
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      window.clearTimeout(scrollTimer);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", scheduleMeasure);
+      window.removeEventListener("scroll", scheduleMeasure, { capture: true });
+      observer.disconnect();
+    };
+  }, [open, enabled, pathname, current.target, measureTarget]);
+
+  useLayoutEffect(() => {
+    if (!open || !tooltipRef.current) return;
+    const h = tooltipRef.current.offsetHeight;
+    if (h > 0) setTipHeight(h);
+  }, [open, step, isTried, rect]);
+
+  // Deteksi interaksi nyata pada komponen yang disorot sebelum boleh lanjut
+  useEffect(() => {
+    if (!open || !enabled) return;
+
+    const markTried = (activeStep: number) => {
+      setTriedSteps((prev) => (prev[activeStep] ? prev : { ...prev, [activeStep]: true }));
+    };
+
+    const onInteract = (ev: Event) => {
+      const { step: activeStep, target } = stepStateRef.current;
+      const targetEl = document.querySelector(`[data-tour="${target}"]`);
+      if (!targetEl || !(ev.target instanceof Node) || !targetEl.contains(ev.target)) return;
+
+      if (ev.type === "click") {
+        const interactive = (ev.target as Element).closest?.(
+          'button, input, select, textarea, a, label, [role="tab"], [role="button"]',
+        );
+        if (!interactive) return;
+      }
+      markTried(activeStep);
+    };
+
+    const onCustomTried = (ev: Event) => {
+      const custom = ev as CustomEvent<string>;
+      const { step: activeStep, target } = stepStateRef.current;
+      if (custom.detail === target) {
+        markTried(activeStep);
+      }
+    };
+
+    document.addEventListener("click", onInteract, { capture: true });
+    document.addEventListener("input", onInteract, { capture: true });
+    document.addEventListener("change", onInteract, { capture: true });
+    document.addEventListener("submit", onInteract, { capture: true });
+    window.addEventListener("zakatalk-tour-tried", onCustomTried);
+
+    return () => {
+      document.removeEventListener("click", onInteract, { capture: true });
+      document.removeEventListener("input", onInteract, { capture: true });
+      document.removeEventListener("change", onInteract, { capture: true });
+      document.removeEventListener("submit", onInteract, { capture: true });
+      window.removeEventListener("zakatalk-tour-tried", onCustomTried);
+    };
+  }, [open, enabled]);
 
   const finish = useCallback(() => {
     setOpen(false);
@@ -85,82 +240,194 @@ export function GuidedTour({ enabled }: { enabled: boolean }) {
     }
   }, []);
 
+  const goToStep = (targetIdx: number) => {
+    const clamped = Math.max(0, Math.min(TOUR_STEPS.length - 1, targetIdx));
+    setStep(clamped);
+    void navigate({ to: TOUR_STEPS[clamped]!.path });
+  };
+
   const next = () => {
-    const current = TOUR_STEPS[step]!;
+    if (!isTried) return;
     if (step >= TOUR_STEPS.length - 1) {
       finish();
-      navigate({ to: "/" });
+      void navigate({ to: "/" });
       return;
     }
-    const nextIdx = step + 1;
-    setStep(nextIdx);
-    navigate({ to: current.nextPath });
+    goToStep(step + 1);
   };
 
   if (!open || !enabled || pathname === "/demo") return null;
 
-  const current = TOUR_STEPS[step]!;
+  const hasSpot = Boolean(rect && rect.width > 0 && rect.height > 0);
+  const PAD = 6;
+  const TOP_SAFE = 12;
+  const BOTTOM_SAFE = 104;
+  const cardWidth = Math.min(416, Math.max(280, viewport.w - 24));
+
+  let tipTop = TOP_SAFE;
+  let tipLeft = Math.max(12, (viewport.w - cardWidth) / 2);
+  let placeAbove = false;
+  let arrowX = cardWidth / 2;
+
+  if (hasSpot && rect) {
+    const spaceBelow = viewport.h - BOTTOM_SAFE - (rect.bottom + 14);
+    const spaceAbove = rect.top - 14 - TOP_SAFE;
+    placeAbove = spaceBelow < tipHeight && spaceAbove >= spaceBelow;
+
+    tipTop = placeAbove
+      ? Math.max(TOP_SAFE, rect.top - 14 - tipHeight)
+      : Math.min(viewport.h - BOTTOM_SAFE - tipHeight, rect.bottom + 14);
+
+    const center = rect.left + rect.width / 2;
+    tipLeft = Math.max(12, Math.min(viewport.w - cardWidth - 12, center - cardWidth / 2));
+    arrowX = Math.max(26, Math.min(cardWidth - 26, center - tipLeft));
+  }
 
   return (
-    <div
-      role="dialog"
-      aria-label="Panduan interaktif ZakaTalk"
-      className="animate-fade-up fixed left-1/2 top-3 z-[60] w-[calc(100%-1.5rem)] max-w-[416px] -translate-x-1/2 sm:top-5"
-    >
-      <div className="rounded-3xl border-2 border-primary/80 bg-card/95 p-4 shadow-[0_18px_45px_-14px_rgba(15,60,48,0.4)] backdrop-blur-xl">
-        <div className="flex items-start justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold text-primary">
-            <Compass className="h-3 w-3" />
-            Tur Fitur ({step + 1}/{TOUR_STEPS.length})
+    <>
+      {/* Spotlight Cutout di sekitar komponen aktif (pointer-events-none agar komponen tetap bisa diklik/diketik) */}
+      {hasSpot && rect && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed z-[55] rounded-2xl border-2 border-accent shadow-[0_0_0_9999px_rgba(8,35,28,0.52),0_0_0_5px_rgba(234,179,8,0.28)] transition-all duration-300"
+          style={{
+            top: rect.top - PAD,
+            left: rect.left - PAD,
+            width: rect.width + PAD * 2,
+            height: rect.height + PAD * 2,
+          }}
+        >
+          <span className="absolute -top-6 left-1 inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-foreground shadow-sm">
+            <MousePointerClick className="h-3 w-3" />
+            {current.targetLabel}
           </span>
-          <button
-            type="button"
-            onClick={finish}
-            aria-label="Tutup panduan"
-            className="rounded-full p-1 text-muted-foreground transition hover:bg-secondary hover:text-foreground"
-          >
-            <X className="h-4 w-4" />
-          </button>
         </div>
+      )}
 
-        <h2 className="mt-2 flex items-center gap-1.5 font-display text-base font-bold text-foreground">
-          <Sparkles className="h-4 w-4 text-accent" />
-          {current.title}
-        </h2>
-        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{current.desc}</p>
+      {/* Coachmark Card menempel langsung di atas/bawah komponen */}
+      <div
+        ref={tooltipRef}
+        role="dialog"
+        aria-label="Panduan interaktif ZakaTalk"
+        style={
+          hasSpot
+            ? { top: `${tipTop}px`, left: `${tipLeft}px`, width: `${cardWidth}px` }
+            : undefined
+        }
+        className={`animate-fade-up fixed z-[60] transition-all duration-300 ${
+          hasSpot ? "" : "left-1/2 top-4 w-[calc(100%-1.5rem)] max-w-[416px] -translate-x-1/2"
+        }`}
+      >
+        {/* Panah penunjuk arah ke komponen */}
+        {hasSpot && (
+          <div
+            aria-hidden="true"
+            style={{ left: `${arrowX - 7}px` }}
+            className={`absolute h-3.5 w-3.5 rotate-45 border-primary/80 bg-card ${
+              placeAbove
+                ? "-bottom-[7px] border-b-2 border-r-2"
+                : "-top-[7px] border-l-2 border-t-2"
+            }`}
+          />
+        )}
 
-        {/* Progress Dots + Actions */}
-        <div className="mt-3.5 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            {TOUR_STEPS.map((_, idx) => (
-              <span
-                key={idx}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === step ? "w-5 bg-primary" : "w-1.5 bg-primary/25"
-                }`}
-              />
-            ))}
-          </div>
-
-          <div className="flex items-center gap-2">
+        <div className="relative rounded-3xl border-2 border-primary/80 bg-card/98 p-4 shadow-[0_18px_45px_-14px_rgba(15,60,48,0.45)] backdrop-blur-xl">
+          <div className="flex items-start justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold text-primary">
+              <Compass className="h-3 w-3" />
+              Tur Fitur ({step + 1}/{TOUR_STEPS.length})
+            </span>
             <button
               type="button"
               onClick={finish}
-              className="px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground"
+              aria-label="Tutup panduan"
+              className="rounded-full p-1 text-muted-foreground transition hover:bg-secondary hover:text-foreground"
             >
-              Lewati
+              <X className="h-4 w-4" />
             </button>
-            <button
-              type="button"
-              onClick={next}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90 active:scale-95"
-            >
-              {current.cta}
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
+          </div>
+
+          <h2 className="mt-2 flex items-center gap-1.5 font-display text-base font-bold text-foreground">
+            <Sparkles className="h-4 w-4 text-accent" />
+            {current.title}
+          </h2>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{current.desc}</p>
+
+          {/* Status Uji Coba Langsung */}
+          <div
+            className={`mt-2.5 flex items-center gap-2 rounded-xl border px-3 py-2 text-[11px] font-semibold transition-colors ${
+              isTried
+                ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-700"
+                : "border-amber-400/50 bg-amber-50 text-amber-900"
+            }`}
+          >
+            {isTried ? (
+              <>
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                <span>Sudah dicoba! Klik tombol lanjut.</span>
+              </>
+            ) : (
+              <>
+                <MousePointerClick className="h-3.5 w-3.5 shrink-0 animate-bounce text-amber-600" />
+                <span>{current.tryHint}</span>
+              </>
+            )}
+          </div>
+
+          {/* Progress Dots + Actions */}
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              {TOUR_STEPS.map((item, idx) => {
+                const canJump = idx <= step || Boolean(triedSteps[idx - 1]);
+                return (
+                  <button
+                    key={item.path}
+                    type="button"
+                    disabled={!canJump}
+                    aria-label={`Langkah ${idx + 1}: ${item.title}`}
+                    onClick={() => canJump && goToStep(idx)}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      idx === step
+                        ? "w-5 bg-primary"
+                        : canJump
+                          ? "w-2 cursor-pointer bg-primary/40 hover:bg-primary/65"
+                          : "w-2 cursor-not-allowed bg-primary/15"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={finish}
+                className="cursor-pointer px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground"
+              >
+                Lewati
+              </button>
+              <button
+                type="button"
+                disabled={!isTried}
+                onClick={next}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                {isTried ? (
+                  <>
+                    {current.cta}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </>
+                ) : (
+                  <>
+                    <Lock className="h-3 w-3" />
+                    Coba Dulu
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

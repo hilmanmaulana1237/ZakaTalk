@@ -257,7 +257,7 @@ function Index() {
 
       {/* Period Filter Chips */}
       <FadeUp index={1} className="mt-5 px-4">
-        <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
+        <div data-tour="home-filter" className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
           {PERIODE_OPTIONS.map((opt) => (
             <button
               key={opt.id}

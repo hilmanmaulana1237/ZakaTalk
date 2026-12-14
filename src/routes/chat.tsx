@@ -274,7 +274,7 @@ function Chat() {
         ))}
 
         {msgs.length === 1 && (
-          <div className="space-y-2 pt-1">
+          <div data-tour="chat-quick" className="space-y-2 pt-1">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
               Pertanyaan Cepat
             </p>
@@ -284,7 +284,12 @@ function Chat() {
                   key={s}
                   type="button"
                   disabled={busy}
-                  onClick={() => kirim(s)}
+                  onClick={() => {
+                    window.dispatchEvent(
+                      new CustomEvent("zakatalk-tour-tried", { detail: "chat-input" }),
+                    );
+                    kirim(s);
+                  }}
                   className="surface-card interactive-card flex items-center justify-between gap-2 rounded-2xl p-3 text-left text-xs font-semibold text-foreground transition hover:border-primary/40 disabled:opacity-50"
                 >
                   <span className="leading-snug">{s}</span>
@@ -298,7 +303,10 @@ function Chat() {
       </div>
 
       {/* Input Bar Tepat di Atas Bottom Nav */}
-      <div className="fixed bottom-[calc(6.65rem+env(safe-area-inset-bottom))] left-1/2 z-20 w-[calc(100%-1.5rem)] max-w-[416px] -translate-x-1/2">
+      <div
+        data-tour="chat-input"
+        className="fixed bottom-[calc(6.65rem+env(safe-area-inset-bottom))] left-1/2 z-20 w-[calc(100%-1.5rem)] max-w-[416px] -translate-x-1/2"
+      >
         <form
           onSubmit={(e) => {
             e.preventDefault();
