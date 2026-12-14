@@ -424,9 +424,12 @@ function Kalkulator() {
       },
       ...prev,
     ]);
-    toast.success(status === "dibayar" ? "Pembayaran dicatat ke Tracker!" : "Disimpan ke Tracker!", {
-      action: { label: "Buka", onClick: () => navigate({ to: "/tracker" }) },
-    });
+    toast.success(
+      status === "dibayar" ? "Pembayaran dicatat ke Tracker!" : "Disimpan ke Tracker!",
+      {
+        action: { label: "Buka", onClick: () => navigate({ to: "/tracker" }) },
+      },
+    );
   };
 
   const createScheduleFromCalc = (

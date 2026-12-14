@@ -47,9 +47,7 @@ export function BayarBaznasDialog({
             <ShieldCheck className="h-3.5 w-3.5" />
             Kanal Resmi BAZNAS RI
           </div>
-          <DialogTitle className="mt-1 font-display text-lg">
-            Tunaikan {kategoriLabel}
-          </DialogTitle>
+          <DialogTitle className="mt-1 font-display text-lg">Tunaikan {kategoriLabel}</DialogTitle>
           <DialogDescription className="text-xs leading-relaxed">
             Pembayaran diproses langsung di portal resmi BAZNAS RI, lalu Anda dapat mencatatnya di
             Tracker ZakaTalk.
@@ -60,9 +58,7 @@ export function BayarBaznasDialog({
           <div className="flex items-center justify-between gap-2 rounded-2xl border bg-secondary/65 p-3.5">
             <div>
               <p className="text-[11px] font-medium text-muted-foreground">Nominal zakat Anda</p>
-              <p className="font-display text-2xl font-bold text-primary">
-                {rupiah(cleanNominal)}
-              </p>
+              <p className="font-display text-2xl font-bold text-primary">{rupiah(cleanNominal)}</p>
             </div>
             <button
               type="button"
@@ -79,10 +75,12 @@ export function BayarBaznasDialog({
               <b className="text-foreground">1. Salin nominal</b> di atas agar mudah ditempel.
             </li>
             <li>
-              <b className="text-foreground">2. Bayar di portal BAZNAS</b> (`bayarzakat.baznas.go.id/zakat`).
+              <b className="text-foreground">2. Bayar di portal BAZNAS</b>{" "}
+              (`bayarzakat.baznas.go.id/zakat`).
             </li>
             <li>
-              <b className="text-foreground">3. Konfirmasi catat</b> di bawah setelah transaksi selesai.
+              <b className="text-foreground">3. Konfirmasi catat</b> di bawah setelah transaksi
+              selesai.
             </li>
           </ol>
 
