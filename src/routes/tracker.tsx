@@ -600,7 +600,7 @@ function Tracker() {
                       className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 py-2 text-xs font-bold text-primary-foreground"
                     >
                       <Bell className="h-3.5 w-3.5" />
-                      Aktifkan Notif Browser
+                      Aktifkan Notifikasi HP/Browser
                     </button>
                   )}
                   <button

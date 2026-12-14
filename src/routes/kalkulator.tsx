@@ -162,8 +162,8 @@ function HasilCard({
     h.statusKode === "wajib"
       ? "Wajib zakat (2,5%)"
       : h.statusKode === "tunggu-haul"
-        ? "Capai nisab, tunggu haul 1 tahun"
-        : "Belum capai nisab";
+        ? "Capai batas wajib, tunggu genap 1 tahun"
+        : "Belum mencapai batas wajib";
 
   return (
     <div
@@ -177,16 +177,16 @@ function HasilCard({
     >
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className={h.wajib ? "text-primary-foreground/80" : "text-muted-foreground"}>
-          Dasar: <b>{rupiah(h.dasar)}</b>
+          Harta dihitung: <b>{rupiah(h.dasar)}</b>
         </span>
         <span className={h.wajib ? "text-primary-foreground/80" : "text-muted-foreground"}>
-          Nisab: <b>{rupiah(h.nisab)}</b>
+          Batas wajib: <b>{rupiah(h.nisab)}</b>
         </span>
       </div>
 
       <div className="mt-3">
         <div className="mb-1 flex items-center justify-between text-[11px] font-semibold">
-          <span>Progres nisab</span>
+          <span>Progres batas wajib</span>
           <span>{progressPct}%</span>
         </div>
         <SmoothProgress
@@ -537,7 +537,7 @@ function Kalkulator() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-bold text-primary">
                 <BookOpenCheck className="h-3.5 w-3.5" />
-                {rule.category} · {rule.version}
+                Zakat {rule.category} · {rule.version}
               </span>
               <a
                 href={rule.sourceUrl}
@@ -697,7 +697,7 @@ function Kalkulator() {
                 />
 
                 <p className="text-xs text-muted-foreground">
-                  Nisab {NISAB_EMAS_GRAM}g ={" "}
+                  Batas wajib ({NISAB_EMAS_GRAM}g emas) ={" "}
                   <b className="text-foreground">{rupiah(nisabMaal(emas))}</b>
                 </p>
               </div>
@@ -714,10 +714,12 @@ function Kalkulator() {
               <>
                 <Field label="Tabungan & deposito" v={a} set={setA} />
                 <Field label="Emas / perak simpanan" v={b} set={setB} />
-                <Field label="Investasi & piutang tertagih" v={c} set={setC} />
-                <Field label="Utang jatuh tempo" v={d} set={setD} />
+                <Field label="Investasi & piutang bisa ditagih" v={c} set={setC} />
+                <Field label="Utang yang segera dibayar" v={d} set={setD} />
                 <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-secondary/60 p-3 text-xs">
-                  <span className="font-semibold text-foreground">Sudah capai haul (1 tahun)?</span>
+                  <span className="font-semibold text-foreground">
+                    Sudah dimiliki minimal 1 tahun?
+                  </span>
                   <input
                     type="checkbox"
                     checked={haulTerpenuhi}
@@ -730,16 +732,11 @@ function Kalkulator() {
 
             {tab === "Perusahaan" && (
               <>
-                <Field
-                  label="Aktiva lancar (neraca)"
-                  hint="Kas, piutang, persediaan"
-                  v={a}
-                  set={setA}
-                />
-                <Field label="Kewajiban jangka pendek" v={d} set={setD} />
+                <Field label="Harta lancar usaha" hint="Uang kas, piutang, stok" v={a} set={setA} />
+                <Field label="Utang usaha jatuh tempo (≤ 1 tahun)" v={d} set={setD} />
                 <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-secondary/60 p-3 text-xs">
                   <span className="font-semibold text-foreground">
-                    Perusahaan sudah 1 tahun (haul)?
+                    Usaha sudah berjalan minimal 1 tahun?
                   </span>
                   <input
                     type="checkbox"
@@ -753,12 +750,14 @@ function Kalkulator() {
 
             {tab === "Perdagangan" && (
               <>
-                <Field label="Kas & stok barang" v={a} set={setA} />
+                <Field label="Uang kas & nilai stok barang" v={a} set={setA} />
                 <Field label="Keuntungan usaha" v={b} set={setB} />
-                <Field label="Piutang lancar" v={c} set={setC} />
-                <Field label="Utang jangka pendek" v={d} set={setD} />
+                <Field label="Piutang dagang yang lancar" v={c} set={setC} />
+                <Field label="Utang usaha jatuh tempo" v={d} set={setD} />
                 <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-secondary/60 p-3 text-xs">
-                  <span className="font-semibold text-foreground">Usaha sudah 1 tahun (haul)?</span>
+                  <span className="font-semibold text-foreground">
+                    Usaha sudah berjalan minimal 1 tahun?
+                  </span>
                   <input
                     type="checkbox"
                     checked={haulTerpenuhi}
@@ -772,15 +771,15 @@ function Kalkulator() {
             {tab === "Emas" && (
               <>
                 <Field
-                  label="Jumlah emas simpanan (gram)"
-                  hint={`Nisab ${NISAB_EMAS_GRAM}g`}
+                  label="Berat emas simpanan (gram)"
+                  hint={`Minimal ${NISAB_EMAS_GRAM}g`}
                   prefix="g"
                   v={a}
                   set={setA}
                 />
                 <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-secondary/60 p-3 text-xs">
                   <span className="font-semibold text-foreground">
-                    Tersimpan genap 1 tahun (haul)?
+                    Emas sudah disimpan minimal 1 tahun?
                   </span>
                   <input
                     type="checkbox"
@@ -795,16 +794,16 @@ function Kalkulator() {
             {tab === "Saham" && (
               <>
                 <Field
-                  label="Total nilai saham (harga pasar)"
-                  hint="Untuk cek nisab 85g"
+                  label="Total nilai saham saat ini"
+                  hint="Cek batas wajib 85g emas"
                   v={a}
                   set={setA}
                 />
-                <Field label="Capital gain (keuntungan)" v={b} set={setB} />
-                <Field label="Dividen diterima" v={c} set={setC} />
+                <Field label="Untung jual saham (Capital Gain)" v={b} set={setB} />
+                <Field label="Bagi hasil saham (Dividen)" v={c} set={setC} />
                 <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-secondary/60 p-3 text-xs">
                   <span className="font-semibold text-foreground">
-                    Masuk Daftar Efek Syariah (DES)?
+                    Termasuk saham syariah (DES)?
                   </span>
                   <input
                     type="checkbox"
@@ -814,7 +813,9 @@ function Kalkulator() {
                   />
                 </label>
                 <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-secondary/60 p-3 text-xs">
-                  <span className="font-semibold text-foreground">Sudah capai haul (1 tahun)?</span>
+                  <span className="font-semibold text-foreground">
+                    Sudah dimiliki minimal 1 tahun?
+                  </span>
                   <input
                     type="checkbox"
                     checked={haulTerpenuhi}
@@ -1045,7 +1046,9 @@ function Kalkulator() {
                 )
               }
             >
-              <p className="mt-1 text-xs opacity-85">Syarat nisab 85g emas &amp; haul 1 tahun</p>
+              <p className="mt-1 text-xs opacity-85">
+                Harta bersih minimal setara 85g emas &amp; dimiliki 1 tahun
+              </p>
             </HasilCard>
           )}
 
@@ -1098,7 +1101,7 @@ function Kalkulator() {
               }
             >
               <p className="mt-1 text-xs opacity-85">
-                Neraca: aktiva lancar − kewajiban pendek (2,5%)
+                Harta lancar usaha dikurangi utang jangka pendek (2,5%)
               </p>
             </HasilCard>
           )}
@@ -1210,8 +1213,8 @@ function Kalkulator() {
             >
               <p className="mt-1 text-xs opacity-85">
                 {hasilSaham.hanyaSedekah
-                  ? "Non-DES: BAZNAS menerima sebagai sedekah/infak (bukan zakat)."
-                  : "DES: 2,5% × (Capital Gain + Dividen) · nisab 85g emas"}
+                  ? "Saham non-syariah: dicatat sebagai sedekah/infak (bukan zakat)."
+                  : "Saham syariah: 2,5% dari (untung jual + dividen)"}
               </p>
             </HasilCard>
           )}
@@ -1267,7 +1270,9 @@ function Kalkulator() {
                 )
               }
             >
-              <p className="mt-1 text-xs opacity-85">Aset lancar − utang jangka pendek (2,5%)</p>
+              <p className="mt-1 text-xs opacity-85">
+                Modal &amp; stok usaha dikurangi utang pendek (2,5%)
+              </p>
             </HasilCard>
           )}
 

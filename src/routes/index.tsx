@@ -179,14 +179,14 @@ function Index() {
             <div className="mt-3.5 grid grid-cols-2 gap-2 border-t border-primary-foreground/15 pt-3 text-[11px] text-primary-foreground/80">
               <div className="min-w-0">
                 <span className="block truncate opacity-80">
-                  Nisab Maal ({prices.sourceMode === "realtime" ? "Live" : "85g"})
+                  Batas Zakat Harta ({prices.sourceMode === "realtime" ? "Live" : "85g"})
                 </span>
                 <span className="font-semibold text-primary-foreground">
                   {rupiahCompact(nisabMaal(prices.emasPerGram))}
                 </span>
               </div>
               <div className="min-w-0 text-right">
-                <span className="block truncate opacity-80">Nisab Profesi 2026</span>
+                <span className="block truncate opacity-80">Batas Zakat Gaji 2026</span>
                 <span className="font-semibold text-primary-foreground">
                   {rupiahCompact(BAZNAS_2026_NISAB_BULANAN)}/bln
                 </span>
@@ -226,7 +226,7 @@ function Index() {
           </div>
           <div className="mt-2.5">
             <p className="text-sm font-bold leading-tight">Tracker</p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">Catat &amp; jadwal</p>
+            <p className="mt-0.5 text-[11px] text-muted-foreground">Catatan &amp; pengingat</p>
           </div>
         </Link>
 
@@ -258,7 +258,7 @@ function Index() {
           </div>
           <div className="mt-2.5">
             <p className="text-sm font-bold leading-tight">Lembaga</p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">Kanal resmi</p>
+            <p className="mt-0.5 text-[11px] text-muted-foreground">Penyalur resmi</p>
           </div>
         </Link>
       </div>

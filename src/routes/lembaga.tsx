@@ -55,7 +55,7 @@ function Lembaga() {
     <div className="pb-6">
       <PageHeader
         title="Lembaga & Edukasi"
-        sub="Kanal resmi penyalur zakat dan materi ringkas ZISWAF"
+        sub="Lembaga penyalur zakat resmi dan panduan singkat zakat"
         badge="Terverifikasi 14 Des 2026"
       />
 

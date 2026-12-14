@@ -44,10 +44,10 @@ type M = {
 };
 
 const SARAN = [
-  "Nisab penghasilan 2026?",
+  "Batas gaji wajib zakat 2026?",
   "Apa itu nisab & haul?",
-  "Siapa 8 asnaf zakat?",
-  "Bedanya maal & perdagangan?",
+  "Siapa 8 penerima zakat?",
+  "Cara hitung zakat saham?",
 ];
 
 const CHAT_KEY = "zakatalk-chat-history";
@@ -198,7 +198,7 @@ function Chat() {
     <div className="flex min-h-[calc(100vh-8.5rem)] flex-col pb-20">
       <PageHeader
         title="Tanya AI"
-        sub="Edukasi zakat cepat & berbasis rujukan"
+        sub="Tanya jawab zakat, syarat, dan cara hitungnya"
         badge="DeepSeek V4.1 Flash"
       />
 

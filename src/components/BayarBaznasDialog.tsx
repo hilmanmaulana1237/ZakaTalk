@@ -49,8 +49,8 @@ export function BayarBaznasDialog({
           </div>
           <DialogTitle className="mt-1 font-display text-lg">Tunaikan {kategoriLabel}</DialogTitle>
           <DialogDescription className="text-xs leading-relaxed">
-            Pembayaran diproses langsung di portal resmi BAZNAS RI, lalu Anda dapat mencatatnya di
-            Tracker ZakaTalk.
+            Anda akan membayar langsung di website resmi BAZNAS RI, lalu hasilnya bisa dicatat di
+            ZakaTalk agar riwayat amal Anda rapi.
           </DialogDescription>
         </DialogHeader>
 

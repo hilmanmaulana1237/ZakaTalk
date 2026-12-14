@@ -110,20 +110,20 @@ export const BAZNAS_GUIDES: Record<EdukasiSlug, BaznasGuide> = {
     subtitle: "Zakat perniagaan badan usaha berdasarkan neraca aktiva lancar dikurangi kewajiban",
     sourceUrl: "https://baznas.go.id/zakatperusahaan",
     pengertian:
-      "Zakat perusahaan adalah zakat perniagaan yang dikenakan atas badan usaha/perseroan (syirkah) yang menjalankan kegiatan usaha halal, dihitung berdasarkan laporan neraca (aktiva lancar dikurangi kewajiban jangka pendek), bukan sekadar laporan laba rugi.",
+      "Zakat perusahaan adalah zakat atas badan usaha atau perusahaan yang menjalankan bisnis halal. Perhitungannya memakai harta lancar usaha (seperti uang kas, piutang, dan stok barang) dikurangi utang jangka pendek—bukan dari total omzet atau laba rugi saja.",
     dalil: [
       "QS. At-Taubah: 103 & QS. Shad: 24 tentang syirkah (perserikatan usaha) yang halal dan amanah.",
       "HR. Abu Dawud (hadits qudsi): Allah bersama dua pihak yang berserikat selama tidak saling mengkhianati.",
       "UU No. 23 Tahun 2011 Pasal 4: zakat mal mencakup badan usaha/perusahaan.",
     ],
     syarat: [
-      "Bidang usaha halal dan tidak bertentangan dengan prinsip syariat Islam.",
-      "Aktiva lancar bersih (aktiva lancar − kewajiban jangka pendek) mencapai nisab senilai 85 gram emas.",
-      "Usaha telah berjalan selama 1 tahun (genap haul).",
+      "Bidang usaha halal dan tidak bertentangan dengan prinsip Islam.",
+      "Harta lancar bersih (uang kas, stok, piutang dikurangi utang jatuh tempo) mencapai batas minimal setara 85 gram emas.",
+      "Usaha sudah berjalan minimal 1 tahun (genap haul).",
     ],
-    rumus: "2,5% × (Aktiva Lancar − Kewajiban Jangka Pendek)",
+    rumus: "2,5% × (Harta Lancar Usaha − Utang Jangka Pendek)",
     contoh:
-      "Sebuah perusahaan memiliki aktiva lancar di neraca sebesar Rp500.000.000 dan kewajiban jangka pendek Rp150.000.000. Selisihnya Rp350.000.000 (melampaui nisab 85g emas), sehingga zakat perusahaannya = 2,5% × Rp350.000.000 = Rp8.750.000.",
+      "Sebuah perusahaan punya kas, piutang, dan stok senilai Rp500.000.000 dengan utang jatuh tempo Rp150.000.000. Selisihnya Rp350.000.000 (melebihi batas 85g emas), jadi zakatnya = 2,5% × Rp350.000.000 = Rp8.750.000.",
     caraBayar:
       "Dihitung pada tutup buku tahunan setelah mencapai haul dan disalurkan atas nama perusahaan melalui BAZNAS atau LAZ resmi.",
   },
@@ -185,19 +185,19 @@ export const BAZNAS_GUIDES: Record<EdukasiSlug, BaznasGuide> = {
       "Zakat atas investasi saham syariah (DES) berdasarkan nilai pasar, capital gain, dan dividen",
     sourceUrl: "https://baznas.go.id/zakatsaham",
     pengertian:
-      "Zakat saham adalah zakat atas kepemilikan saham atau surat bukti persero pada suatu Perusahaan Terbatas (PT) yang tercantum dalam Daftar Efek Syariah (DES). Jika saham tidak termasuk DES namun bisnis utamanya halal, penyalurannya diterima sebagai infak/sedekah.",
+      "Zakat saham adalah zakat atas kepemilikan saham perusahaan yang masuk Daftar Efek Syariah (DES). Jika saham belum terdaftar di efek syariah namun usahanya halal, penyalurannya dicatat sebagai infak atau sedekah.",
     dalil: [
       "Panduan resmi BAZNAS RI (baznas.go.id/zakatsaham): penyetaraan nisab zakat saham dengan zakat mal senilai 85 gram emas.",
       "Ketentuan Daftar Efek Syariah (DES) oleh OJK & DSN-MUI sebagai syarat saham yang dapat dizakatkan.",
     ],
     syarat: [
-      "Saham tercatat dalam Daftar Efek Syariah (DES); jika non-DES, dicatat sebagai sedekah/infak.",
-      "Total nilai portofolio saham (berdasarkan harga pasar bursa, bukan harga beli) bersama dividen mencapai nisab senilai 85 gram emas.",
-      "Telah mencapai haul 1 tahun (biasanya dihitung pada setiap akhir tahun).",
+      "Saham termasuk Daftar Efek Syariah (saham syariah); jika non-syariah dicatat sebagai sedekah/infak.",
+      "Total nilai saham saat ini (harga pasar sekarang, bukan harga beli) ditambah dividen mencapai batas wajib setara 85 gram emas.",
+      "Sudah dimiliki selama 1 tahun (biasanya dihitung setiap akhir tahun).",
     ],
-    rumus: "2,5% × (Capital Gain + Dividen) — apabila total portofolio ≥ 85g emas & genap haul",
+    rumus: "2,5% × (Untung Jual Saham + Bagi Hasil/Dividen)",
     contoh:
-      "Jika portofolio saham DES Anda bernilai Rp250.000.000 (di atas nisab 85g emas) selama 1 tahun dengan Capital Gain Rp30.000.000 dan Dividen Rp10.000.000, maka zakat sahamnya = 2,5% × (Rp30.000.000 + Rp10.000.000) = Rp1.000.000.",
+      "Jika total nilai saham syariah Anda Rp250.000.000 selama 1 tahun dengan keuntungan jual Rp30.000.000 dan dividen Rp10.000.000, maka zakatnya = 2,5% × (Rp30.000.000 + Rp10.000.000) = Rp1.000.000.",
     caraBayar:
       "Investor dapat membayar dalam bentuk uang rupiah seperti biasa atau mentransfer langsung lembaran saham syariah senilai zakat ke Rekening Dana Investor milik BAZNAS.",
   },
