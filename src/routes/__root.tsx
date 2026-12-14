@@ -96,6 +96,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "application-name", content: "ZakaTalk" },
       { name: "robots", content: "index, follow" },
+      {
+        name: "google-site-verification",
+        content: "kdCMzZACit3qnnzyXuZjKfqxWY_pWYl5eFgwjjazdXk",
+      },
       { name: "theme-color", content: "#0f5a46" },
       { property: "og:site_name", content: "ZakaTalk" },
       { property: "og:locale", content: "id_ID" },
