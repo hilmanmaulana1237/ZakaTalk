@@ -17,6 +17,7 @@ import { Route as LembagaRouteImport } from './routes/lembaga'
 import { Route as TrackerRouteImport } from './routes/tracker'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiMarketPricesRouteImport } from './routes/api/market-prices'
+import { Route as EdukasiSlugRouteImport } from './routes/edukasi/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,11 @@ const ApiMarketPricesRoute = ApiMarketPricesRouteImport.update({
   path: '/api/market-prices',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EdukasiSlugRoute = EdukasiSlugRouteImport.update({
+  id: '/edukasi/$slug',
+  path: '/edukasi/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/tracker': typeof TrackerRoute
   '/api/chat': typeof ApiChatRoute
   '/api/market-prices': typeof ApiMarketPricesRoute
+  '/edukasi/$slug': typeof EdukasiSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/tracker': typeof TrackerRoute
   '/api/chat': typeof ApiChatRoute
   '/api/market-prices': typeof ApiMarketPricesRoute
+  '/edukasi/$slug': typeof EdukasiSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/tracker': typeof TrackerRoute
   '/api/chat': typeof ApiChatRoute
   '/api/market-prices': typeof ApiMarketPricesRoute
+  '/edukasi/$slug': typeof EdukasiSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/tracker'
     | '/api/chat'
     | '/api/market-prices'
+    | '/edukasi/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/tracker'
     | '/api/chat'
     | '/api/market-prices'
+    | '/edukasi/$slug'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/tracker'
     | '/api/chat'
     | '/api/market-prices'
+    | '/edukasi/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +144,7 @@ export interface RootRouteChildren {
   TrackerRoute: typeof TrackerRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiMarketPricesRoute: typeof ApiMarketPricesRoute
+  EdukasiSlugRoute: typeof EdukasiSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMarketPricesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/edukasi/$slug': {
+      id: '/edukasi/$slug'
+      path: '/edukasi/$slug'
+      fullPath: '/edukasi/$slug'
+      preLoaderRoute: typeof EdukasiSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrackerRoute: TrackerRoute,
   ApiChatRoute: ApiChatRoute,
   ApiMarketPricesRoute: ApiMarketPricesRoute,
+  EdukasiSlugRoute: EdukasiSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

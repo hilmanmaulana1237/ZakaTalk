@@ -8,10 +8,15 @@ export const BAZNAS_2026_NISAB_TAHUNAN = 91_681_728;
 export const BAZNAS_2026_NISAB_BULANAN = 7_640_144;
 
 export type AcuanPenghasilan = "emas" | "baznas-2026";
-export type KategoriZakat = "Penghasilan" | "Maal" | "Perdagangan" | "Fitrah";
+export type KategoriZakat =
+  "Fitrah" | "Mal" | "Penghasilan" | "Perusahaan" | "Perdagangan" | "Emas" | "Saham";
+
+export type EdukasiSlug =
+  "fitrah" | "mal" | "penghasilan" | "perusahaan" | "perdagangan" | "emas" | "saham";
 
 export interface RuleVersionMeta {
   id: string;
+  slug: EdukasiSlug;
   version: string;
   category: KategoriZakat;
   effectiveFrom: string;
@@ -25,48 +30,87 @@ export interface RuleVersionMeta {
 export const ZAKAT_RULES: Record<KategoriZakat, RuleVersionMeta> = {
   Penghasilan: {
     id: "rule-penghasilan-2026.1",
+    slug: "penghasilan",
     version: "v2026.1",
     category: "Penghasilan",
     effectiveFrom: "1 Jan 2026",
-    sourceName: "BAZNAS RI (2026)",
-    sourceUrl: "https://www.baznas.go.id/zakatpenghasilan",
+    sourceName: "BAZNAS RI — Penghasilan",
+    sourceUrl: "https://baznas.go.id/zakatpenghasilan",
     rateLabel: "2,5%",
     haulRequired: false,
-    note: "Nisab BAZNAS 2026: Rp91.681.728/thn (Rp7.640.144/bln) atau pembanding 85g emas.",
+    note: "SK BAZNAS No. 15/2026: nisab Rp91.681.728/thn (Rp7.640.144/bln) setara 85g emas.",
   },
-  Maal: {
-    id: "rule-maal-2026.1",
+  Fitrah: {
+    id: "rule-fitrah-2026.1",
+    slug: "fitrah",
     version: "v2026.1",
-    category: "Maal",
+    category: "Fitrah",
+    effectiveFrom: "1447H / 2026",
+    sourceName: "BAZNAS RI — Fitrah",
+    sourceUrl: "https://baznas.go.id/zakatfitrah",
+    rateLabel: "2,5 kg beras/jiwa",
+    haulRequired: false,
+    note: "2,5 kg / 3,5 liter makanan pokok per jiwa atau uang setara harga beras setempat.",
+  },
+  Mal: {
+    id: "rule-mal-2026.1",
+    slug: "mal",
+    version: "v2026.1",
+    category: "Mal",
     effectiveFrom: "1 Jan 2026",
-    sourceName: "BAZNAS RI & Fatwa MUI",
-    sourceUrl:
-      "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746",
+    sourceName: "BAZNAS RI — Zakat Mal",
+    sourceUrl: "https://baznas.go.id/zakatmal",
     rateLabel: "2,5%",
     haulRequired: true,
-    note: "Wajib jika harta bersih ≥ 85g emas dan tersimpan 1 tahun Hijriah (haul).",
+    note: "Zakat harta simpanan (uang, tabungan, aset) bila ≥ 85g emas & genap haul 1 tahun.",
+  },
+  Perusahaan: {
+    id: "rule-perusahaan-2026.1",
+    slug: "perusahaan",
+    version: "v2026.1",
+    category: "Perusahaan",
+    effectiveFrom: "1 Jan 2026",
+    sourceName: "BAZNAS RI — Perusahaan",
+    sourceUrl: "https://baznas.go.id/zakatperusahaan",
+    rateLabel: "2,5%",
+    haulRequired: true,
+    note: "Berdasarkan neraca: (Aktiva lancar − Kewajiban jangka pendek) × 2,5%, nisab 85g emas + haul.",
   },
   Perdagangan: {
     id: "rule-perdagangan-2026.1",
+    slug: "perdagangan",
     version: "v2026.1",
     category: "Perdagangan",
     effectiveFrom: "1 Jan 2026",
     sourceName: "BAZNAS RI — Perdagangan",
-    sourceUrl: "https://www.baznas.go.id/zakatperdagangan",
+    sourceUrl: "https://baznas.go.id/zakatperdagangan",
     rateLabel: "2,5%",
     haulRequired: true,
     note: "(Aset lancar − Utang jangka pendek) × 2,5% bila ≥ 85g emas & genap haul 1 tahun.",
   },
-  Fitrah: {
-    id: "rule-fitrah-2026.1",
+  Emas: {
+    id: "rule-emas-2026.1",
+    slug: "emas",
     version: "v2026.1",
-    category: "Fitrah",
-    effectiveFrom: "1447H / 2026",
-    sourceName: "BAZNAS RI & Bapanas",
-    sourceUrl: "https://baznas.go.id",
-    rateLabel: "2,5 kg beras/jiwa",
-    haulRequired: false,
-    note: "2,5 kg beras per jiwa atau uang setara harga beras provinsi setempat.",
+    category: "Emas",
+    effectiveFrom: "1 Jan 2026",
+    sourceName: "BAZNAS RI — Emas",
+    sourceUrl: "https://baznas.go.id/zakatemas",
+    rateLabel: "2,5%",
+    haulRequired: true,
+    note: "Nisab 85 gram emas tersimpan 1 tahun (haul); kadar 2,5% × jumlah gram emas.",
+  },
+  Saham: {
+    id: "rule-saham-2026.1",
+    slug: "saham",
+    version: "v2026.1",
+    category: "Saham",
+    effectiveFrom: "1 Jan 2026",
+    sourceName: "BAZNAS RI — Saham",
+    sourceUrl: "https://baznas.go.id/zakatsaham",
+    rateLabel: "2,5%",
+    haulRequired: true,
+    note: "Saham DES: 2,5% × (Capital Gain + Dividen) jika portofolio mencapai 85g emas & haul.",
   },
 };
 
@@ -152,6 +196,76 @@ export function zakatPerdagangan(
 /** Zakat fitrah: 2,5 kg makanan pokok per jiwa. */
 export function zakatFitrah(jiwa: number, hargaBerasPerKg: number) {
   return { beras: jiwa * 2.5, zakat: jiwa * 2.5 * hargaBerasPerKg };
+}
+
+/** Zakat perusahaan (BAZNAS): 2,5% x (Aktiva lancar - Kewajiban jangka pendek). */
+export function zakatPerusahaan(
+  aktivaLancar: number,
+  kewajibanJangkaPendek: number,
+  hargaEmas: number,
+  haulTerpenuhi = true,
+): Hasil {
+  const dasar = Math.max(0, aktivaLancar - kewajibanJangkaPendek);
+  const nisab = nisabMaal(hargaEmas);
+  const capaiNisab = dasar >= nisab && dasar > 0;
+  const wajib = capaiNisab && haulTerpenuhi;
+  return {
+    wajib,
+    nisab,
+    dasar,
+    zakat: wajib ? dasar * TARIF : 0,
+    statusKode: !capaiNisab ? "belum-nisab" : haulTerpenuhi ? "wajib" : "tunggu-haul",
+  };
+}
+
+/** Zakat emas (BAZNAS): nisab 85 gram, kadar 2,5% x gram emas. */
+export function zakatEmas(
+  gramEmas: number,
+  hargaEmasPerGram: number,
+  haulTerpenuhi = true,
+): Hasil & { gramZakat: number } {
+  const dasar = Math.max(0, gramEmas) * Math.max(0, hargaEmasPerGram);
+  const nisab = nisabMaal(hargaEmasPerGram);
+  const capaiNisab = gramEmas >= NISAB_EMAS_GRAM && gramEmas > 0;
+  const wajib = capaiNisab && haulTerpenuhi;
+  const gramZakat = wajib ? gramEmas * TARIF : 0;
+  return {
+    wajib,
+    nisab,
+    dasar,
+    gramZakat,
+    zakat: wajib ? gramZakat * hargaEmasPerGram : 0,
+    statusKode: !capaiNisab ? "belum-nisab" : haulTerpenuhi ? "wajib" : "tunggu-haul",
+  };
+}
+
+/**
+ * Zakat saham (BAZNAS): 2,5% x (Capital Gain + Dividen) untuk saham DES
+ * bila total aset saham + dividen mencapai nisab 85g emas & haul 1 tahun.
+ */
+export function zakatSaham(
+  nilaiSaham: number,
+  capitalGain: number,
+  dividen: number,
+  hargaEmas: number,
+  haulTerpenuhi = true,
+  masukDes = true,
+): Hasil & { objekZakat: number; hanyaSedekah: boolean } {
+  const dasar = Math.max(0, nilaiSaham) + Math.max(0, dividen);
+  const nisab = nisabMaal(hargaEmas);
+  const capaiNisab = dasar >= nisab && dasar > 0;
+  const objekZakat = Math.max(0, capitalGain) + Math.max(0, dividen);
+  const hanyaSedekah = !masukDes;
+  const wajib = masukDes && capaiNisab && haulTerpenuhi;
+  return {
+    wajib,
+    nisab,
+    dasar,
+    objekZakat,
+    hanyaSedekah,
+    zakat: wajib ? objekZakat * TARIF : 0,
+    statusKode: !capaiNisab ? "belum-nisab" : haulTerpenuhi ? "wajib" : "tunggu-haul",
+  };
 }
 
 export const rupiah = (n: number) =>

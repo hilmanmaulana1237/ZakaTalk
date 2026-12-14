@@ -7,11 +7,15 @@ import {
   loadCatatan,
   loadJadwal,
   nisabMaal,
+  zakatEmas,
   zakatFitrah,
   zakatMaal,
   zakatPenghasilan,
   zakatPerdagangan,
+  zakatPerusahaan,
+  zakatSaham,
 } from "./zakat";
+import { getBaznasGuide } from "./baznas-guides";
 import { matchCuratedZakatFaq } from "./knowledge";
 import { findProvinceById, getProvinceRicePrice, PROVINSI_BERAS_LIST } from "./market";
 import { buildGroundedSystemPrompt, retrieveZakatContext } from "./zakat-rag";
@@ -107,5 +111,28 @@ describe("zakat", () => {
     const prompt = buildGroundedSystemPrompt("Gaji Rp10 juta per bulan pada 2026");
     expect(prompt).toContain("Rp250.000");
     expect(prompt).toContain("https://baznas.go.id/");
+  });
+
+  it("mendukung kalkulator BAZNAS Perusahaan, Emas, Saham DES & edukasi slug", () => {
+    const pers = zakatPerusahaan(500_000_000, 150_000_000, 2_000_000, true);
+    expect(pers.wajib).toBe(true);
+    expect(pers.zakat).toBe(8_750_000);
+
+    const emas = zakatEmas(100, 2_000_000, true);
+    expect(emas.wajib).toBe(true);
+    expect(emas.gramZakat).toBe(2.5);
+    expect(emas.zakat).toBe(5_000_000);
+
+    const sahamDes = zakatSaham(250_000_000, 30_000_000, 10_000_000, 2_000_000, true, true);
+    expect(sahamDes.wajib).toBe(true);
+    expect(sahamDes.zakat).toBe(1_000_000);
+
+    const sahamNonDes = zakatSaham(250_000_000, 30_000_000, 10_000_000, 2_000_000, true, false);
+    expect(sahamNonDes.wajib).toBe(false);
+    expect(sahamNonDes.hanyaSedekah).toBe(true);
+    expect(sahamNonDes.zakat).toBe(0);
+
+    expect(getBaznasGuide("saham").sourceUrl).toBe("https://baznas.go.id/zakatsaham");
+    expect(getBaznasGuide("mal").sourceUrl).toBe("https://baznas.go.id/zakatmal");
   });
 });

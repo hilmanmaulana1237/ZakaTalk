@@ -65,6 +65,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, []);
 
   const activeIndex = useMemo(() => {
+    if (pathname.startsWith("/edukasi")) return 1;
     const idx = NAV_ITEMS.findIndex((item) =>
       item.to === "/" ? pathname === "/" : pathname.startsWith(item.to),
     );

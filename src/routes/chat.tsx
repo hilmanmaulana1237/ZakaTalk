@@ -8,7 +8,6 @@ import {
   Flag,
   RotateCcw,
   SendHorizontal,
-  ShieldAlert,
   Sparkles,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -203,22 +202,18 @@ function Chat() {
         badge="DeepSeek V4.1 Flash"
       />
 
-      <div className="flex items-center justify-between gap-2 border-b bg-secondary/50 px-4 py-2 text-[11px] text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5 truncate">
-          <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-primary" />
-          <span className="truncate">Bukan fatwa resmi · rujuk amil BAZNAS/LAZ</span>
-        </span>
-        {msgs.length > 1 && (
+      {msgs.length > 1 && (
+        <div className="flex justify-end px-4 pt-3">
           <button
             type="button"
             onClick={() => setMsgs([INITIAL_MSG])}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border bg-card px-2.5 py-0.5 font-semibold text-foreground"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border bg-card px-2.5 py-1 text-[11px] font-semibold text-foreground shadow-sm"
           >
             <RotateCcw className="h-3 w-3" />
-            Reset
+            Reset chat
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Area Percakapan */}
       <div className="flex-1 space-y-3.5 p-4">

@@ -1,8 +1,9 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   BellPlus,
   BookmarkPlus,
+  BookOpen,
   BookOpenCheck,
   CheckCircle2,
   ChevronDown,
@@ -41,28 +42,48 @@ import {
   nisabMaal,
   rupiah,
   todayIsoDate,
+  zakatEmas,
   zakatFitrah,
   zakatMaal,
   zakatPenghasilan,
   zakatPerdagangan,
+  zakatPerusahaan,
+  zakatSaham,
   type AcuanPenghasilan,
   type Hasil,
   type KategoriZakat,
 } from "@/lib/zakat";
 
+const TABS: KategoriZakat[] = [
+  "Penghasilan",
+  "Fitrah",
+  "Mal",
+  "Perusahaan",
+  "Perdagangan",
+  "Emas",
+  "Saham",
+];
+
 export const Route = createFileRoute("/kalkulator")({
+  validateSearch: (search: Record<string, unknown>): { tab?: KategoriZakat } => {
+    const raw = typeof search["tab"] === "string" ? search["tab"] : undefined;
+    if (raw && (TABS as string[]).includes(raw)) {
+      return { tab: raw as KategoriZakat };
+    }
+    return {};
+  },
   head: () => ({
     meta: [
-      { title: "Kalkulator Zakat — ZakaTalk" },
+      { title: "Kalkulator Zakat BAZNAS — ZakaTalk" },
       {
         name: "description",
         content:
-          "Hitung zakat penghasilan, maal, perdagangan, dan fitrah dengan harga emas realtime & beras per provinsi.",
+          "Hitung zakat fitrah, mal, penghasilan, perusahaan, perdagangan, emas, dan saham mengacu BAZNAS RI.",
       },
-      { property: "og:title", content: "Kalkulator Zakat — ZakaTalk" },
+      { property: "og:title", content: "Kalkulator Zakat BAZNAS — ZakaTalk" },
       {
         property: "og:description",
-        content: "Kalkulator zakat BAZNAS 2026 & harga pasar terkini.",
+        content: "Kalkulator zakat resmi mengacu BAZNAS RI & harga pasar terkini.",
       },
       { property: "og:url", content: "https://zakatalk.web.id/kalkulator" },
       { property: "og:type", content: "website" },
@@ -72,8 +93,6 @@ export const Route = createFileRoute("/kalkulator")({
   }),
   component: Kalkulator,
 });
-
-const TABS: KategoriZakat[] = ["Penghasilan", "Maal", "Perdagangan", "Fitrah"];
 
 function Field({
   label,
@@ -268,11 +287,12 @@ function HasilCard({
 
 function Kalkulator() {
   const navigate = useNavigate();
+  const { tab: searchTab } = Route.useSearch();
   const [, setData] = useCatatan();
   const [, setJadwal] = useJadwal();
   const { prices, isFetching, refresh } = useMarketPrices();
 
-  const [tab, setTab] = useState<KategoriZakat>("Penghasilan");
+  const [tab, setTab] = useState<KategoriZakat>(searchTab ?? "Penghasilan");
   const [emas, setEmas] = useState(DEFAULT_EMAS);
   const [emasManual, setEmasManual] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
@@ -280,6 +300,7 @@ function Kalkulator() {
   const [acuanPenghasilan, setAcuanPenghasilan] = useState<AcuanPenghasilan>("baznas-2026");
   const [periodePenghasilan, setPeriodePenghasilan] = useState<"bulanan" | "tahunan">("bulanan");
   const [haulTerpenuhi, setHaulTerpenuhi] = useState(true);
+  const [masukDes, setMasukDes] = useState(true);
 
   const [a, setA] = useState(0);
   const [b, setB] = useState(0);
@@ -291,6 +312,12 @@ function Kalkulator() {
   const [provFilter, setProvFilter] = useState("");
   const [riceGrade, setRiceGrade] = useState<RiceGrade>("medium");
   const [manualBeras, setManualBeras] = useState(14300);
+
+  useEffect(() => {
+    if (searchTab) {
+      setTab(searchTab);
+    }
+  }, [searchTab]);
 
   useEffect(() => {
     setProvId(loadSavedProvinceId());
@@ -339,12 +366,16 @@ function Kalkulator() {
     setC(0);
     setD(0);
     setHaulTerpenuhi(true);
+    setMasukDes(true);
   };
 
   const rule = ZAKAT_RULES[tab];
   const hasilPenghasilan = zakatPenghasilan(a, b, emas, acuanPenghasilan, periodePenghasilan);
-  const hasilMaal = zakatMaal(a, b, c, d, emas, haulTerpenuhi);
+  const hasilMal = zakatMaal(a, b, c, d, emas, haulTerpenuhi);
+  const hasilPerusahaan = zakatPerusahaan(a, d, emas, haulTerpenuhi);
   const hasilPerdagangan = zakatPerdagangan(a, b, c, d, emas, haulTerpenuhi);
+  const hasilEmas = zakatEmas(a, emas, haulTerpenuhi);
+  const hasilSaham = zakatSaham(a, b, c, emas, haulTerpenuhi, masukDes);
   const hasilFitrah = zakatFitrah(jiwa, effectiveBerasPerKg);
 
   const fetchedTimeLabel = prices.fetchedAt
@@ -426,15 +457,18 @@ function Kalkulator() {
   };
 
   const showGoldLivePanel =
-    tab === "Maal" ||
+    tab === "Mal" ||
+    tab === "Perusahaan" ||
     tab === "Perdagangan" ||
+    tab === "Emas" ||
+    tab === "Saham" ||
     (tab === "Penghasilan" && acuanPenghasilan === "emas");
 
   return (
     <div className="pb-4">
       <PageHeader
         title="Kalkulator Zakat"
-        sub="Emas realtime, beras 38 provinsi (14 Des 2026), dan acuan BAZNAS"
+        sub="Mengacu BAZNAS RI: Fitrah, Mal, Penghasilan, Perusahaan, Perdagangan, Emas & Saham"
         badge={
           prices.sourceMode === "realtime"
             ? `Emas ${rupiah(prices.emasPerGram)}/g`
@@ -446,8 +480,8 @@ function Kalkulator() {
         <FadeUp index={0}>
           <div
             role="tablist"
-            aria-label="Kategori zakat"
-            className="grid grid-cols-4 gap-1 rounded-2xl bg-secondary p-1"
+            aria-label="Kategori zakat BAZNAS"
+            className="flex flex-wrap gap-1.5 rounded-2xl bg-secondary p-1.5"
           >
             {TABS.map((t) => (
               <button
@@ -456,7 +490,7 @@ function Kalkulator() {
                 type="button"
                 aria-selected={tab === t}
                 onClick={() => resetTab(t)}
-                className={`rounded-xl py-2.5 text-[11px] font-bold transition-all duration-200 ${
+                className={`flex-1 basis-[22%] rounded-xl px-2 py-2 text-[11px] font-bold transition-all duration-200 ${
                   tab === t
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-secondary-foreground hover:bg-card/60"
@@ -486,6 +520,26 @@ function Kalkulator() {
               </a>
             </div>
             <p className="mt-2 text-xs text-muted-foreground">{rule.note}</p>
+
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Link
+                to="/edukasi/$slug"
+                params={{ slug: rule.slug }}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary transition hover:bg-primary/15"
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                {tab === "Mal" ? "Tentang Zakat Mal" : `Apa itu Zakat ${tab}?`}
+              </Link>
+              {tab !== "Mal" && (
+                <Link
+                  to="/edukasi/$slug"
+                  params={{ slug: "mal" }}
+                  className="inline-flex items-center gap-1 rounded-xl border bg-background px-3 py-1.5 text-xs font-semibold text-muted-foreground transition hover:bg-secondary hover:text-foreground"
+                >
+                  Tentang Zakat Mal
+                </Link>
+              )}
+            </div>
           </div>
 
           <div
@@ -626,7 +680,7 @@ function Kalkulator() {
               </>
             )}
 
-            {tab === "Maal" && (
+            {tab === "Mal" && (
               <>
                 <Field label="Tabungan & deposito" v={a} set={setA} />
                 <Field label="Emas / perak simpanan" v={b} set={setB} />
@@ -634,6 +688,29 @@ function Kalkulator() {
                 <Field label="Utang jatuh tempo" v={d} set={setD} />
                 <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-secondary/60 p-3 text-xs">
                   <span className="font-semibold text-foreground">Sudah capai haul (1 tahun)?</span>
+                  <input
+                    type="checkbox"
+                    checked={haulTerpenuhi}
+                    onChange={(e) => setHaulTerpenuhi(e.target.checked)}
+                    className="h-5 w-5 accent-primary"
+                  />
+                </label>
+              </>
+            )}
+
+            {tab === "Perusahaan" && (
+              <>
+                <Field
+                  label="Aktiva lancar (neraca)"
+                  hint="Kas, piutang, persediaan"
+                  v={a}
+                  set={setA}
+                />
+                <Field label="Kewajiban jangka pendek" v={d} set={setD} />
+                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-secondary/60 p-3 text-xs">
+                  <span className="font-semibold text-foreground">
+                    Perusahaan sudah 1 tahun (haul)?
+                  </span>
                   <input
                     type="checkbox"
                     checked={haulTerpenuhi}
@@ -652,6 +729,62 @@ function Kalkulator() {
                 <Field label="Utang jangka pendek" v={d} set={setD} />
                 <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-secondary/60 p-3 text-xs">
                   <span className="font-semibold text-foreground">Usaha sudah 1 tahun (haul)?</span>
+                  <input
+                    type="checkbox"
+                    checked={haulTerpenuhi}
+                    onChange={(e) => setHaulTerpenuhi(e.target.checked)}
+                    className="h-5 w-5 accent-primary"
+                  />
+                </label>
+              </>
+            )}
+
+            {tab === "Emas" && (
+              <>
+                <Field
+                  label="Jumlah emas simpanan (gram)"
+                  hint={`Nisab ${NISAB_EMAS_GRAM}g`}
+                  prefix="g"
+                  v={a}
+                  set={setA}
+                />
+                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-secondary/60 p-3 text-xs">
+                  <span className="font-semibold text-foreground">
+                    Tersimpan genap 1 tahun (haul)?
+                  </span>
+                  <input
+                    type="checkbox"
+                    checked={haulTerpenuhi}
+                    onChange={(e) => setHaulTerpenuhi(e.target.checked)}
+                    className="h-5 w-5 accent-primary"
+                  />
+                </label>
+              </>
+            )}
+
+            {tab === "Saham" && (
+              <>
+                <Field
+                  label="Total nilai saham (harga pasar)"
+                  hint="Untuk cek nisab 85g"
+                  v={a}
+                  set={setA}
+                />
+                <Field label="Capital gain (keuntungan)" v={b} set={setB} />
+                <Field label="Dividen diterima" v={c} set={setC} />
+                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-secondary/60 p-3 text-xs">
+                  <span className="font-semibold text-foreground">
+                    Masuk Daftar Efek Syariah (DES)?
+                  </span>
+                  <input
+                    type="checkbox"
+                    checked={masukDes}
+                    onChange={(e) => setMasukDes(e.target.checked)}
+                    className="h-5 w-5 accent-primary"
+                  />
+                </label>
+                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-secondary/60 p-3 text-xs">
+                  <span className="font-semibold text-foreground">Sudah capai haul (1 tahun)?</span>
                   <input
                     type="checkbox"
                     checked={haulTerpenuhi}
@@ -828,40 +961,40 @@ function Kalkulator() {
             </HasilCard>
           )}
 
-          {tab === "Maal" && (
+          {tab === "Mal" && (
             <HasilCard
-              h={hasilMaal}
-              kategori="Maal"
+              h={hasilMal}
+              kategori="Mal"
               pdfBusy={pdfBusy}
               langkah={[
-                `Harta bersih: (${rupiah(a + b + c)}) − ${rupiah(d)} = ${rupiah(hasilMaal.dasar)}`,
-                `Nisab 85g emas = ${rupiah(hasilMaal.nisab)}`,
-                hasilMaal.wajib
-                  ? `Zakat = 2,5% × ${rupiah(hasilMaal.dasar)} = ${rupiah(hasilMaal.zakat)}`
-                  : hasilMaal.statusKode === "tunggu-haul"
+                `Harta bersih: (${rupiah(a + b + c)}) − ${rupiah(d)} = ${rupiah(hasilMal.dasar)}`,
+                `Nisab 85g emas = ${rupiah(hasilMal.nisab)}`,
+                hasilMal.wajib
+                  ? `Zakat = 2,5% × ${rupiah(hasilMal.dasar)} = ${rupiah(hasilMal.zakat)}`
+                  : hasilMal.statusKode === "tunggu-haul"
                     ? "Menunggu genap haul 1 tahun."
                     : "Belum mencapai nisab.",
               ]}
-              onSaveTracker={(n) => saveToTracker(n, "Zakat Maal (2,5%)")}
-              onSchedule={(n) => createScheduleFromCalc(n, "Zakat Maal Tahunan", "tahunan")}
+              onSaveTracker={(n) => saveToTracker(n, "Zakat Mal (2,5%)")}
+              onSchedule={(n) => createScheduleFromCalc(n, "Zakat Mal Tahunan", "tahunan")}
               onDownloadPdf={() =>
                 handleExportPdf(
-                  "Zakat Maal",
-                  hasilMaal.wajib
+                  "Zakat Mal",
+                  hasilMal.wajib
                     ? "Wajib zakat (2,5%)"
-                    : hasilMaal.statusKode === "tunggu-haul"
+                    : hasilMal.statusKode === "tunggu-haul"
                       ? "Capai nisab, tunggu haul 1 tahun"
                       : "Belum mencapai nisab",
-                  hasilMaal.wajib,
-                  hasilMaal.zakat,
+                  hasilMal.wajib,
+                  hasilMal.zakat,
                   [
                     { label: "Harga Emas Acuan", value: `${rupiah(emas)}/g` },
                     { label: "Tabungan & Deposito", value: rupiah(a) },
                     { label: "Emas / Perak Simpanan", value: rupiah(b) },
                     { label: "Investasi & Piutang", value: rupiah(c) },
                     { label: "Utang Jatuh Tempo", value: rupiah(d) },
-                    { label: "Harta Bersih", value: rupiah(hasilMaal.dasar) },
-                    { label: "Nisab (85g Emas)", value: rupiah(hasilMaal.nisab) },
+                    { label: "Harta Bersih", value: rupiah(hasilMal.dasar) },
+                    { label: "Nisab (85g Emas)", value: rupiah(hasilMal.nisab) },
                     {
                       label: "Status Haul (1 Tahun)",
                       value: haulTerpenuhi ? "Terpenuhi" : "Belum",
@@ -869,16 +1002,180 @@ function Kalkulator() {
                   ],
                   [
                     `Total harta kotor: ${rupiah(a + b + c)}`,
-                    `Dikurangi utang jatuh tempo (${rupiah(d)}) = ${rupiah(hasilMaal.dasar)}`,
-                    `Dibandingkan nisab 85g emas = ${rupiah(hasilMaal.nisab)}`,
-                    hasilMaal.wajib
-                      ? `Zakat = 2,5% x ${rupiah(hasilMaal.dasar)} = ${rupiah(hasilMaal.zakat)}`
+                    `Dikurangi utang jatuh tempo (${rupiah(d)}) = ${rupiah(hasilMal.dasar)}`,
+                    `Dibandingkan nisab 85g emas = ${rupiah(hasilMal.nisab)}`,
+                    hasilMal.wajib
+                      ? `Zakat = 2,5% x ${rupiah(hasilMal.dasar)} = ${rupiah(hasilMal.zakat)}`
                       : "Belum wajib ditunaikan.",
                   ],
                 )
               }
             >
               <p className="mt-1 text-xs opacity-85">Syarat nisab 85g emas &amp; haul 1 tahun</p>
+            </HasilCard>
+          )}
+
+          {tab === "Perusahaan" && (
+            <HasilCard
+              h={hasilPerusahaan}
+              kategori="Perusahaan"
+              pdfBusy={pdfBusy}
+              langkah={[
+                `Aktiva lancar bersih: ${rupiah(a)} − ${rupiah(d)} = ${rupiah(hasilPerusahaan.dasar)}`,
+                `Nisab 85g emas = ${rupiah(hasilPerusahaan.nisab)}`,
+                hasilPerusahaan.wajib
+                  ? `Zakat = 2,5% × ${rupiah(hasilPerusahaan.dasar)} = ${rupiah(hasilPerusahaan.zakat)}`
+                  : hasilPerusahaan.statusKode === "tunggu-haul"
+                    ? "Menunggu genap haul 1 tahun."
+                    : "Belum mencapai nisab.",
+              ]}
+              onSaveTracker={(n) => saveToTracker(n, "Zakat Perusahaan (2,5%)")}
+              onSchedule={(n) => createScheduleFromCalc(n, "Zakat Perusahaan Tahunan", "tahunan")}
+              onDownloadPdf={() =>
+                handleExportPdf(
+                  "Zakat Perusahaan",
+                  hasilPerusahaan.wajib
+                    ? "Wajib zakat (2,5%)"
+                    : hasilPerusahaan.statusKode === "tunggu-haul"
+                      ? "Capai nisab, tunggu haul 1 tahun"
+                      : "Belum mencapai nisab",
+                  hasilPerusahaan.wajib,
+                  hasilPerusahaan.zakat,
+                  [
+                    { label: "Harga Emas Acuan", value: `${rupiah(emas)}/g` },
+                    { label: "Aktiva Lancar (Neraca)", value: rupiah(a) },
+                    { label: "Kewajiban Jangka Pendek", value: rupiah(d) },
+                    { label: "Aktiva Lancar Bersih", value: rupiah(hasilPerusahaan.dasar) },
+                    { label: "Nisab (85g Emas)", value: rupiah(hasilPerusahaan.nisab) },
+                    {
+                      label: "Status Haul (1 Tahun)",
+                      value: haulTerpenuhi ? "Terpenuhi" : "Belum",
+                    },
+                  ],
+                  [
+                    `Aktiva lancar bersih = ${rupiah(a)} - ${rupiah(d)} = ${rupiah(hasilPerusahaan.dasar)}`,
+                    `Nisab 85g emas = ${rupiah(hasilPerusahaan.nisab)}`,
+                    hasilPerusahaan.wajib
+                      ? `Zakat perusahaan = 2,5% x ${rupiah(hasilPerusahaan.dasar)} = ${rupiah(hasilPerusahaan.zakat)}`
+                      : "Belum wajib ditunaikan.",
+                  ],
+                )
+              }
+            >
+              <p className="mt-1 text-xs opacity-85">
+                Neraca: aktiva lancar − kewajiban pendek (2,5%)
+              </p>
+            </HasilCard>
+          )}
+
+          {tab === "Emas" && (
+            <HasilCard
+              h={hasilEmas}
+              kategori="Emas"
+              pdfBusy={pdfBusy}
+              langkah={[
+                `Nilai emas: ${a}g × ${rupiah(emas)}/g = ${rupiah(hasilEmas.dasar)}`,
+                `Nisab: ${NISAB_EMAS_GRAM}g (${rupiah(hasilEmas.nisab)})`,
+                hasilEmas.wajib
+                  ? `Zakat = 2,5% × ${a}g = ${hasilEmas.gramZakat.toFixed(2)}g (${rupiah(hasilEmas.zakat)})`
+                  : hasilEmas.statusKode === "tunggu-haul"
+                    ? "Menunggu tersimpan 1 tahun (haul)."
+                    : `Belum mencapai ${NISAB_EMAS_GRAM} gram.`,
+              ]}
+              onSaveTracker={(n) => saveToTracker(n, `Zakat Emas (${a}g)`)}
+              onSchedule={(n) => createScheduleFromCalc(n, "Zakat Emas Tahunan", "tahunan")}
+              onDownloadPdf={() =>
+                handleExportPdf(
+                  "Zakat Emas",
+                  hasilEmas.wajib
+                    ? `Wajib zakat (${hasilEmas.gramZakat.toFixed(2)}g emas)`
+                    : hasilEmas.statusKode === "tunggu-haul"
+                      ? "Capai nisab, tunggu haul 1 tahun"
+                      : "Belum mencapai nisab 85g",
+                  hasilEmas.wajib,
+                  hasilEmas.zakat,
+                  [
+                    { label: "Berat Emas Simpanan", value: `${a} gram` },
+                    { label: "Harga Emas Acuan", value: `${rupiah(emas)}/g` },
+                    { label: "Total Nilai Emas", value: rupiah(hasilEmas.dasar) },
+                    { label: "Nisab (85g Emas)", value: rupiah(hasilEmas.nisab) },
+                    {
+                      label: "Takaran Zakat Emas",
+                      value: `${hasilEmas.gramZakat.toFixed(2)} gram`,
+                    },
+                  ],
+                  [
+                    `Berat emas = ${a} gram (nisab minimal 85 gram)`,
+                    `Nilai emas = ${rupiah(hasilEmas.dasar)}`,
+                    hasilEmas.wajib
+                      ? `Zakat = 2,5% x ${a}g = ${hasilEmas.gramZakat.toFixed(2)}g (${rupiah(hasilEmas.zakat)})`
+                      : "Belum wajib ditunaikan.",
+                  ],
+                )
+              }
+            >
+              <p className="mt-1 text-xs opacity-85">
+                {hasilEmas.wajib
+                  ? `Setara ${hasilEmas.gramZakat.toFixed(2)} gram emas · 2,5%`
+                  : `Minimal ${NISAB_EMAS_GRAM}g emas & tersimpan 1 tahun`}
+              </p>
+            </HasilCard>
+          )}
+
+          {tab === "Saham" && (
+            <HasilCard
+              h={hasilSaham}
+              kategori="Saham"
+              pdfBusy={pdfBusy}
+              langkah={[
+                `Nilai portofolio + dividen: ${rupiah(a)} + ${rupiah(c)} = ${rupiah(hasilSaham.dasar)}`,
+                `Nisab 85g emas = ${rupiah(hasilSaham.nisab)}`,
+                !masukDes
+                  ? "Saham non-DES: menurut BAZNAS diterima sebagai sedekah/infak."
+                  : hasilSaham.wajib
+                    ? `Zakat = 2,5% × (${rupiah(b)} + ${rupiah(c)}) = ${rupiah(hasilSaham.zakat)}`
+                    : hasilSaham.statusKode === "tunggu-haul"
+                      ? "Menunggu genap haul 1 tahun."
+                      : "Belum mencapai nisab.",
+              ]}
+              onSaveTracker={(n) => saveToTracker(n, "Zakat Saham DES (2,5%)")}
+              onSchedule={(n) => createScheduleFromCalc(n, "Zakat Saham Tahunan", "tahunan")}
+              onDownloadPdf={() =>
+                handleExportPdf(
+                  "Zakat Saham",
+                  !masukDes
+                    ? "Non-DES (hanya infak/sedekah)"
+                    : hasilSaham.wajib
+                      ? "Wajib zakat (2,5%)"
+                      : hasilSaham.statusKode === "tunggu-haul"
+                        ? "Capai nisab, tunggu haul 1 tahun"
+                        : "Belum mencapai nisab",
+                  hasilSaham.wajib,
+                  hasilSaham.zakat,
+                  [
+                    { label: "Total Nilai Saham (Pasar)", value: rupiah(a) },
+                    { label: "Capital Gain", value: rupiah(b) },
+                    { label: "Dividen", value: rupiah(c) },
+                    { label: "Status DES", value: masukDes ? "Ya (Efek Syariah)" : "Non-DES" },
+                    { label: "Nisab (85g Emas)", value: rupiah(hasilSaham.nisab) },
+                  ],
+                  [
+                    `Portofolio + dividen = ${rupiah(hasilSaham.dasar)} (nisab ${rupiah(hasilSaham.nisab)})`,
+                    `Objek zakat (Capital Gain + Dividen) = ${rupiah(hasilSaham.objekZakat)}`,
+                    !masukDes
+                      ? "Saham di luar Daftar Efek Syariah (DES) dialihkan sebagai sedekah/infak."
+                      : hasilSaham.wajib
+                        ? `Zakat saham = 2,5% x ${rupiah(hasilSaham.objekZakat)} = ${rupiah(hasilSaham.zakat)}`
+                        : "Belum wajib ditunaikan.",
+                  ],
+                )
+              }
+            >
+              <p className="mt-1 text-xs opacity-85">
+                {hasilSaham.hanyaSedekah
+                  ? "Non-DES: BAZNAS menerima sebagai sedekah/infak (bukan zakat)."
+                  : "DES: 2,5% × (Capital Gain + Dividen) · nisab 85g emas"}
+              </p>
             </HasilCard>
           )}
 

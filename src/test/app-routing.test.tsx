@@ -27,6 +27,8 @@ describe("App routing", () => {
     "/tracker",
     "/lembaga",
     "/chat",
+    "/edukasi/saham",
+    "/edukasi/mal",
     "/demo",
     "/api/chat",
     "/api/market-prices",

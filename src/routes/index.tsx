@@ -210,7 +210,7 @@ function Index() {
           </div>
           <div className="mt-2.5">
             <p className="text-sm font-bold leading-tight">Hitung Zakat</p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">4 kategori</p>
+            <p className="mt-0.5 text-[11px] text-muted-foreground">7 jenis BAZNAS</p>
           </div>
         </Link>
 
