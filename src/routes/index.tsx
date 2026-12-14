@@ -291,9 +291,9 @@ function Index() {
               </div>
 
               {total > 0 ? (
-                <div className="mt-5 flex h-36 items-end gap-1 sm:gap-2">
+                <div className="mt-5 flex h-32 items-end gap-1.5">
                   {perBulan.map((v, i) => {
-                    const pct = Math.max(v ? 8 : 4, Math.round((v / max) * 100));
+                    const pct = Math.max(v ? 10 : 4, Math.round((v / max) * 100));
                     const isActive = hoveredMonth === i;
                     return (
                       <button
@@ -305,13 +305,6 @@ function Index() {
                         aria-label={`${BULAN[i]}: ${rupiah(v)}`}
                         className="group flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5 focus:outline-none"
                       >
-                        <span
-                          className={`hidden text-[9px] font-semibold transition-opacity sm:block ${
-                            isActive || v > 0 ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                          }`}
-                        >
-                          {v > 0 ? rupiahCompact(v) : ""}
-                        </span>
                         <div className="flex h-24 w-full items-end">
                           <div
                             className={`animate-bar-grow w-full rounded-t-md transition-all duration-300 ${
@@ -330,7 +323,7 @@ function Index() {
                           />
                         </div>
                         <span
-                          className={`text-[8.5px] font-semibold tracking-tighter ${
+                          className={`text-[9px] font-semibold tracking-tighter ${
                             isActive ? "text-primary" : "text-muted-foreground"
                           }`}
                         >
