@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Clock,
   Download,
+  ExternalLink,
   Pencil,
   Plus,
   Printer,
@@ -28,6 +29,7 @@ import {
 import { useCatatan } from "@/lib/useCatatan";
 import { useJadwal } from "@/lib/useJadwal";
 import {
+  BAZNAS_PAY_URL,
   advanceJadwalDate,
   getDueStatus,
   rupiah,
@@ -525,6 +527,17 @@ function Tracker() {
                         </p>
                       </div>
                       <div className="no-print flex shrink-0 items-center">
+                        {planned && d.jenis === "Zakat" && (
+                          <a
+                            href={BAZNAS_PAY_URL}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="mr-1 inline-flex items-center gap-1 rounded-lg bg-primary/10 px-2 py-1 text-[11px] font-bold text-primary hover:bg-primary/15"
+                          >
+                            Bayar
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
                         <button
                           type="button"
                           aria-label="Edit catatan"
@@ -730,13 +743,22 @@ function Tracker() {
                     </div>
 
                     <div className="mt-3 flex flex-wrap gap-2 border-t pt-3">
+                      <a
+                        href={BAZNAS_PAY_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center justify-center gap-1 rounded-xl border border-primary/25 bg-primary/10 px-3 py-2 text-xs font-bold text-primary hover:bg-primary/15"
+                      >
+                        Bayar BAZNAS
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
                       <button
                         type="button"
                         onClick={() => bayarJadwal(j)}
                         className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
-                        Catat Lunas &amp; Majukan Jadwal
+                        Catat Lunas
                       </button>
                       <button
                         type="button"

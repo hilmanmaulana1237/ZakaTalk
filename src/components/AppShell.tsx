@@ -4,6 +4,7 @@ import {
   Building2,
   Calculator,
   CheckCircle2,
+  ExternalLink,
   HeartHandshake,
   Home,
   MessageCircle,
@@ -18,6 +19,7 @@ import { SplashScreen } from "@/components/SplashScreen";
 import { useCatatan } from "@/lib/useCatatan";
 import { useJadwal } from "@/lib/useJadwal";
 import {
+  BAZNAS_PAY_URL,
   advanceJadwalDate,
   getDueStatus,
   rupiah,
@@ -166,6 +168,15 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
+                <a
+                  href={BAZNAS_PAY_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg bg-amber-500 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-amber-600"
+                >
+                  Bayar
+                  <ExternalLink className="h-3 w-3" />
+                </a>
                 <button
                   type="button"
                   onClick={() => bayarJadwalCepat(dueItems[0]!.item)}

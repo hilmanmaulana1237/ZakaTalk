@@ -11,6 +11,7 @@ import {
 import { PageHeader } from "@/components/AppShell";
 import { FadeUp } from "@/components/Motion";
 import { AYAT_LANDASAN, EDUKASI_TOPICS, LEMBAGA_LIST, type KategoriLembaga } from "@/lib/knowledge";
+import { BAZNAS_PAY_URL } from "@/lib/zakat";
 
 export const Route = createFileRoute("/lembaga")({
   head: () => ({
@@ -120,17 +121,30 @@ function Lembaga() {
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t pt-3">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3">
                 <span className="text-[11px] text-muted-foreground">Cek: {l.verifiedAt}</span>
-                <a
-                  href={l.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
-                >
-                  Situs Resmi
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                <div className="flex items-center gap-1.5">
+                  {l.id === "baznas" && (
+                    <a
+                      href={BAZNAS_PAY_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-xl bg-accent px-3 py-2 text-xs font-bold text-accent-foreground hover:bg-accent/90"
+                    >
+                      Bayar Zakat
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  <a
+                    href={l.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+                  >
+                    Situs Resmi
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
             </div>
           ))}

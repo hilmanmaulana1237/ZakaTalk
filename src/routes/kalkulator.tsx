@@ -15,9 +15,11 @@ import {
   RefreshCw,
   Scale,
   TrendingUp,
+  Wallet,
 } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/AppShell";
+import { BayarBaznasDialog } from "@/components/BayarBaznasDialog";
 import { AnimatedRupiah, FadeUp, SmoothProgress } from "@/components/Motion";
 import {
   BERAS_UPDATED_DATE,
@@ -137,6 +139,7 @@ function HasilCard({
   h,
   kategori,
   langkah,
+  onBayar,
   onSaveTracker,
   onSchedule,
   onDownloadPdf,
@@ -146,6 +149,7 @@ function HasilCard({
   h: Hasil;
   kategori: KategoriZakat;
   langkah: string[];
+  onBayar: (nominal: number) => void;
   onSaveTracker: (nominal: number) => void;
   onSchedule: (nominal: number) => void;
   onDownloadPdf: () => void;
@@ -240,33 +244,50 @@ function HasilCard({
         )}
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="mt-4 space-y-2">
         <button
           type="button"
           disabled={h.zakat <= 0}
-          onClick={() => onSaveTracker(Math.round(h.zakat))}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold transition active:scale-[0.98] disabled:opacity-45 ${
+          onClick={() => onBayar(Math.round(h.zakat))}
+          className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs font-bold shadow-sm transition active:scale-[0.98] disabled:opacity-45 ${
             h.wajib
               ? "bg-accent text-accent-foreground hover:bg-accent/90"
               : "bg-primary text-primary-foreground hover:bg-primary/90"
           }`}
         >
-          <BookmarkPlus className="h-3.5 w-3.5" />
-          Simpan Tracker
+          <Wallet className="h-4 w-4" />
+          Bayar via BAZNAS Resmi
+          <ExternalLink className="h-3.5 w-3.5" />
         </button>
-        <button
-          type="button"
-          disabled={h.zakat <= 0}
-          onClick={() => onSchedule(Math.round(h.zakat))}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-semibold transition active:scale-[0.98] disabled:opacity-45 ${
-            h.wajib
-              ? "border-primary-foreground/25 bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20"
-              : "bg-card text-foreground hover:bg-secondary"
-          }`}
-        >
-          <BellPlus className="h-3.5 w-3.5" />
-          Jadwalkan
-        </button>
+
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            disabled={h.zakat <= 0}
+            onClick={() => onSaveTracker(Math.round(h.zakat))}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-semibold transition active:scale-[0.98] disabled:opacity-45 ${
+              h.wajib
+                ? "border-primary-foreground/25 bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20"
+                : "bg-card text-foreground hover:bg-secondary"
+            }`}
+          >
+            <BookmarkPlus className="h-3.5 w-3.5" />
+            Simpan Tracker
+          </button>
+          <button
+            type="button"
+            disabled={h.zakat <= 0}
+            onClick={() => onSchedule(Math.round(h.zakat))}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-semibold transition active:scale-[0.98] disabled:opacity-45 ${
+              h.wajib
+                ? "border-primary-foreground/25 bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20"
+                : "bg-card text-foreground hover:bg-secondary"
+            }`}
+          >
+            <BellPlus className="h-3.5 w-3.5" />
+            Jadwalkan
+          </button>
+        </div>
       </div>
       <button
         type="button"
@@ -296,6 +317,7 @@ function Kalkulator() {
   const [emas, setEmas] = useState(DEFAULT_EMAS);
   const [emasManual, setEmasManual] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [bayarModal, setBayarModal] = useState<{ nominal: number; label: string } | null>(null);
 
   const [acuanPenghasilan, setAcuanPenghasilan] = useState<AcuanPenghasilan>("baznas-2026");
   const [periodePenghasilan, setPeriodePenghasilan] = useState<"bulanan" | "tahunan">("bulanan");
@@ -382,7 +404,12 @@ function Kalkulator() {
     ? new Date(prices.fetchedAt).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
     : "";
 
-  const saveToTracker = (nominal: number, label: string) => {
+  const saveToTracker = (
+    nominal: number,
+    label: string,
+    status: "dibayar" | "direncanakan" = "direncanakan",
+    lembaga = "Rencana Penyaluran",
+  ) => {
     if (nominal <= 0) return;
     setData((prev) => [
       {
@@ -390,14 +417,14 @@ function Kalkulator() {
         jenis: "Zakat",
         nominal,
         tanggal: todayIsoDate(),
-        lembaga: "Rencana Penyaluran",
+        lembaga,
         ket: label,
-        status: "direncanakan",
+        status,
         sumber: "kalkulator",
       },
       ...prev,
     ]);
-    toast.success("Disimpan ke Tracker!", {
+    toast.success(status === "dibayar" ? "Pembayaran dicatat ke Tracker!" : "Disimpan ke Tracker!", {
       action: { label: "Buka", onClick: () => navigate({ to: "/tracker" }) },
     });
   };
@@ -914,6 +941,9 @@ function Kalkulator() {
                   ? `Zakat = 2,5% × ${rupiah(hasilPenghasilan.dasar)} = ${rupiah(hasilPenghasilan.zakat)}`
                   : "Belum mencapai nisab.",
               ]}
+              onBayar={(n) =>
+                setBayarModal({ nominal: n, label: `Zakat Penghasilan (${periodePenghasilan})` })
+              }
               onSaveTracker={(n) => saveToTracker(n, `Zakat penghasilan (${periodePenghasilan})`)}
               onSchedule={(n) =>
                 createScheduleFromCalc(
@@ -975,6 +1005,7 @@ function Kalkulator() {
                     ? "Menunggu genap haul 1 tahun."
                     : "Belum mencapai nisab.",
               ]}
+              onBayar={(n) => setBayarModal({ nominal: n, label: "Zakat Mal (2,5%)" })}
               onSaveTracker={(n) => saveToTracker(n, "Zakat Mal (2,5%)")}
               onSchedule={(n) => createScheduleFromCalc(n, "Zakat Mal Tahunan", "tahunan")}
               onDownloadPdf={() =>
@@ -1029,6 +1060,7 @@ function Kalkulator() {
                     ? "Menunggu genap haul 1 tahun."
                     : "Belum mencapai nisab.",
               ]}
+              onBayar={(n) => setBayarModal({ nominal: n, label: "Zakat Perusahaan (2,5%)" })}
               onSaveTracker={(n) => saveToTracker(n, "Zakat Perusahaan (2,5%)")}
               onSchedule={(n) => createScheduleFromCalc(n, "Zakat Perusahaan Tahunan", "tahunan")}
               onDownloadPdf={() =>
@@ -1082,6 +1114,7 @@ function Kalkulator() {
                     ? "Menunggu tersimpan 1 tahun (haul)."
                     : `Belum mencapai ${NISAB_EMAS_GRAM} gram.`,
               ]}
+              onBayar={(n) => setBayarModal({ nominal: n, label: `Zakat Emas (${a}g)` })}
               onSaveTracker={(n) => saveToTracker(n, `Zakat Emas (${a}g)`)}
               onSchedule={(n) => createScheduleFromCalc(n, "Zakat Emas Tahunan", "tahunan")}
               onDownloadPdf={() =>
@@ -1138,6 +1171,7 @@ function Kalkulator() {
                       ? "Menunggu genap haul 1 tahun."
                       : "Belum mencapai nisab.",
               ]}
+              onBayar={(n) => setBayarModal({ nominal: n, label: "Zakat Saham DES (2,5%)" })}
               onSaveTracker={(n) => saveToTracker(n, "Zakat Saham DES (2,5%)")}
               onSchedule={(n) => createScheduleFromCalc(n, "Zakat Saham Tahunan", "tahunan")}
               onDownloadPdf={() =>
@@ -1193,6 +1227,7 @@ function Kalkulator() {
                     ? "Menunggu genap haul 1 tahun."
                     : "Belum mencapai nisab.",
               ]}
+              onBayar={(n) => setBayarModal({ nominal: n, label: "Zakat Perdagangan (2,5%)" })}
               onSaveTracker={(n) => saveToTracker(n, "Zakat Perdagangan (2,5%)")}
               onSchedule={(n) => createScheduleFromCalc(n, "Zakat Perdagangan Tahunan", "tahunan")}
               onDownloadPdf={() =>
@@ -1251,57 +1286,92 @@ function Kalkulator() {
                 {hasilFitrah.beras} kg × {rupiah(effectiveBerasPerKg)}/kg
               </p>
 
-              <div className="mt-4 grid grid-cols-2 gap-2">
+              <div className="mt-4 space-y-2">
                 <button
                   type="button"
                   disabled={hasilFitrah.zakat <= 0}
                   onClick={() =>
-                    saveToTracker(
-                      Math.round(hasilFitrah.zakat),
-                      `Zakat fitrah (${jiwa} jiwa, ${riceGrade === "manual" ? "manual" : selectedProv.provinsi})`,
-                    )
+                    setBayarModal({
+                      nominal: Math.round(hasilFitrah.zakat),
+                      label: `Zakat Fitrah (${jiwa} jiwa)`,
+                    })
                   }
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent px-3 py-2.5 text-xs font-bold text-accent-foreground hover:bg-accent/90 disabled:opacity-45"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-3 py-3 text-xs font-bold text-accent-foreground shadow-sm transition hover:bg-accent/90 active:scale-[0.98] disabled:opacity-45"
                 >
-                  <BookmarkPlus className="h-3.5 w-3.5" />
-                  Simpan Tracker
+                  <Wallet className="h-4 w-4" />
+                  Bayar via BAZNAS Resmi
+                  <ExternalLink className="h-3.5 w-3.5" />
                 </button>
-                <button
-                  type="button"
-                  disabled={pdfBusy}
-                  onClick={() =>
-                    handleExportPdf(
-                      "Zakat Fitrah",
-                      `${jiwa} jiwa (${hasilFitrah.beras} kg beras)`,
-                      true,
-                      hasilFitrah.zakat,
-                      [
-                        {
-                          label: "Provinsi Acuan",
-                          value: riceGrade === "manual" ? "Input Manual" : selectedProv.provinsi,
-                        },
-                        { label: "Kualitas Beras", value: riceGrade.toUpperCase() },
-                        { label: "Jumlah Jiwa", value: `${jiwa} orang` },
-                        { label: "Total Beras (2,5 kg/jiwa)", value: `${hasilFitrah.beras} kg` },
-                        { label: "Harga Beras / kg", value: rupiah(effectiveBerasPerKg) },
-                      ],
-                      [
-                        `Kebutuhan beras = ${jiwa} jiwa x 2,5 kg = ${hasilFitrah.beras} kg`,
-                        `Harga beras acuan = ${rupiah(effectiveBerasPerKg)}/kg`,
-                        `Estimasi nilai uang = ${hasilFitrah.beras} x ${rupiah(effectiveBerasPerKg)} = ${rupiah(hasilFitrah.zakat)}`,
-                      ],
-                    )
-                  }
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-primary-foreground/25 bg-primary-foreground/10 px-3 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary-foreground/20 disabled:opacity-55"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  {pdfBusy ? "Menyiapkan…" : "Unduh PDF"}
-                </button>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    disabled={hasilFitrah.zakat <= 0}
+                    onClick={() =>
+                      saveToTracker(
+                        Math.round(hasilFitrah.zakat),
+                        `Zakat fitrah (${jiwa} jiwa, ${riceGrade === "manual" ? "manual" : selectedProv.provinsi})`,
+                      )
+                    }
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-primary-foreground/25 bg-primary-foreground/10 px-3 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary-foreground/20 disabled:opacity-45"
+                  >
+                    <BookmarkPlus className="h-3.5 w-3.5" />
+                    Simpan Tracker
+                  </button>
+                  <button
+                    type="button"
+                    disabled={pdfBusy}
+                    onClick={() =>
+                      handleExportPdf(
+                        "Zakat Fitrah",
+                        `${jiwa} jiwa (${hasilFitrah.beras} kg beras)`,
+                        true,
+                        hasilFitrah.zakat,
+                        [
+                          {
+                            label: "Provinsi Acuan",
+                            value: riceGrade === "manual" ? "Input Manual" : selectedProv.provinsi,
+                          },
+                          { label: "Kualitas Beras", value: riceGrade.toUpperCase() },
+                          { label: "Jumlah Jiwa", value: `${jiwa} orang` },
+                          { label: "Total Beras (2,5 kg/jiwa)", value: `${hasilFitrah.beras} kg` },
+                          { label: "Harga Beras / kg", value: rupiah(effectiveBerasPerKg) },
+                        ],
+                        [
+                          `Kebutuhan beras = ${jiwa} jiwa x 2,5 kg = ${hasilFitrah.beras} kg`,
+                          `Harga beras acuan = ${rupiah(effectiveBerasPerKg)}/kg`,
+                          `Estimasi nilai uang = ${hasilFitrah.beras} x ${rupiah(effectiveBerasPerKg)} = ${rupiah(hasilFitrah.zakat)}`,
+                        ],
+                      )
+                    }
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-primary-foreground/25 bg-primary-foreground/10 px-3 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary-foreground/20 disabled:opacity-55"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    {pdfBusy ? "Menyiapkan…" : "Unduh PDF"}
+                  </button>
+                </div>
               </div>
             </div>
           )}
         </FadeUp>
       </div>
+
+      <BayarBaznasDialog
+        open={Boolean(bayarModal)}
+        onOpenChange={(open) => {
+          if (!open) setBayarModal(null);
+        }}
+        kategoriLabel={bayarModal?.label ?? "Zakat"}
+        nominal={bayarModal?.nominal ?? 0}
+        onRecord={(status) => {
+          if (!bayarModal) return;
+          saveToTracker(
+            bayarModal.nominal,
+            `${bayarModal.label} (via bayarzakat.baznas.go.id)`,
+            status,
+            "BAZNAS RI",
+          );
+        }}
+      />
     </div>
   );
 }

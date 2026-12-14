@@ -2,6 +2,7 @@ import { addMonths, addYears, format, parseISO } from "date-fns";
 
 export const NISAB_EMAS_GRAM = 85;
 export const TARIF = 0.025;
+export const BAZNAS_PAY_URL = "https://bayarzakat.baznas.go.id/zakat";
 
 /** Acuan resmi SK Ketua BAZNAS RI untuk Zakat Pendapatan & Jasa Tahun 2026. */
 export const BAZNAS_2026_NISAB_TAHUNAN = 91_681_728;

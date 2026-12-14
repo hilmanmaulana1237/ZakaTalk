@@ -12,6 +12,7 @@ import {
 import { PageHeader } from "@/components/AppShell";
 import { FadeUp } from "@/components/Motion";
 import { BAZNAS_GUIDE_LIST, getBaznasGuide } from "@/lib/baznas-guides";
+import { BAZNAS_PAY_URL } from "@/lib/zakat";
 
 export const Route = createFileRoute("/edukasi/$slug")({
   head: ({ params }) => {
@@ -164,6 +165,16 @@ function EdukasiDetailPage() {
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{guide.caraBayar}</p>
 
             <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <a
+                href={BAZNAS_PAY_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent px-4 py-3 text-xs font-bold text-accent-foreground shadow-sm transition hover:bg-accent/90 sm:col-span-2"
+              >
+                <Wallet className="h-3.5 w-3.5" />
+                Bayar {guide.kategori} di bayarzakat.baznas.go.id
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
               <Link
                 to="/kalkulator"
                 search={{ tab: guide.kategori }}
