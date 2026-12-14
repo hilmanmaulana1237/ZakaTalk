@@ -1,8 +1,40 @@
-# ZakaTalk — Aplikasi Zakat, Wealth and Wellbeing
+<div align="center">
 
-![Project](https://img.shields.io/badge/Project-ICT%20dan%20Islam-0f5a46)
-![Prototype](https://img.shields.io/badge/Model-Prototype-d4a843)
-![Platform](<https://img.shields.io/badge/Platform-Full%20PWA%20(Web%20%26%20Android)-18795e>)
+<img src="assets/banner.jpg" alt="ZakaTalk — Aplikasi Zakat, Wealth & Wellbeing" width="100%" />
+
+<br />
+
+<a href="#our-team">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=0F5A46&center=true&vCenter=true&width=760&height=50&lines=ZakaTalk%3A+Aplikasi+Zakat%2C+Wealth+%26+Wellbeing;Kalkulator+BAZNAS+2026+%7C+Emas+Live+%26+38+Provinsi;Tracker+Amal%2C+Jadwal+Rutin+%26+Laporan+PDF;Asisten+Edukasi+Zakat+DeepSeek+V4.1+Flash" alt="Typing SVG" />
+</a>
+
+<br /><br />
+
+![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TanStack](https://img.shields.io/badge/TanStack_Start-0F5A46?style=for-the-badge&logo=reactrouter&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![PWA](https://img.shields.io/badge/Full_PWA-18795E?style=for-the-badge&logo=pwa&logoColor=white)
+![OpenRouter](https://img.shields.io/badge/OpenRouter_DeepSeek-6366F1?style=for-the-badge&logo=openai&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+<br />
+
+[**Our Team**](#our-team) &nbsp;•&nbsp;
+[**Business Understanding**](#business-understanding) &nbsp;•&nbsp;
+[**Data & Fitur**](#data-understanding) &nbsp;•&nbsp;
+[**Arsitektur**](#software-architecture) &nbsp;•&nbsp;
+[**Preview Aplikasi**](#preview-aplikasi-full-pwa) &nbsp;•&nbsp;
+[**Cara Menjalankan**](#menjalankan-secara-lokal)
+
+<br />
+
+<a href="https://zakat-wealth-and-wellbeing.lovable.app">
+  <img src="https://img.shields.io/badge/Live_Prototype-ZakaTalk-0f5a46?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Prototype ZakaTalk" />
+</a>
+
+</div>
+
+<br />
 
 # Our Team
 
@@ -10,24 +42,31 @@
 
 <div align="center">
 
-### Tim Pengembang
+<img src="assets/faraby.svg" width="128" alt="Muhammad Faraby Thahrurrasyid" />
+<img src="assets/nabila.svg" width="128" alt="Nabila Aulia" />
+<img src="assets/hilman.svg" width="128" alt="Hilman Maulana" />
+<img src="assets/naisila.svg" width="128" alt="Naisila Zia Ulhaq" />
 
-|                             Muhammad Faraby Thahrurrasyid                              |                                      Nabila Aulia                                      |                                     Hilman Maulana                                     |                                    Naisila Zia Ulhaq                                     |
-| :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------: |
-|                                      `1237050142`                                      |                                      `1237050002`                                      |                                      `1237050020`                                      |                                       `1237050035`                                       |
-| [![Faraby](https://img.shields.io/badge/Developer-Faraby-0f5a46)](https://github.com/) | [![Nabila](https://img.shields.io/badge/Developer-Nabila-0f5a46)](https://github.com/) | [![Hilman](https://img.shields.io/badge/Developer-Hilman-0f5a46)](https://github.com/) | [![Naisila](https://img.shields.io/badge/Developer-Naisila-0f5a46)](https://github.com/) |
+<br />
 
-<br>
+[![Faraby](https://img.shields.io/badge/Muhammad%20Faraby%20T.-1237050142-0f5a46)](#our-team)
+[![Nabila](https://img.shields.io/badge/Nabila%20Aulia-1237050002-0f5a46)](#our-team)
+[![Hilman](https://img.shields.io/badge/Hilman%20Maulana-1237050020-0f5a46)](#our-team)
+[![Naisila](https://img.shields.io/badge/Naisila%20Zia%20Ulhaq-1237050035-0f5a46)](#our-team)
 
-[Teknik Informatika](http://if.uinsgd.ac.id/) · [UIN Sunan Gunung Djati Bandung](https://uinsgd.ac.id/)
+<br />
 
----
+[Teknik Informatika](http://if.uinsgd.ac.id/) [UIN Sunan Gunung Djati Bandung](https://uinsgd.ac.id/)
+
+<br />
 
 ### Dosen Pengampu
 
 <a href="https://scholar.google.com/citations?user=6hTCGRUAAAAJ&hl=id">
-  <img src="https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=6hTCGRUAAAAJ&citpid=1" width="128" alt="Eva Nurlatifah, S.T., M.Sc." />
+  <img src="assets/eva-nurlatifah.jpg" width="128" alt="Eva Nurlatifah, S.T., M.Sc." />
 </a>
+
+<br />
 
 **Eva Nurlatifah, S.T., M.Sc.**
 
@@ -167,6 +206,22 @@ Data utama aplikasi mencakup data transaksi amal pengguna (`Catatan`), jadwal pe
 
 - **Preview Publik Awal**: https://zakat-wealth-and-wellbeing.lovable.app
 - **Landasan Islam**: QS. At-Taubah: 60, QS. At-Taubah: 103, QS. Al-Baqarah: 43.
+
+## Preview Aplikasi (Full PWA)
+
+<div align="center">
+
+<img src="assets/preview-beranda.jpg" width="180" alt="Dashboard ZakaTalk" />
+<img src="assets/preview-kalkulator.jpg" width="180" alt="Kalkulator Zakat" />
+<img src="assets/preview-tracker.jpg" width="180" alt="Tracker & Pengingat" />
+<img src="assets/preview-lembaga.jpg" width="180" alt="Lembaga & Edukasi" />
+<img src="assets/preview-chat.jpg" width="180" alt="Tanya AI ZakaTalk" />
+
+<br />
+
+_Tampilan Beranda · Kalkulator Zakat · Tracker &amp; Pengingat · Lembaga &amp; Edukasi · Tanya AI_
+
+</div>
 
 ## Menjalankan Secara Lokal
 
