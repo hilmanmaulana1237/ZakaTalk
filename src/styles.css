@@ -1,0 +1,282 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Remote fonts belong in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--ring-offset-background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.972 0.014 85);
+  --foreground: oklch(0.24 0.04 165);
+  --card: oklch(0.995 0.006 85);
+  --card-foreground: oklch(0.24 0.04 165);
+  --popover: oklch(0.995 0.006 85);
+  --popover-foreground: oklch(0.24 0.04 165);
+  --primary: oklch(0.39 0.085 165);
+  --primary-foreground: oklch(0.985 0.008 85);
+  --secondary: oklch(0.935 0.025 85);
+  --secondary-foreground: oklch(0.3 0.05 165);
+  --muted: oklch(0.93 0.02 85);
+  --muted-foreground: oklch(0.5 0.03 165);
+  --accent: oklch(0.82 0.12 85);
+  --accent-foreground: oklch(0.28 0.05 165);
+  --destructive: oklch(0.577 0.2 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.885 0.022 85);
+  --input: oklch(0.885 0.022 85);
+  --ring: oklch(0.39 0.085 165);
+  --ring-offset-background: oklch(0.972 0.014 85);
+  --chart-1: oklch(0.39 0.085 165);
+  --chart-2: oklch(0.75 0.13 80);
+  --chart-3: oklch(0.6 0.1 190);
+  --chart-4: oklch(0.6 0.12 40);
+  --chart-5: oklch(0.7 0.1 140);
+  --gradient-hero:
+    radial-gradient(circle at 90% 0%, oklch(0.58 0.11 155 / 0.32), transparent 42%),
+    linear-gradient(145deg, oklch(0.39 0.09 160), oklch(0.25 0.065 175));
+  --shadow-soft: 0 14px 35px -18px oklch(0.3 0.06 165 / 0.32);
+  --shadow-card: 0 8px 24px -18px oklch(0.3 0.06 165 / 0.28);
+  --shadow-nav: 0 -14px 35px -24px oklch(0.25 0.05 165 / 0.5);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background-color: var(--color-muted);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility bg-hero {
+  background: var(--gradient-hero);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-nav {
+  box-shadow: var(--shadow-nav);
+}
+
+@utility surface-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility pattern {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    oklch(0.8 0.12 85 / 0.25) 1px,
+    transparent 0
+  );
+  background-size: 18px 18px;
+}
+
+@keyframes zt-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes zt-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zt-bar-grow {
+  from {
+    transform: scaleY(0.06);
+    opacity: 0.45;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes zt-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6px, 8px, 0) scale(1.05);
+  }
+}
+
+@keyframes zt-dot-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.animate-page-enter {
+  animation: zt-page-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-fade-up {
+  animation: zt-fade-up 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 60ms);
+}
+
+.animate-bar-grow {
+  transform-origin: bottom;
+  animation: zt-bar-grow 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--bar-index, 0) * 35ms);
+}
+
+.animate-float-slow {
+  animation: zt-float-slow 8s ease-in-out infinite;
+}
+
+.animate-dot-1 {
+  animation: zt-dot-bounce 1.2s ease-in-out infinite;
+}
+.animate-dot-2 {
+  animation: zt-dot-bounce 1.2s ease-in-out 0.16s infinite;
+}
+.animate-dot-3 {
+  animation: zt-dot-bounce 1.2s ease-in-out 0.32s infinite;
+}
+
+.interactive-card {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.interactive-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.interactive-card:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-page-enter,
+  .animate-fade-up,
+  .animate-bar-grow,
+  .animate-float-slow,
+  .animate-dot-1,
+  .animate-dot-2,
+  .animate-dot-3 {
+    animation: none !important;
+  }
+  .interactive-card:hover,
+  .interactive-card:active {
+    transform: none !important;
+  }
+}
+
+@media print {
+  aside,
+  nav[aria-label="Navigasi utama"],
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}
