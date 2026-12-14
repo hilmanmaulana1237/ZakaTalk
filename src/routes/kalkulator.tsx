@@ -64,9 +64,11 @@ export const Route = createFileRoute("/kalkulator")({
         property: "og:description",
         content: "Kalkulator zakat BAZNAS 2026 & harga pasar terkini.",
       },
+      { property: "og:url", content: "https://zakatalk.web.id/kalkulator" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://zakatalk.web.id/kalkulator" }],
   }),
   component: Kalkulator,
 });

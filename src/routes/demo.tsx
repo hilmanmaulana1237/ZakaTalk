@@ -39,6 +39,7 @@ export const Route = createFileRoute("/demo")({
     meta: [
       { title: "Mode Presentasi UAS — ZakaTalk" },
       { name: "description", content: "Halaman khusus simulasi demo presentasi UAS Kelompok 7." },
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   component: DemoPresentasi,

@@ -9,6 +9,7 @@ import {
   MessageCircle,
   NotebookPen,
   Sparkles,
+  WifiOff,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -37,7 +38,27 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [jadwal, setJadwal] = useJadwal();
   const [, setCatatan] = useCatatan();
   const [splashState, setSplashState] = useState({ checked: false, visible: false });
+  const [isOffline, setIsOffline] = useState(false);
   const notifiedRef = useRef(false);
+
+  // Daftarkan Service Worker agar PWA tetap berjalan saat offline
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    setIsOffline(!navigator.onLine);
+    const onOnline = () => setIsOffline(false);
+    const onOffline = () => setIsOffline(true);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+
+    if (import.meta.env.PROD && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    }
+
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+    };
+  }, []);
 
   const handleSplashStatus = useCallback((status: { checked: boolean; visible: boolean }) => {
     setSplashState(status);
@@ -123,6 +144,15 @@ export function AppShell({ children }: { children: ReactNode }) {
       <GuidedTour enabled={splashState.checked && !splashState.visible} />
       {/* Frame Full PWA (Mobile & Desktop konsisten seperti aplikasi PWA) */}
       <div className="relative mx-auto flex min-h-screen w-full max-w-[440px] flex-col overflow-x-hidden bg-background pb-28 shadow-[0_24px_70px_-20px_rgba(15,60,48,0.28)] sm:min-h-[calc(100vh-1.5rem)] sm:rounded-[2.25rem] sm:border sm:border-border/80">
+        {isOffline && splashState.checked && !splashState.visible && (
+          <div className="no-print flex items-center justify-center gap-1.5 border-b border-emerald-500/30 bg-emerald-950 px-3 py-1.5 text-[11px] font-medium text-emerald-100 sm:rounded-t-[2.25rem]">
+            <WifiOff className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+            <span className="truncate">
+              Mode Offline · Kalkulator, Tracker &amp; Edukasi tetap aktif
+            </span>
+          </div>
+        )}
+
         {pathname !== "/demo" &&
           splashState.checked &&
           !splashState.visible &&

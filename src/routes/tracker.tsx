@@ -49,9 +49,11 @@ export const Route = createFileRoute("/tracker")({
       },
       { property: "og:title", content: "Tracker & Pengingat Zakat — ZakaTalk" },
       { property: "og:description", content: "Catat amal dan jadwalkan pengingat zakat rutin." },
+      { property: "og:url", content: "https://zakatalk.web.id/tracker" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://zakatalk.web.id/tracker" }],
   }),
   component: Tracker,
 });

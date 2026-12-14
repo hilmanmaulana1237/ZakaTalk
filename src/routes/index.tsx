@@ -29,16 +29,24 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ZakaTalk — Dashboard Zakat & Amal" },
+      { title: "ZakaTalk — Aplikasi Zakat, Wealth & Wellbeing" },
       {
         name: "description",
-        content: "Pantau zakat, infak, sedekah, dan wakaf dalam satu dashboard.",
+        content:
+          "ZakaTalk membantu hitung zakat (Penghasilan, Maal, Perdagangan, Fitrah), catat tracker amal, jadwalkan pengingat, dan tanya AI zakat berbasis BAZNAS 2026.",
       },
-      { property: "og:title", content: "ZakaTalk — Dashboard Zakat & Amal" },
-      { property: "og:description", content: "Pantau zakat, infak, sedekah, dan wakaf Anda." },
+      { property: "og:title", content: "ZakaTalk — Aplikasi Zakat, Wealth & Wellbeing" },
+      {
+        property: "og:description",
+        content: "Kalkulator zakat BAZNAS 2026, tracker amal, dan asisten edukasi AI.",
+      },
+      { property: "og:url", content: "https://zakatalk.web.id/" },
+      { property: "og:image", content: "https://zakatalk.web.id/icons/icon-512.png" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://zakatalk.web.id/icons/icon-512.png" },
     ],
+    links: [{ rel: "canonical", href: "https://zakatalk.web.id/" }],
   }),
   component: Index,
 });

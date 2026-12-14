@@ -25,9 +25,11 @@ export const Route = createFileRoute("/chat")({
       },
       { property: "og:title", content: "Tanya AI Zakat — ZakaTalk" },
       { property: "og:description", content: "Asisten edukasi zakat berbasis rujukan." },
+      { property: "og:url", content: "https://zakatalk.web.id/chat" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://zakatalk.web.id/chat" }],
   }),
   component: Chat,
 });
@@ -102,6 +104,22 @@ function Chat() {
     setInput("");
     setBusy(true);
 
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      const curated = matchCuratedZakatFaq(trimmed);
+      setMsgs([
+        ...next,
+        {
+          id: assistantId,
+          role: "assistant",
+          content: curated.answer,
+          citations: curated.citations,
+          localFallback: true,
+        },
+      ]);
+      setBusy(false);
+      return;
+    }
+
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
@@ -140,14 +158,33 @@ function Chat() {
         setMsgs([...next, { id: assistantId, role: "assistant", content: acc }]);
       }
     } catch (e) {
-      setMsgs([
-        ...next,
-        {
-          id: assistantId,
-          role: "assistant",
-          content: `⚠️ ${(e as Error).message || "Gagal menghubungi AI."}`,
-        },
-      ]);
+      const msg = (e as Error).message || "";
+      const isNetworkErr =
+        (typeof navigator !== "undefined" && !navigator.onLine) ||
+        e instanceof TypeError ||
+        /fetch|network|offline/i.test(msg);
+      if (isNetworkErr) {
+        const curated = matchCuratedZakatFaq(trimmed);
+        setMsgs([
+          ...next,
+          {
+            id: assistantId,
+            role: "assistant",
+            content: curated.answer,
+            citations: curated.citations,
+            localFallback: true,
+          },
+        ]);
+      } else {
+        setMsgs([
+          ...next,
+          {
+            id: assistantId,
+            role: "assistant",
+            content: `⚠️ ${msg || "Gagal menghubungi AI."}`,
+          },
+        ]);
+      }
     } finally {
       setBusy(false);
     }

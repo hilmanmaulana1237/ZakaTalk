@@ -83,11 +83,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ZakaTalk" },
-      { name: "description", content: "Smart Zakat & Charity Management Platform" },
+      { title: "ZakaTalk — Aplikasi Zakat, Wealth & Wellbeing" },
+      {
+        name: "description",
+        content:
+          "ZakaTalk adalah aplikasi web & PWA untuk menghitung zakat (Penghasilan, Maal, Perdagangan, Fitrah) sesuai acuan BAZNAS 2026, mencatat tracker amal, pengingat jadwal zakat, direktori lembaga resmi, dan Tanya AI edukasi zakat.",
+      },
+      {
+        name: "keywords",
+        content:
+          "ZakaTalk, zakatalk.web.id, aplikasi zakat, kalkulator zakat, BAZNAS 2026, zakat penghasilan, zakat maal, zakat fitrah, tracker amal, pengingat haul",
+      },
+      { name: "application-name", content: "ZakaTalk" },
+      { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#0f5a46" },
-      { property: "og:title", content: "ZakaTalk" },
-      { property: "og:description", content: "Smart Zakat & Charity Management Platform" },
+      { property: "og:site_name", content: "ZakaTalk" },
+      { property: "og:locale", content: "id_ID" },
+      { property: "og:title", content: "ZakaTalk — Aplikasi Zakat, Wealth & Wellbeing" },
+      {
+        property: "og:description",
+        content:
+          "Hitung zakat dengan harga emas realtime & beras 38 provinsi, kelola tracker amal, atur jadwal pengingat, dan tanya AI zakat berbasis rujukan BAZNAS.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -112,11 +129,36 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const ZAKATALK_JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "ZakaTalk",
+  alternateName: "ZakaTalk — Aplikasi Zakat, Wealth & Wellbeing",
+  url: "https://zakatalk.web.id",
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Web, Android, iOS",
+  inLanguage: "id-ID",
+  softwareVersion: "1.9.0",
+  description:
+    "Aplikasi PWA kalkulator zakat BAZNAS 2026, tracker amal dengan ekspor PDF, jadwal pengingat zakat rutin, direktori lembaga resmi, dan asisten AI edukasi zakat.",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "IDR",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "ZakaTalk — Kelompok 7 Teknik Informatika UIN Sunan Gunung Djati Bandung",
+    url: "https://zakatalk.web.id",
+  },
+});
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="id">
       <head>
         <HeadContent />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ZAKATALK_JSON_LD }} />
       </head>
       <body>
         {children}

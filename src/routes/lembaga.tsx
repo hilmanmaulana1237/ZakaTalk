@@ -19,9 +19,11 @@ export const Route = createFileRoute("/lembaga")({
       { name: "description", content: "Direktori BAZNAS & LAZ resmi serta panduan ringkas zakat." },
       { property: "og:title", content: "Lembaga & Edukasi — ZakaTalk" },
       { property: "og:description", content: "Direktori BAZNAS, LAZ resmi, dan materi ZISWAF." },
+      { property: "og:url", content: "https://zakatalk.web.id/lembaga" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://zakatalk.web.id/lembaga" }],
   }),
   component: Lembaga,
 });
