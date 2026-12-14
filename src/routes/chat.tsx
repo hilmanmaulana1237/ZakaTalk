@@ -49,6 +49,8 @@ const SARAN = [
   "Bedanya maal & perdagangan?",
 ];
 
+const CHAT_KEY = "zakatalk-chat-history";
+
 const INITIAL_MSG: M = {
   id: "welcome",
   role: "assistant",
@@ -56,11 +58,35 @@ const INITIAL_MSG: M = {
   citations: [{ label: "BAZNAS RI", url: "https://baznas.go.id" }],
 };
 
+function loadChatHistory(): M[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CHAT_KEY) || "null") as M[] | null;
+    return Array.isArray(raw) && raw.length > 0 ? raw : [INITIAL_MSG];
+  } catch {
+    return [INITIAL_MSG];
+  }
+}
+
 function Chat() {
   const [msgs, setMsgs] = useState<M[]>([INITIAL_MSG]);
+  const [hydrated, setHydrated] = useState(false);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMsgs(loadChatHistory());
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      localStorage.setItem(CHAT_KEY, JSON.stringify(msgs.slice(-40)));
+    } catch {
+      /* ignore */
+    }
+  }, [msgs, hydrated]);
 
   useEffect(() => {
     end.current?.scrollIntoView({ behavior: "smooth" });
@@ -133,7 +159,7 @@ function Chat() {
   };
 
   return (
-    <div className="flex min-h-[calc(100vh-8.5rem)] flex-col sm:min-h-[calc(100vh-10rem)]">
+    <div className="flex min-h-[calc(100vh-8.5rem)] flex-col pb-20">
       <PageHeader
         title="Tanya AI"
         sub="Edukasi zakat cepat & berbasis rujukan"
@@ -271,8 +297,8 @@ function Chat() {
         <div ref={end} />
       </div>
 
-      {/* Input Bar Menempel Rapi Tepat di Atas Bottom Nav */}
-      <div className="sticky bottom-[calc(6.25rem+env(safe-area-inset-bottom))] z-20 mt-auto px-4 pb-2 pt-2">
+      {/* Input Bar Tepat di Atas Bottom Nav */}
+      <div className="fixed bottom-[calc(6.65rem+env(safe-area-inset-bottom))] left-1/2 z-20 w-[calc(100%-1.5rem)] max-w-[416px] -translate-x-1/2">
         <form
           onSubmit={(e) => {
             e.preventDefault();

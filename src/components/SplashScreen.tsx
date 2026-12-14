@@ -16,11 +16,22 @@ export function shouldShowSplash(
   return now - ts >= SPLASH_INACTIVITY_MS;
 }
 
-export function SplashScreen() {
+export function SplashScreen({
+  onStatusChange,
+}: {
+  onStatusChange?: (status: { checked: boolean; visible: boolean }) => void;
+}) {
   const [visible, setVisible] = useState(false);
   const [fading, setFading] = useState(false);
   const lastActiveRef = useRef<number>(0);
   const lastWriteRef = useRef<number>(0);
+
+  const report = useCallback(
+    (isVisible: boolean) => {
+      onStatusChange?.({ checked: true, visible: isVisible });
+    },
+    [onStatusChange],
+  );
 
   const markActive = useCallback((forceWrite = false) => {
     const now = Date.now();
@@ -41,8 +52,9 @@ export function SplashScreen() {
     window.setTimeout(() => {
       setVisible(false);
       setFading(false);
+      report(false);
     }, 420);
-  }, [markActive]);
+  }, [markActive, report]);
 
   // Cek saat pertama masuk apakah baru buka atau sudah tidak aktif >= 20 menit
   useEffect(() => {
@@ -57,10 +69,12 @@ export function SplashScreen() {
     if (shouldShowSplash(raw, Date.now(), force)) {
       setVisible(true);
       setFading(false);
+      report(true);
     } else {
       markActive(true);
+      report(false);
     }
-  }, [markActive]);
+  }, [markActive, report]);
 
   // Auto-tutup splash setelah 2.4 detik
   useEffect(() => {
@@ -71,45 +85,47 @@ export function SplashScreen() {
 
   // Pantau aktivitas pengguna & cek idle 20 menit selama tab terbuka atau saat kembali aktif
   useEffect(() => {
-    if (visible) return;
+    if (!visible) {
+      const onActivity = () => markActive(false);
+      const checkIdle = () => {
+        let stored: string | null = null;
+        try {
+          stored = localStorage.getItem(SPLASH_LAST_ACTIVE_KEY);
+        } catch {
+          stored = String(lastActiveRef.current || Date.now());
+        }
+        if (shouldShowSplash(stored, Date.now(), false)) {
+          setVisible(true);
+          setFading(false);
+          report(true);
+        }
+      };
 
-    const onActivity = () => markActive(false);
-    const checkIdle = () => {
-      let stored: string | null = null;
-      try {
-        stored = localStorage.getItem(SPLASH_LAST_ACTIVE_KEY);
-      } catch {
-        stored = String(lastActiveRef.current || Date.now());
-      }
-      if (shouldShowSplash(stored, Date.now(), false)) {
-        setVisible(true);
-        setFading(false);
-      }
-    };
+      const onVisibility = () => {
+        if (document.visibilityState === "visible") {
+          checkIdle();
+        }
+      };
 
-    const onVisibility = () => {
-      if (document.visibilityState === "visible") {
-        checkIdle();
-      }
-    };
+      window.addEventListener("pointerdown", onActivity, { passive: true });
+      window.addEventListener("keydown", onActivity, { passive: true });
+      window.addEventListener("touchstart", onActivity, { passive: true });
+      window.addEventListener("scroll", onActivity, { passive: true });
+      document.addEventListener("visibilitychange", onVisibility);
 
-    window.addEventListener("pointerdown", onActivity, { passive: true });
-    window.addEventListener("keydown", onActivity, { passive: true });
-    window.addEventListener("touchstart", onActivity, { passive: true });
-    window.addEventListener("scroll", onActivity, { passive: true });
-    document.addEventListener("visibilitychange", onVisibility);
+      const interval = window.setInterval(checkIdle, 30_000);
 
-    const interval = window.setInterval(checkIdle, 30_000);
-
-    return () => {
-      window.removeEventListener("pointerdown", onActivity);
-      window.removeEventListener("keydown", onActivity);
-      window.removeEventListener("touchstart", onActivity);
-      window.removeEventListener("scroll", onActivity);
-      document.removeEventListener("visibilitychange", onVisibility);
-      window.clearInterval(interval);
-    };
-  }, [visible, markActive]);
+      return () => {
+        window.removeEventListener("pointerdown", onActivity);
+        window.removeEventListener("keydown", onActivity);
+        window.removeEventListener("touchstart", onActivity);
+        window.removeEventListener("scroll", onActivity);
+        document.removeEventListener("visibilitychange", onVisibility);
+        window.clearInterval(interval);
+      };
+    }
+    return undefined;
+  }, [visible, markActive, report]);
 
   if (!visible) return null;
 
@@ -118,7 +134,7 @@ export function SplashScreen() {
       role="dialog"
       aria-label="Splash screen ZakaTalk"
       onClick={dismiss}
-      className={`fixed inset-y-0 left-1/2 z-50 flex w-full max-w-[440px] -translate-x-1/2 cursor-pointer flex-col justify-between overflow-hidden bg-[#f8f5ec] transition-all duration-500 ease-out sm:inset-y-3 sm:rounded-[2.25rem] sm:shadow-2xl ${
+      className={`fixed inset-y-0 left-1/2 z-[100] flex w-full max-w-[440px] -translate-x-1/2 cursor-pointer flex-col justify-between overflow-hidden bg-[#f8f5ec] transition-all duration-500 ease-out sm:inset-y-3 sm:rounded-[2.25rem] sm:shadow-2xl ${
         fading ? "pointer-events-none scale-[1.03] opacity-0" : "scale-100 opacity-100"
       }`}
     >

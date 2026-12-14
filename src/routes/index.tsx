@@ -4,7 +4,7 @@ import {
   ArrowUpRight,
   Building2,
   Calculator,
-  HeartHandshake,
+  Compass,
   MessageCircle,
   NotebookPen,
   Plus,
@@ -12,13 +12,13 @@ import {
 } from "lucide-react";
 import { format, subMonths } from "date-fns";
 import { AnimatedRupiah, FadeUp, SmoothProgress } from "@/components/Motion";
+import { startGuidedTour } from "@/components/GuidedTour";
 import { useCatatan } from "@/lib/useCatatan";
 import { useJadwal } from "@/lib/useJadwal";
 import { useMarketPrices } from "@/lib/useMarketPrices";
 import {
   BAZNAS_2026_NISAB_BULANAN,
   getDueStatus,
-  loadCatatan,
   nisabMaal,
   rupiah,
   rupiahCompact,
@@ -66,7 +66,7 @@ const JENIS_STYLE: Record<Jenis, { dot: string; bar: string; badge: string }> = 
 };
 
 function Index() {
-  const [data, setData] = useCatatan();
+  const [data] = useCatatan();
   const [jadwal] = useJadwal();
   const { prices } = useMarketPrices();
   const [periode, setPeriode] = useState<PeriodeFilter>("tahun-ini");
@@ -144,9 +144,15 @@ function Index() {
               <p className="text-xs text-primary-foreground/80">Assalamu&apos;alaikum</p>
               <h1 className="mt-0.5 font-display text-3xl font-bold tracking-tight">ZakaTalk</h1>
             </div>
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl border border-primary-foreground/15 bg-primary-foreground/10 backdrop-blur-sm">
-              <HeartHandshake className="h-5 w-5" />
-            </span>
+            <button
+              type="button"
+              onClick={startGuidedTour}
+              title="Ulangi panduan aplikasi"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-primary-foreground/20 bg-primary-foreground/10 px-3 py-2 text-xs font-semibold text-primary-foreground backdrop-blur-sm transition hover:bg-primary-foreground/20"
+            >
+              <Compass className="h-4 w-4 text-accent" />
+              Panduan
+            </button>
           </div>
 
           <div className="mt-5 rounded-3xl border border-primary-foreground/15 bg-primary-foreground/10 p-4 backdrop-blur-md">
@@ -338,18 +344,20 @@ function Index() {
                   <p className="text-xs font-medium text-muted-foreground">
                     Belum ada transaksi pada periode ini.
                   </p>
-                  {data.length === 0 && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        localStorage.removeItem("zakatalk-catatan");
-                        setData(loadCatatan());
-                      }}
-                      className="mt-2.5 rounded-xl bg-secondary px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+                  <div className="mt-2.5 flex justify-center gap-2">
+                    <Link
+                      to="/kalkulator"
+                      className="rounded-xl bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
                     >
-                      Muat Data Contoh
-                    </button>
-                  )}
+                      Hitung Zakat
+                    </Link>
+                    <Link
+                      to="/tracker"
+                      className="rounded-xl bg-secondary px-3 py-1.5 text-xs font-semibold text-primary"
+                    >
+                      Catat Amal
+                    </Link>
+                  </div>
                 </div>
               )}
             </section>

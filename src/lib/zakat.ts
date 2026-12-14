@@ -240,33 +240,34 @@ export function advanceJadwalDate(dateStr: string, frekuensi: FrekuensiJadwal): 
 export function loadCatatan(): Catatan[] {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || "null") as Catatan[] | null;
-    if (!raw) return contoh();
+    if (!Array.isArray(raw)) return [];
     return raw.map((item) => ({
       ...item,
       status: item.status ?? "dibayar",
       sumber: item.sumber ?? "manual",
     }));
   } catch {
-    return contoh();
+    return [];
   }
 }
 
 export function saveCatatan(c: Catatan[]) {
   localStorage.setItem(KEY, JSON.stringify(c));
+  window.dispatchEvent(new Event("zakatalk-catatan-updated"));
 }
 
 export function loadJadwal(): JadwalZakat[] {
   try {
     const raw = JSON.parse(localStorage.getItem(JADWAL_KEY) || "null") as JadwalZakat[] | null;
-    if (!raw) return contohJadwal();
-    return raw;
+    return Array.isArray(raw) ? raw : [];
   } catch {
-    return contohJadwal();
+    return [];
   }
 }
 
 export function saveJadwal(j: JadwalZakat[]) {
   localStorage.setItem(JADWAL_KEY, JSON.stringify(j));
+  window.dispatchEvent(new Event("zakatalk-jadwal-updated"));
 }
 
 export function loadHaul(): string | null {
@@ -323,97 +324,4 @@ export function formatHijriah(date: Date): string {
       return "Hijriah tidak tersedia";
     }
   }
-}
-
-function contoh(): Catatan[] {
-  const y = new Date().getFullYear();
-  return [
-    {
-      id: "1",
-      jenis: "Zakat",
-      nominal: 250000,
-      tanggal: `${y}-01-15`,
-      lembaga: "BAZNAS",
-      ket: "Zakat penghasilan",
-      status: "dibayar",
-      sumber: "kalkulator",
-    },
-    {
-      id: "2",
-      jenis: "Sedekah",
-      nominal: 100000,
-      tanggal: `${y}-02-07`,
-      lembaga: "Masjid",
-      ket: "Jumat berkah",
-      status: "dibayar",
-      sumber: "manual",
-    },
-    {
-      id: "3",
-      jenis: "Infak",
-      nominal: 150000,
-      tanggal: `${y}-03-20`,
-      lembaga: "Dompet Dhuafa",
-      ket: "Pendidikan",
-      status: "dibayar",
-      sumber: "manual",
-    },
-    {
-      id: "4",
-      jenis: "Zakat",
-      nominal: 250000,
-      tanggal: `${y}-04-15`,
-      lembaga: "BAZNAS",
-      ket: "Zakat penghasilan",
-      status: "dibayar",
-      sumber: "kalkulator",
-    },
-    {
-      id: "5",
-      jenis: "Wakaf",
-      nominal: 500000,
-      tanggal: `${y}-05-02`,
-      lembaga: "Badan Wakaf Indonesia",
-      ket: "Wakaf sumur",
-      status: "dibayar",
-      sumber: "manual",
-    },
-    {
-      id: "6",
-      jenis: "Sedekah",
-      nominal: 75000,
-      tanggal: `${y}-06-11`,
-      lembaga: "Rumah Zakat",
-      ket: "Pangan",
-      status: "dibayar",
-      sumber: "manual",
-    },
-  ];
-}
-
-function contohJadwal(): JadwalZakat[] {
-  const today = todayIsoDate();
-  const nextWeek = format(addMonths(new Date(), 1), "yyyy-MM-dd");
-  return [
-    {
-      id: "j-1",
-      judul: "Zakat Penghasilan Bulanan",
-      jenis: "Zakat",
-      nominal: 250000,
-      frekuensi: "bulanan",
-      jatuhTempo: today,
-      lembaga: "BAZNAS",
-      aktif: true,
-    },
-    {
-      id: "j-2",
-      judul: "Infak Rutin Bulanan",
-      jenis: "Infak",
-      nominal: 100000,
-      frekuensi: "bulanan",
-      jatuhTempo: nextWeek,
-      lembaga: "Dompet Dhuafa",
-      aktif: true,
-    },
-  ];
 }

@@ -4,6 +4,8 @@ import {
   BAZNAS_2026_NISAB_TAHUNAN,
   advanceJadwalDate,
   getDueStatus,
+  loadCatatan,
+  loadJadwal,
   nisabMaal,
   zakatFitrah,
   zakatMaal,
@@ -70,5 +72,10 @@ describe("zakat", () => {
     expect(getDueStatus("2026-12-18", "2026-12-14").status).toBe("segera");
     expect(advanceJadwalDate("2026-12-14", "bulanan")).toBe("2027-01-14");
     expect(advanceJadwalDate("2026-12-14", "tahunan")).toBe("2027-12-14");
+  });
+  it("data awal catatan dan jadwal kosong saat cache perangkat belum terisi", () => {
+    localStorage.clear();
+    expect(loadCatatan()).toEqual([]);
+    expect(loadJadwal()).toEqual([]);
   });
 });

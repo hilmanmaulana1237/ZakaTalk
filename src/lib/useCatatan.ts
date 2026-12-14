@@ -6,11 +6,16 @@ export function useCatatan() {
 
   useEffect(() => {
     setData(loadCatatan());
+    const sync = () => setData(loadCatatan());
     const onStorage = (e: StorageEvent) => {
-      if (e.key === "zakatalk-catatan") setData(loadCatatan());
+      if (e.key === "zakatalk-catatan") sync();
     };
     window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    window.addEventListener("zakatalk-catatan-updated", sync);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("zakatalk-catatan-updated", sync);
+    };
   }, []);
 
   const update = useCallback((next: Catatan[] | ((prev: Catatan[]) => Catatan[])) => {

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChatRouteImport } from './routes/chat'
+import { Route as DemoRouteImport } from './routes/demo'
 import { Route as KalkulatorRouteImport } from './routes/kalkulator'
 import { Route as LembagaRouteImport } from './routes/lembaga'
 import { Route as TrackerRouteImport } from './routes/tracker'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const ChatRoute = ChatRouteImport.update({
   id: '/chat',
   path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KalkulatorRoute = KalkulatorRouteImport.update({
@@ -56,6 +62,7 @@ const ApiMarketPricesRoute = ApiMarketPricesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/chat': typeof ChatRoute
+  '/demo': typeof DemoRoute
   '/kalkulator': typeof KalkulatorRoute
   '/lembaga': typeof LembagaRoute
   '/tracker': typeof TrackerRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/chat': typeof ChatRoute
+  '/demo': typeof DemoRoute
   '/kalkulator': typeof KalkulatorRoute
   '/lembaga': typeof LembagaRoute
   '/tracker': typeof TrackerRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/chat': typeof ChatRoute
+  '/demo': typeof DemoRoute
   '/kalkulator': typeof KalkulatorRoute
   '/lembaga': typeof LembagaRoute
   '/tracker': typeof TrackerRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/chat'
+    | '/demo'
     | '/kalkulator'
     | '/lembaga'
     | '/tracker'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/chat'
+    | '/demo'
     | '/kalkulator'
     | '/lembaga'
     | '/tracker'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/chat'
+    | '/demo'
     | '/kalkulator'
     | '/lembaga'
     | '/tracker'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ChatRoute: typeof ChatRoute
+  DemoRoute: typeof DemoRoute
   KalkulatorRoute: typeof KalkulatorRoute
   LembagaRoute: typeof LembagaRoute
   TrackerRoute: typeof TrackerRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/chat'
       fullPath: '/chat'
       preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kalkulator': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChatRoute: ChatRoute,
+  DemoRoute: DemoRoute,
   KalkulatorRoute: KalkulatorRoute,
   LembagaRoute: LembagaRoute,
   TrackerRoute: TrackerRoute,

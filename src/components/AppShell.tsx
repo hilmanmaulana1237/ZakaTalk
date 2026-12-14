@@ -10,8 +10,9 @@ import {
   NotebookPen,
   Sparkles,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
+import { GuidedTour } from "@/components/GuidedTour";
 import { SplashScreen } from "@/components/SplashScreen";
 import { useCatatan } from "@/lib/useCatatan";
 import { useJadwal } from "@/lib/useJadwal";
@@ -35,7 +36,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [jadwal, setJadwal] = useJadwal();
   const [, setCatatan] = useCatatan();
+  const [splashState, setSplashState] = useState({ checked: false, visible: false });
   const notifiedRef = useRef(false);
+
+  const handleSplashStatus = useCallback((status: { checked: boolean; visible: boolean }) => {
+    setSplashState(status);
+  }, []);
 
   const activeIndex = useMemo(() => {
     const idx = NAV_ITEMS.findIndex((item) =>
@@ -55,6 +61,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [jadwal]);
 
   useEffect(() => {
+    if (pathname === "/demo") return;
+    if (!splashState.checked || splashState.visible) return;
     if (notifiedRef.current || dueItems.length === 0) return;
     notifiedRef.current = true;
     const first = dueItems[0]!;
@@ -75,7 +83,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         /* ignore browser restriction */
       }
     }
-  }, [dueItems]);
+  }, [dueItems, pathname, splashState.checked, splashState.visible]);
 
   const bayarJadwalCepat = (item: JadwalZakat) => {
     const today = todayIsoDate();
@@ -111,35 +119,39 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_oklch(0.92_0.03_155),_oklch(0.95_0.015_85))] font-sans sm:py-3">
-      <SplashScreen />
+      {pathname !== "/demo" && <SplashScreen onStatusChange={handleSplashStatus} />}
+      <GuidedTour enabled={splashState.checked && !splashState.visible} />
       {/* Frame Full PWA (Mobile & Desktop konsisten seperti aplikasi PWA) */}
       <div className="relative mx-auto flex min-h-screen w-full max-w-[440px] flex-col overflow-x-hidden bg-background pb-28 shadow-[0_24px_70px_-20px_rgba(15,60,48,0.28)] sm:min-h-[calc(100vh-1.5rem)] sm:rounded-[2.25rem] sm:border sm:border-border/80">
-        {dueItems.length > 0 && (
-          <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/50 bg-amber-50 px-4 py-2.5 text-xs text-amber-950 sm:rounded-t-[2.25rem]">
-            <div className="flex min-w-0 items-center gap-2">
-              <BellRing className="h-4 w-4 shrink-0 animate-pulse text-amber-600" />
-              <p className="truncate font-semibold">
-                Bayar: {dueItems[0]!.item.judul} ({rupiah(dueItems[0]!.item.nominal)})
-              </p>
+        {pathname !== "/demo" &&
+          splashState.checked &&
+          !splashState.visible &&
+          dueItems.length > 0 && (
+            <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/50 bg-amber-50 px-4 py-2.5 text-xs text-amber-950 sm:rounded-t-[2.25rem]">
+              <div className="flex min-w-0 items-center gap-2">
+                <BellRing className="h-4 w-4 shrink-0 animate-pulse text-amber-600" />
+                <p className="truncate font-semibold">
+                  Bayar: {dueItems[0]!.item.judul} ({rupiah(dueItems[0]!.item.nominal)})
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => bayarJadwalCepat(dueItems[0]!.item)}
+                  className="inline-flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1 text-[11px] font-bold text-primary-foreground hover:bg-primary/90"
+                >
+                  <CheckCircle2 className="h-3 w-3" />
+                  Lunas
+                </button>
+                <Link
+                  to="/tracker"
+                  className="rounded-lg border border-amber-400/60 bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-900 hover:bg-amber-100"
+                >
+                  Jadwal
+                </Link>
+              </div>
             </div>
-            <div className="flex shrink-0 items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => bayarJadwalCepat(dueItems[0]!.item)}
-                className="inline-flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1 text-[11px] font-bold text-primary-foreground hover:bg-primary/90"
-              >
-                <CheckCircle2 className="h-3 w-3" />
-                Lunas
-              </button>
-              <Link
-                to="/tracker"
-                className="rounded-lg border border-amber-400/60 bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-900 hover:bg-amber-100"
-              >
-                Jadwal
-              </Link>
-            </div>
-          </div>
-        )}
+          )}
 
         <main className="min-w-0 flex-1">
           <div key={pathname} className="animate-page-enter min-w-0 flex-1">

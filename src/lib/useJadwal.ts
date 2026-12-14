@@ -6,11 +6,16 @@ export function useJadwal() {
 
   useEffect(() => {
     setJadwal(loadJadwal());
+    const sync = () => setJadwal(loadJadwal());
     const onStorage = (e: StorageEvent) => {
-      if (e.key === "zakatalk-jadwal") setJadwal(loadJadwal());
+      if (e.key === "zakatalk-jadwal") sync();
     };
     window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    window.addEventListener("zakatalk-jadwal-updated", sync);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("zakatalk-jadwal-updated", sync);
+    };
   }, []);
 
   const update = useCallback((next: JadwalZakat[] | ((prev: JadwalZakat[]) => JadwalZakat[])) => {
