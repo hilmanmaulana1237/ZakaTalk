@@ -47,30 +47,30 @@
   <tr>
     <td align="center" width="185">
       <img src="assets/faraby.png" width="128" alt="Muhammad Faraby Thahrurrasyid" />
-      <br /><br />
-      <b>Muhammad Faraby T.</b>
-      <br /><br />
+      <br />
+      <sup><b>Muhammad Faraby T.</b></sup>
+      <br />
       <img src="https://img.shields.io/badge/NIM-1237050142-0f5a46" alt="1237050142" />
     </td>
     <td align="center" width="185">
       <img src="assets/nabila.png" width="128" alt="Nabila Aulia" />
-      <br /><br />
-      <b>Nabila Aulia</b>
-      <br /><br />
+      <br />
+      <sup><b>Nabila Aulia</b></sup>
+      <br />
       <img src="https://img.shields.io/badge/NIM-1237050002-0f5a46" alt="1237050002" />
     </td>
     <td align="center" width="185">
       <img src="assets/hilman.png" width="128" alt="Hilman Maulana" />
-      <br /><br />
-      <b>Hilman Maulana</b>
-      <br /><br />
+      <br />
+      <sup><b>Hilman Maulana</b></sup>
+      <br />
       <img src="https://img.shields.io/badge/NIM-1237050020-0f5a46" alt="1237050020" />
     </td>
     <td align="center" width="185">
       <img src="assets/naisila.png" width="128" alt="Naisila Zia Ulhaq" />
-      <br /><br />
-      <b>Naisila Zia Ulhaq</b>
-      <br /><br />
+      <br />
+      <sup><b>Naisila Zia Ulhaq</b></sup>
+      <br />
       <img src="https://img.shields.io/badge/NIM-1237050035-0f5a46" alt="1237050035" />
     </td>
   </tr>
@@ -240,27 +240,27 @@ Data utama aplikasi mencakup data transaksi amal pengguna (`Catatan`), jadwal pe
   <tr>
     <td align="center" width="164">
       <img src="assets/preview-beranda.jpg" width="152" alt="Dashboard ZakaTalk" />
-      <br /><br />
+      <br />
       <sub><b>Beranda</b></sub>
     </td>
     <td align="center" width="164">
       <img src="assets/preview-kalkulator.jpg" width="152" alt="Kalkulator Zakat" />
-      <br /><br />
+      <br />
       <sub><b>Kalkulator</b></sub>
     </td>
     <td align="center" width="164">
       <img src="assets/preview-tracker.jpg" width="152" alt="Tracker & Pengingat" />
-      <br /><br />
+      <br />
       <sub><b>Tracker</b></sub>
     </td>
     <td align="center" width="164">
       <img src="assets/preview-lembaga.jpg" width="152" alt="Lembaga & Edukasi" />
-      <br /><br />
+      <br />
       <sub><b>Lembaga</b></sub>
     </td>
     <td align="center" width="164">
       <img src="assets/preview-chat.jpg" width="152" alt="Tanya AI ZakaTalk" />
-      <br /><br />
+      <br />
       <sub><b>Tanya AI</b></sub>
     </td>
   </tr>
