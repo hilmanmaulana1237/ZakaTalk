@@ -45,32 +45,32 @@
 
 <table>
   <tr>
-    <td align="center" width="175">
+    <td align="center" width="185">
       <img src="assets/faraby.png" width="128" alt="Muhammad Faraby Thahrurrasyid" />
-      <br />
-      <sub><b>Muhammad Faraby T.</b></sub>
-      <br />
+      <br /><br />
+      <b>Muhammad Faraby T.</b>
+      <br /><br />
       <img src="https://img.shields.io/badge/NIM-1237050142-0f5a46" alt="1237050142" />
     </td>
-    <td align="center" width="175">
+    <td align="center" width="185">
       <img src="assets/nabila.png" width="128" alt="Nabila Aulia" />
-      <br />
-      <sub><b>Nabila Aulia</b></sub>
-      <br />
+      <br /><br />
+      <b>Nabila Aulia</b>
+      <br /><br />
       <img src="https://img.shields.io/badge/NIM-1237050002-0f5a46" alt="1237050002" />
     </td>
-    <td align="center" width="175">
+    <td align="center" width="185">
       <img src="assets/hilman.png" width="128" alt="Hilman Maulana" />
-      <br />
-      <sub><b>Hilman Maulana</b></sub>
-      <br />
+      <br /><br />
+      <b>Hilman Maulana</b>
+      <br /><br />
       <img src="https://img.shields.io/badge/NIM-1237050020-0f5a46" alt="1237050020" />
     </td>
-    <td align="center" width="175">
+    <td align="center" width="185">
       <img src="assets/naisila.png" width="128" alt="Naisila Zia Ulhaq" />
-      <br />
-      <sub><b>Naisila Zia Ulhaq</b></sub>
-      <br />
+      <br /><br />
+      <b>Naisila Zia Ulhaq</b>
+      <br /><br />
       <img src="https://img.shields.io/badge/NIM-1237050035-0f5a46" alt="1237050035" />
     </td>
   </tr>
@@ -236,15 +236,35 @@ Data utama aplikasi mencakup data transaksi amal pengguna (`Catatan`), jadwal pe
 
 <div align="center">
 
-<img src="assets/preview-beranda.jpg" width="180" alt="Dashboard ZakaTalk" />
-<img src="assets/preview-kalkulator.jpg" width="180" alt="Kalkulator Zakat" />
-<img src="assets/preview-tracker.jpg" width="180" alt="Tracker & Pengingat" />
-<img src="assets/preview-lembaga.jpg" width="180" alt="Lembaga & Edukasi" />
-<img src="assets/preview-chat.jpg" width="180" alt="Tanya AI ZakaTalk" />
-
-<br />
-
-_Tampilan Beranda · Kalkulator Zakat · Tracker &amp; Pengingat · Lembaga &amp; Edukasi · Tanya AI_
+<table>
+  <tr>
+    <td align="center" width="164">
+      <img src="assets/preview-beranda.jpg" width="152" alt="Dashboard ZakaTalk" />
+      <br /><br />
+      <sub><b>Beranda</b></sub>
+    </td>
+    <td align="center" width="164">
+      <img src="assets/preview-kalkulator.jpg" width="152" alt="Kalkulator Zakat" />
+      <br /><br />
+      <sub><b>Kalkulator</b></sub>
+    </td>
+    <td align="center" width="164">
+      <img src="assets/preview-tracker.jpg" width="152" alt="Tracker & Pengingat" />
+      <br /><br />
+      <sub><b>Tracker</b></sub>
+    </td>
+    <td align="center" width="164">
+      <img src="assets/preview-lembaga.jpg" width="152" alt="Lembaga & Edukasi" />
+      <br /><br />
+      <sub><b>Lembaga</b></sub>
+    </td>
+    <td align="center" width="164">
+      <img src="assets/preview-chat.jpg" width="152" alt="Tanya AI ZakaTalk" />
+      <br /><br />
+      <sub><b>Tanya AI</b></sub>
+    </td>
+  </tr>
+</table>
 
 </div>
 
